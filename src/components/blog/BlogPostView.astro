@@ -61,13 +61,13 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
         <nav class="post-nav" aria-label="ほかの記事">
           {older && (
             <a href={`/blog/${older.slug}`} class="older">
-              <span class="mono">← Older</span>
+              <span class="mono">← Prev</span>
               <b>{older.title}</b>
             </a>
           )}
           {newer && (
             <a href={`/blog/${newer.slug}`} class="newer">
-              <span class="mono">Newer →</span>
+              <span class="mono">Next →</span>
               <b>{newer.title}</b>
             </a>
           )}

@@ -59,13 +59,13 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
         <nav class="work-nav" aria-label="ほかの作品">
           {older && (
             <a href={`/works/${older.slug}`} class="older">
-              <span class="mono">← Older</span>
+              <span class="mono">← Prev</span>
               <b>{older.title}</b>
             </a>
           )}
           {newer && (
             <a href={`/works/${newer.slug}`} class="newer">
-              <span class="mono">Newer →</span>
+              <span class="mono">Next →</span>
               <b>{newer.title}</b>
             </a>
           )}
