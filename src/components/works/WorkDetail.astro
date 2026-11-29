@@ -59,13 +59,13 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
         <nav class="work-nav" aria-label="ほかの作品">
           {older && (
             <a href={`/works/${older.slug}`} class="older">
-              <span class="mono">← 前の作品</span>
+              <span class="mono">← Prev</span>
               <b>{older.title}</b>
             </a>
           )}
           {newer && (
             <a href={`/works/${newer.slug}`} class="newer">
-              <span class="mono">次の作品 →</span>
+              <span class="mono">Next →</span>
               <b>{newer.title}</b>
             </a>
           )}
@@ -123,7 +123,6 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
   .work-nav a {
     display: block;
     padding-block: 16px;
-    border-bottom: 1px solid var(--color-line);
     line-height: 1.6;
   }
   .posts span,
