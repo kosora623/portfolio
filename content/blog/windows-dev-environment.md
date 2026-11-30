@@ -11,7 +11,8 @@ tags:
 draft: false # 公開するときに false にする
 ---
 
-こんにちは、小空です。ブログ最初のちゃんとした記事として、dotfilesを元にWindows環境の"全て"をお話ししようかなと思います。 (全て話すとは言ってない)
+## はじめに
+こんにちは、小空です。私の初記事ではdotfilesを元にWindows環境の"全て"をお話ししようかなと思います。 (全て話すとは言ってない)
 
 「Linuxのような環境を作りたいけど、メイン機をLinuxにするのはハードルが高い……」という方の参考になれば嬉しいです。
 
@@ -91,7 +92,7 @@ Rust 製を中心に、標準コマンドを置き換えています。
 | [delta](https://github.com/dandavison/delta) | git diff の表示 | 自動適用 |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | 高速な grep | `rg` |
 
-![eza の ll でファイル一覧を表示したところ](/blog-images/windows-dev-environment/dotfiles.png)
+![ezaのll実行画面](/blog-images/windows-dev-environment/dotfiles.png)
 
 ## エディタ
 
@@ -129,7 +130,7 @@ Rust 製を中心に、標準コマンドを置き換えています。
 | `kk` | きん |
 | `@` | カタカナに切り替え |
 
-SKK と AZIK でぶつかるキーは AZIK を優先するようにしてます。
+SKK と AZIK でぶつかるキーは AZIK を優先するようにしています。
 
 ### 無変換と変換
 
@@ -183,10 +184,10 @@ Zebar のウィジェットは自作しています。ワークスペース、�
 
 ## Windows の軽量化
 
-テレメトリや使わないサービス、自動起動するアプリを止めて、**アイドル時のメモリ使用率は約 17%**（32GB 中 5.3GB）です。
+テレメトリや使わないサービス、自動起動するアプリを止めたら、**アイドル時のメモリ使用率は約 17%**（Windows が使える 30.8GB 中 5.3GB）です。搭載しているのは 32GB ですが、そのうち 1.2GB は内蔵 GPU などのハードウェア用に予約されているので、Windows から使えるのは 30.8GB になります。
 設定はすべてスクリプトにしてあり、`apply.ps1` で適用、`revert.ps1` で元に戻せます。
 
-![アイドル時のタスクマネージャー（メモリ使用率 約 17%）](/blog-images/windows-dev-environment/memory-idle.png)
+![タスクマネージャーのメモリ使用率](/blog-images/windows-dev-environment/memory-idle.png)
 
 ## dotfiles の公開先
 
@@ -197,4 +198,4 @@ Zebar のウィジェットは自作しています。ワークスペース、�
 ## おわりに
 
 「速く・軽く・キーボードで」を軸に、Windows でもかなり快適な環境になりました。
-今後はLinuxでも同じ dotfiles を使えるようにしていく予定です。
+今後はさらに快適な環境を目指しつつ、Linuxでも同じdotfilesを使えるようにしていく予定です。
