@@ -4,6 +4,8 @@ import type { BlogPost } from '@/lib/blog-model';
 import type { WorkFromMd } from '@/lib/work-model';
 import type { TocItem } from '@/lib/markdown/toc';
 import PostMeta from './PostMeta.astro';
+import Icon from '../icons/Icon.astro';
+import LineIcon from '../icons/LineIcon.astro';
 
 interface Props {
   post: BlogPost;
@@ -18,6 +20,12 @@ interface Props {
 }
 
 const { post, toc = [], works = [], newer, older } = Astro.props;
+
+/** 共有リンク。site が設定されていれば絶対 URL で作り、なければ JS がページの URL で作り直す */
+const pageUrl = Astro.site ? new URL(`/blog/${post.slug}`, Astro.site).href : `/blog/${post.slug}`;
+const shareText = post.title;
+const xHref = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
+const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
 ---
 
 <article class:list={[toc.length > 0 && 'has-side']}>
@@ -60,6 +68,13 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
     }
   </div>
   <footer class="post-end">
+    <div class="share mono" data-title={shareText}>
+      <span class="share-label">共有</span>
+      <a href={xHref} target="_blank" rel="noopener noreferrer" data-share="x"><Icon name="x" class="brand-icon" />X</a>
+      <a href={bskyHref} target="_blank" rel="noopener noreferrer" data-share="bluesky"><Icon name="bluesky" class="brand-icon" />Bluesky</a>
+      <button type="button" class="copy-link" hidden><LineIcon name="link" /><span>リンクをコピー</span></button>
+      <button type="button" class="native-share" hidden><LineIcon name="share" />その他</button>
+    </div>
     {
       works.length > 0 && (
         <ul class="works" aria-label="この記事の作品">
@@ -97,6 +112,37 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
 </article>
 
 <script is:inline>
+  // 共有リンク: 今のページの URL で作り直し、コピーと端末の共有メニューのボタンを出す
+  (() => {
+    const box = document.querySelector('.share');
+    if (!box) return;
+    const url = location.origin + location.pathname;
+    const title = box.dataset.title || document.title;
+    const x = box.querySelector('[data-share="x"]');
+    const bsky = box.querySelector('[data-share="bluesky"]');
+    if (x) x.href = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+    if (bsky) bsky.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${url}`)}`;
+    const copy = box.querySelector('.copy-link');
+    if (copy && navigator.clipboard) {
+      copy.hidden = false;
+      const label = copy.querySelector('span');
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          label.textContent = 'コピーしました';
+        } catch {
+          label.textContent = 'コピーできませんでした';
+        }
+        setTimeout(() => (label.textContent = 'リンクをコピー'), 1600);
+      });
+    }
+    const share = box.querySelector('.native-share');
+    if (share && navigator.share) {
+      share.hidden = false;
+      share.addEventListener('click', () => navigator.share({ title, url }).catch(() => {}));
+    }
+  })();
+
   // 広い画面の右の目次で、今読んでいる節を強調する
   (() => {
     const links = [...document.querySelectorAll('.side-toc a')];
@@ -109,6 +155,9 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
       targets.forEach((t, i) => {
         if (t && t.getBoundingClientRect().top < 120) current = i;
       });
+      // 最後の節は上まで来ないことがあるので、本文の終わりが見えたら最後の見出しにする
+      const body = document.querySelector('.post-grid > .body');
+      if (body && body.getBoundingClientRect().bottom < innerHeight) current = targets.length - 1;
       links.forEach((a, i) => a.toggleAttribute('aria-current', i === current));
     };
     addEventListener('scroll', () => {
@@ -308,6 +357,46 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
     max-width: 36em;
     margin-top: 56px;
     border-top: 1px solid var(--color-line);
+  }
+  /* 共有: 記事の最後に小さく 1 行（SNS の埋め込みスクリプトは使わない） */
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 13px;
+  }
+  .share-label {
+    color: var(--color-muted);
+  }
+  .share a,
+  .share button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .share [hidden] {
+    display: none;
+  }
+  .share :global(.brand-icon),
+  .share :global(.line-icon) {
+    width: 1.1em;
+    height: 1.1em;
+    color: var(--color-muted);
+  }
+  .share a:hover,
+  .share button:hover,
+  .share a:hover :global(svg),
+  .share button:hover :global(svg) {
+    color: var(--color-link);
   }
   .works a {
     display: block;
