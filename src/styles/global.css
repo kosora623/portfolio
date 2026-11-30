@@ -216,7 +216,11 @@ img {
 .prose .content-image-link { display: block; border-bottom: 0; cursor: zoom-in; }
 /* コードのコピーボタン（ボタンは記事ページの JS が置く。JS がなければ出ない） */
 .prose .code-block { position: relative; }
-.prose .copy-button { position: absolute; top: 8px; right: 8px; padding: 0 8px; border: 1px solid var(--color-line); border-radius: 3px; background: var(--color-paper); color: var(--color-muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.9; cursor: pointer; }
+.prose .code-tools { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; line-height: 1.9; }
+.prose .code-lang { color: var(--color-muted); }
+/* 言語名とボタンがコードの 1 行目に重ならないように、上を空ける */
+.prose .code-block pre { padding-top: 2.6em; }
+.prose .copy-button { padding: 0 8px; border: 1px solid var(--color-line); border-radius: 3px; background: var(--color-paper); color: var(--color-muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.9; cursor: pointer; }
 .prose .copy-button:hover { color: var(--color-link); }
 .prose .content-image img { display: block; width: 100%; border: 1px solid var(--color-line); background: var(--color-thumb); }
 /* 見出しへのリンク（#）。ふだんは薄く、見出しにカーソルを乗せたときだけ少し濃くする */

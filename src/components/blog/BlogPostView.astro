@@ -123,7 +123,8 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
   // コードブロックにコピーボタンを置く（JS がない環境ではボタンを出さない）
   document.querySelectorAll('.prose .code-block').forEach(block => {
     const pre = block.querySelector('pre');
-    if (!pre || !navigator.clipboard) return;
+    const tools = block.querySelector('.code-tools');
+    if (!pre || !tools || !navigator.clipboard) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-button';
@@ -137,7 +138,7 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
       }
       setTimeout(() => (button.textContent = 'コピー'), 1600);
     });
-    block.append(button);
+    tools.append(button);
   });
 </script>
 
