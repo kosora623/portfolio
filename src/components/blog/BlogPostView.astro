@@ -27,14 +27,16 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
   {
     toc.length > 0 && (
       <nav class="toc" aria-labelledby="toc-label">
-        <p id="toc-label" class="mono">目次</p>
-        <ol>
-          {toc.map(item => (
-            <li>
-              <a href={`#${encodeURIComponent(item.slug)}`}>{item.text}</a>
-            </li>
-          ))}
-        </ol>
+        <details>
+          <summary id="toc-label" class="mono">目次</summary>
+          <ol>
+            {toc.map(item => (
+              <li>
+                <a href={`#${encodeURIComponent(item.slug)}`}>{item.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
       </nav>
     )
   }
@@ -102,14 +104,39 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
   }
   .toc {
     margin-top: 24px;
-    padding: 14px 0 16px;
+    padding: 12px 0 14px;
     border-top: 1px solid var(--color-line);
     font-size: 14.5px;
     line-height: 1.7;
   }
-  .toc p {
+  /* 目次は閉じた状態で出し、押すと開く（JS なし） */
+  .toc summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
     color: var(--color-muted);
-    font-size: 12.5px;
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .toc summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.15s;
+  }
+  .toc details[open] summary::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+  .toc summary:hover {
+    color: var(--color-link);
   }
   .toc ol {
     margin-top: 6px;
