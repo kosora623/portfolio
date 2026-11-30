@@ -42,6 +42,8 @@ const blog = defineCollection({
     // YAML の日付（2026-11-15）や日時（2026-11-15T10:00:00+09:00）を受け付ける
     // 日付だけのときは日本時間の 0 時として扱う（src/lib/blog-model.ts）
     date: z.coerce.date().transform(fromFrontmatterDate),
+    // 記事を直した日（省略可）。書くと記事の日付の横に「更新」として出る。date と同じ形式
+    updated: z.coerce.date().transform(fromFrontmatterDate).optional(),
     description: z.string(),
     tags: z.array(z.string()).default([]),
     // この記事で取り上げた作品（content/works のファイル名）。作品ページに「この作品について書いた記事」として出る。

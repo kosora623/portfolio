@@ -9,6 +9,7 @@ tags:
 # works: # この記事で取り上げた作品（content/works のファイル名）。作品ページに記事へのリンクが出ます
 #   - oneday-op
 # image: /blog-images/xx.png # 共有したときの画像（1200×630 推奨）。省略すると自動で作ります
+# updated: 2026-11-20 # 記事を直した日（省略可）。書くと日付の横に「更新」と出ます
 draft: true # true の間は npm run build に含まれません（npm run dev では表示されます）
 ---
 

@@ -197,6 +197,8 @@ img {
 }
 .prose > * + * { margin-top: 1.4em; }
 .prose h2 { font-size: 1.3em; font-weight: 700; line-height: 1.6; margin-top: 2.2em; }
+/* 節の始まりが分かるように、本文の途中の h2 の上に薄い線を引く */
+.prose > h2:not(:first-child) { margin-top: 2.6em; padding-top: 1.3em; border-top: 1px solid var(--color-line); }
 .prose h3 { font-size: 1.1em; font-weight: 700; line-height: 1.6; margin-top: 1.8em; }
 .prose a { color: var(--color-link); border-bottom: 1px solid currentColor; }
 .prose a:hover { border-bottom-width: 2px; }
@@ -210,6 +212,16 @@ img {
 .prose hr { border: 0; border-top: 1px solid var(--color-line); }
 .prose del { color: var(--color-muted); }
 .prose .content-image { display: block; }
+/* 画像は元の大きさの画像へのリンク（rehype-content.ts） */
+.prose .content-image-link { display: block; border-bottom: 0; cursor: zoom-in; }
+/* コードのコピーボタン（ボタンは記事ページの JS が置く。JS がなければ出ない） */
+.prose .code-block { position: relative; }
+.prose .code-tools { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; line-height: 1.9; }
+.prose .code-lang { color: var(--color-muted); }
+/* 言語名とボタンがコードの 1 行目に重ならないように、上を空ける */
+.prose .code-block pre { padding-top: 2.6em; }
+.prose .copy-button { padding: 0 8px; border: 1px solid var(--color-line); border-radius: 3px; background: var(--color-paper); color: var(--color-muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.9; cursor: pointer; }
+.prose .copy-button:hover { color: var(--color-link); }
 .prose .content-image img { display: block; width: 100%; border: 1px solid var(--color-line); background: var(--color-thumb); }
 /* 見出しへのリンク（#）。ふだんは薄く、見出しにカーソルを乗せたときだけ少し濃くする */
 .prose .heading-anchor { margin-left: 0.4em; color: var(--color-line); border-bottom: 0; font-weight: 400; text-decoration: none; }

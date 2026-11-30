@@ -4,6 +4,8 @@ import type { BlogPost } from '@/lib/blog-model';
 import type { WorkFromMd } from '@/lib/work-model';
 import type { TocItem } from '@/lib/markdown/toc';
 import PostMeta from './PostMeta.astro';
+import Icon from '../icons/Icon.astro';
+import LineIcon from '../icons/LineIcon.astro';
 
 interface Props {
   post: BlogPost;
@@ -18,9 +20,15 @@ interface Props {
 }
 
 const { post, toc = [], works = [], newer, older } = Astro.props;
+
+/** 共有リンク。site が設定されていれば絶対 URL で作り、なければ JS がページの URL で作り直す */
+const pageUrl = Astro.site ? new URL(`/blog/${post.slug}`, Astro.site).href : `/blog/${post.slug}`;
+const shareText = post.title;
+const xHref = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
+const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
 ---
 
-<article>
+<article class:list={[toc.length > 0 && 'has-side']}>
   <p class="crumb mono"><a href="/blog" class="link">blog</a></p>
   <h1>{post.title}</h1>
   <PostMeta post={post} linkTags />
@@ -31,7 +39,7 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
           <summary id="toc-label" class="mono">目次</summary>
           <ol>
             {toc.map(item => (
-              <li>
+              <li class={item.depth === 3 ? 'sub' : undefined}>
                 <a href={`#${encodeURIComponent(item.slug)}`}>{item.text}</a>
               </li>
             ))}
@@ -40,10 +48,33 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
       </nav>
     )
   }
-  <div class="prose body">
-    <slot />
+  <div class="post-grid">
+    <div class="prose body">
+      <slot />
+    </div>
+    {
+      toc.length > 0 && (
+        <nav class="side-toc" aria-label="目次">
+          <p class="mono">目次</p>
+          <ol>
+            {toc.map(item => (
+              <li class={item.depth === 3 ? 'sub' : undefined}>
+                <a href={`#${encodeURIComponent(item.slug)}`}>{item.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
   </div>
   <footer class="post-end">
+    <div class="share mono" data-title={shareText}>
+      <span class="share-label">共有</span>
+      <a href={xHref} target="_blank" rel="noopener noreferrer" data-share="x"><Icon name="x" class="brand-icon" />X</a>
+      <a href={bskyHref} target="_blank" rel="noopener noreferrer" data-share="bluesky"><Icon name="bluesky" class="brand-icon" />Bluesky</a>
+      <button type="button" class="copy-link" hidden><LineIcon name="link" /><span>リンクをコピー</span></button>
+      <button type="button" class="native-share" hidden><LineIcon name="share" />その他</button>
+    </div>
     {
       works.length > 0 && (
         <ul class="works" aria-label="この記事の作品">
@@ -79,6 +110,86 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
     <p class="back mono"><a href="/blog" class="link">記事一覧へ</a></p>
   </footer>
 </article>
+
+<script is:inline>
+  // 共有リンク: 今のページの URL で作り直し、コピーと端末の共有メニューのボタンを出す
+  (() => {
+    const box = document.querySelector('.share');
+    if (!box) return;
+    const url = location.origin + location.pathname;
+    const title = box.dataset.title || document.title;
+    const x = box.querySelector('[data-share="x"]');
+    const bsky = box.querySelector('[data-share="bluesky"]');
+    if (x) x.href = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+    if (bsky) bsky.href = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${url}`)}`;
+    const copy = box.querySelector('.copy-link');
+    if (copy && navigator.clipboard) {
+      copy.hidden = false;
+      const label = copy.querySelector('span');
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          label.textContent = 'コピーしました';
+        } catch {
+          label.textContent = 'コピーできませんでした';
+        }
+        setTimeout(() => (label.textContent = 'リンクをコピー'), 1600);
+      });
+    }
+    const share = box.querySelector('.native-share');
+    if (share && navigator.share) {
+      share.hidden = false;
+      share.addEventListener('click', () => navigator.share({ title, url }).catch(() => {}));
+    }
+  })();
+
+  // 広い画面の右の目次で、今読んでいる節を強調する
+  (() => {
+    const links = [...document.querySelectorAll('.side-toc a')];
+    if (links.length === 0) return;
+    const targets = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      let current = -1;
+      targets.forEach((t, i) => {
+        if (t && t.getBoundingClientRect().top < 120) current = i;
+      });
+      // 最後の節は上まで来ないことがあるので、本文の終わりが見えたら最後の見出しにする
+      const body = document.querySelector('.post-grid > .body');
+      if (body && body.getBoundingClientRect().bottom < innerHeight) current = targets.length - 1;
+      links.forEach((a, i) => a.toggleAttribute('aria-current', i === current));
+    };
+    addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  })();
+
+  // コードブロックにコピーボタンを置く（JS がない環境ではボタンを出さない）
+  document.querySelectorAll('.prose .code-block').forEach(block => {
+    const pre = block.querySelector('pre');
+    const tools = block.querySelector('.code-tools');
+    if (!pre || !tools || !navigator.clipboard) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-button';
+    button.textContent = 'コピー';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        button.textContent = 'コピーしました';
+      } catch {
+        button.textContent = 'コピーできませんでした';
+      }
+      setTimeout(() => (button.textContent = 'コピー'), 1600);
+    });
+    tools.append(button);
+  });
+</script>
 
 <style>
   /* 本文の幅（.prose と同じ 36em）の列をページの中央に置く。広い画面で右だけが空かないように */
@@ -139,24 +250,153 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
     color: var(--color-link);
   }
   .toc ol {
-    margin-top: 6px;
+    margin-top: 8px;
   }
   .toc li + li {
-    margin-top: 4px;
+    margin-top: 6px;
   }
+  /* h2 は本文と同じ色、h3 は字下げして左に細い線（どの h2 の中かが分かるように） */
   .toc a {
+    color: var(--color-ink);
+  }
+  .toc .sub {
+    margin: 0 0 0 0.4em;
+    padding: 3px 0 3px 1em;
+    border-left: 1px solid var(--color-line);
+    font-size: 13.5px;
+  }
+  /* 続く h3 の間はすき間を空けず、左の線をつなげる */
+  .toc .sub + .sub {
+    margin-top: 0;
+  }
+  .toc .sub a {
     color: var(--color-muted);
   }
   .toc a:hover {
     color: var(--color-link);
   }
-  .toc + .body {
+  .toc + .post-grid > .body {
     margin-top: 0;
+  }
+  /*
+   * 広い画面（1000px 以上）では、目次を本文の右に置いてスクロールしても見えるようにする（Zenn のような形）。
+   * 本文の上の折りたたみの目次は隠す
+   */
+  .side-toc {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    article.has-side {
+      max-width: calc(36em + 276px);
+    }
+    .has-side .post-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 36em) 220px;
+      gap: 56px;
+      align-items: start;
+    }
+    .has-side .toc {
+      display: none;
+    }
+    .has-side .post-grid > .body {
+      margin-top: 24px;
+    }
+    .side-toc {
+      display: block;
+      position: sticky;
+      top: 32px;
+      max-height: calc(100svh - 64px);
+      overflow-y: auto;
+      /* 線の上の点が overflow で欠けないように、左に少し余白 */
+      padding-left: 4px;
+      margin-top: 60px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .side-toc p {
+      color: var(--color-muted);
+      font-size: 12.5px;
+      padding-bottom: 8px;
+    }
+    /* 左の縦線と、h2 の位置の点 */
+    .side-toc ol {
+      border-left: 1px solid var(--color-line);
+    }
+    .side-toc a {
+      position: relative;
+      display: block;
+      padding: 5px 0 5px 16px;
+      color: var(--color-ink);
+    }
+    .side-toc li:not(.sub) > a::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: calc(5px + 0.8em - 3.5px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-paper);
+      box-shadow: inset 0 0 0 1.5px var(--color-muted);
+    }
+    .side-toc .sub a {
+      padding-left: 28px;
+      color: var(--color-muted);
+      font-size: 12.5px;
+    }
+    .side-toc a:hover,
+    .side-toc a[aria-current] {
+      color: var(--color-link);
+    }
+    .side-toc li:not(.sub) > a[aria-current]::before {
+      background: var(--color-link);
+      box-shadow: none;
+    }
   }
   .post-end {
     max-width: 36em;
     margin-top: 56px;
     border-top: 1px solid var(--color-line);
+  }
+  /* 共有: 記事の最後に小さく 1 行（SNS の埋め込みスクリプトは使わない） */
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 13px;
+  }
+  .share-label {
+    color: var(--color-muted);
+  }
+  .share a,
+  .share button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .share [hidden] {
+    display: none;
+  }
+  .share :global(.brand-icon),
+  .share :global(.line-icon) {
+    width: 1.1em;
+    height: 1.1em;
+    color: var(--color-muted);
+  }
+  .share a:hover,
+  .share button:hover,
+  .share a:hover :global(svg),
+  .share button:hover :global(svg) {
+    color: var(--color-link);
   }
   .works a {
     display: block;

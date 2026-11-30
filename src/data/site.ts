@@ -26,7 +26,7 @@ export const navItems = [
   { name: 'Blog', href: '/blog' },
 ] as const;
 
-export type SocialIconKey = 'email' | 'github' | 'youtube' | 'x' | 'play';
+export type SocialIconKey = 'email' | 'github' | 'youtube' | 'x' | 'play' | 'bluesky';
 
 export interface SocialLink {
   id: string;
