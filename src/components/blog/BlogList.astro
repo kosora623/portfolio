@@ -61,13 +61,18 @@ const { posts, heading = 'Blog', tags = [], currentTag } = Astro.props;
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 6px;
     margin-top: -8px;
     padding-bottom: 20px;
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
   .tags a {
+    display: block;
+    padding: 0 7px;
+    border-radius: 3px;
+    background: var(--color-thumb);
     color: var(--color-muted);
+    line-height: 1.9;
   }
   .tags a:hover {
     color: var(--color-link);
@@ -97,19 +102,21 @@ const { posts, heading = 'Blog', tags = [], currentTag } = Astro.props;
   .empty {
     padding-top: 24px;
   }
-  /* 作品一覧と同じく、見出しの下に薄い線を 1 本だけ引く（記事ごとの線は引かない） */
+  /* 記事と記事の間に薄い線を引き、境目を分かりやすくする */
   .list {
     border-top: 1px solid var(--color-line);
-    padding-top: 8px;
+  }
+  .list li + li {
+    border-top: 1px solid var(--color-line);
   }
   .item {
     display: block;
-    padding-block: 18px;
+    padding-block: 22px;
     line-height: 1.6;
   }
   .item b {
     display: block;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 1.1rem;
   }
   .item small {

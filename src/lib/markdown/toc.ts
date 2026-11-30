@@ -10,6 +10,7 @@ export interface Heading {
 }
 
 export interface TocItem {
+  depth: 2 | 3;
   slug: string;
   text: string;
 }
@@ -18,12 +19,12 @@ export interface TocItem {
 export const TOC_MIN_HEADINGS = 3;
 
 /**
- * h2 だけを目次にする（h3 まで出すと長い記事で目次が長くなりすぎるため）。脚注の見出し（footnote-label）は除き、
+ * h2・h3 を目次にする（h3 は表示側で字下げする）。目次を出すかは h2 の数で決める。脚注の見出し（footnote-label）は除き、
  * 見出しの末尾に付けたリンクの「#」は文字から外す。見出しが少ないときは空にする
  */
 export function buildToc(headings: Heading[], min = TOC_MIN_HEADINGS): TocItem[] {
   const items = headings
-    .filter(h => h.depth === 2 && h.slug !== 'footnote-label')
-    .map(h => ({ slug: h.slug, text: h.text.replace(/#$/, '').trim() }));
-  return items.length >= min ? items : [];
+    .filter(h => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label')
+    .map(h => ({ depth: h.depth as 2 | 3, slug: h.slug, text: h.text.replace(/#$/, '').trim() }));
+  return items.filter(i => i.depth === 2).length >= min ? items : [];
 }

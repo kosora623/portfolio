@@ -4,12 +4,13 @@ import { buildToc } from '../src/lib/markdown/toc.ts';
 
 const h = (depth: number, slug: string, text = slug) => ({ depth, slug, text });
 
-test('buildToc: h2 だけを使い、末尾の # を外す', () => {
+test('buildToc: h2・h3 を使い、末尾の # を外す', () => {
   const toc = buildToc([h(2, 'a', 'はじめに#'), h(3, 'b', '準備 #'), h(4, 'c'), h(2, 'd', '本題'), h(2, 'e', 'まとめ#')]);
   assert.deepEqual(toc, [
-    { slug: 'a', text: 'はじめに' },
-    { slug: 'd', text: '本題' },
-    { slug: 'e', text: 'まとめ' },
+    { depth: 2, slug: 'a', text: 'はじめに' },
+    { depth: 3, slug: 'b', text: '準備' },
+    { depth: 2, slug: 'd', text: '本題' },
+    { depth: 2, slug: 'e', text: 'まとめ' },
   ]);
 });
 

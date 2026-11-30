@@ -31,7 +31,7 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
           <summary id="toc-label" class="mono">目次</summary>
           <ol>
             {toc.map(item => (
-              <li>
+              <li class={item.depth === 3 ? 'sub' : undefined}>
                 <a href={`#${encodeURIComponent(item.slug)}`}>{item.text}</a>
               </li>
             ))}
@@ -139,12 +139,26 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
     color: var(--color-link);
   }
   .toc ol {
-    margin-top: 6px;
+    margin-top: 8px;
   }
   .toc li + li {
-    margin-top: 4px;
+    margin-top: 6px;
   }
+  /* h2 は本文と同じ色、h3 は字下げして左に細い線（どの h2 の中かが分かるように） */
   .toc a {
+    color: var(--color-ink);
+  }
+  .toc .sub {
+    margin: 0 0 0 0.4em;
+    padding: 3px 0 3px 1em;
+    border-left: 1px solid var(--color-line);
+    font-size: 13.5px;
+  }
+  /* 続く h3 の間はすき間を空けず、左の線をつなげる */
+  .toc .sub + .sub {
+    margin-top: 0;
+  }
+  .toc .sub a {
     color: var(--color-muted);
   }
   .toc a:hover {
