@@ -13,6 +13,13 @@ const { post, linkTags = false } = Astro.props;
 <span class="post-meta mono">
   <time datetime={formatDate(post.date)}>{formatDate(post.date).replaceAll('-', '.')}</time>
   {
+    post.updated && (
+      <span class="updated">
+        <time datetime={formatDate(post.updated)}>{formatDate(post.updated).replaceAll('-', '.')}</time> 更新
+      </span>
+    )
+  }
+  {
     post.tags.map(tag =>
       linkTags ? <a href={tagHref(tag)} class="tag">#{tag}</a> : <span class="tag">#{tag}</span>,
     )
@@ -29,7 +36,8 @@ const { post, linkTags = false } = Astro.props;
     color: var(--color-muted);
     font-size: 13.5px;
   }
-  time {
+  .post-meta > time,
+  .updated {
     margin-right: 6px;
   }
   /* タグは淡い地の札にして、日付や本文と見分けやすくする */

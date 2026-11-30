@@ -11,18 +11,18 @@ tags:
 draft: false # 公開するときに false にする
 ---
 
-こんにちは、小空です。私の初記事ではdotfilesを元にWindows環境の"全て"をお話ししようかなと思います。 (全て話すとは言ってない)
+こんにちは、小空です。ブログ最初のちゃんとした記事として、dotfilesを元にWindows環境の"全て"をお話ししようかなと思います。 (全て話すとは言ってない)
 
 「Linuxのような環境を作りたいけど、メイン機をLinuxにするのはハードルが高い……」という方の参考になれば嬉しいです。
 
 ![デスクトップ全体](/blog-images/windows-dev-environment/overview.png)
 
 ## そもそも dotfiles とは
- 
+
 Windows でも Mac でも、ツールの設定は `.gitconfig` や `.bashrc` のようなファイルに保存されています。名前が `.`（ドット）で始まるものが多いので、こうした設定ファイルをまとめて **dotfiles** と呼びます。
- 
+
 dotfiles を 1 つのフォルダにまとめて GitHub で管理しておくと、
- 
+
 - PC を買い替えても、コマンド 1 つで同じ環境に戻せる
 - 設定を変えた履歴が残るので、失敗しても元に戻せる
 - 他の人の dotfiles を見て、良い設定をまねできる
@@ -34,7 +34,7 @@ dotfiles を 1 つのフォルダにまとめて GitHub で管理しておくと
 環境を作るときに考えていることはこの3つです。
 - **速さ**
 - **メモリ使用率**
-- **キーボード完結** 
+- **キーボード完結**
 
 CLIメインで動作する爆速で軽量な環境を目指しました。
 
@@ -91,25 +91,25 @@ Rust 製を中心に、標準コマンドを置き換えています。
 | [delta](https://github.com/dandavison/delta) | git diff の表示 | 自動適用 |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | 高速な grep | `rg` |
 
-![ll](/blog-images/windows-dev-environment/dotfiles.png)
+![eza の ll でファイル一覧を表示したところ](/blog-images/windows-dev-environment/dotfiles.png)
 
 ## エディタ
 
 ### Neovim
- 
+
 普段のちょっとしたコーディングは **Neovim** を使用しています。プラグイン（追加機能）は [lazy.nvim](https://github.com/folke/lazy.nvim) で管理しています。
- 
+
 | キー | 動き |
 | --- | --- |
 | `Space` → `e` | ファイルツリーを開閉 |
 | `Space` → `f` | ファイルを名前で検索 |
 | `Ctrl` + `T` | ターミナルを開閉 |
 | `F5` | 開いているファイルを実行 |
- 
+
 プラグインは使う瞬間に読み込むようにしていて速く起動できるようにしています。
- 
+
 ### VS Code
- 
+
 大きめのプロジェクトや、拡張機能が必要な作業は VS Code を使っています。
 
 ## キーボードと日本語入力
@@ -169,35 +169,30 @@ Zebar のウィジェットは自作しています。ワークスペース、�
 
 `Alt` + `Space` で、fzf を使った自作のランチャーが画面中央に浮かんで開きます。
 
-
 よく開くものほど上に来るようにしていて、一覧はキャッシュしてあるので、開いた瞬間に候補が出ます。
 
-![ランチャー](/blog-images/windows-dev-environment/launch.png)
+![fzf で作ったランチャー](/blog-images/windows-dev-environment/launch.png)
 
 ## 言語環境
 
 言語のバージョン管理は **[mise](https://mise.jdx.dev/)** にまとめています。
 
-
 - mise は shims だけで使い、プロファイルで `mise activate` はしていません
 - Node は `lts` のフォルダを PATH に直接入れて、コマンドを打つたびの待ちをなくしています
 - Python はグローバルにパッケージを入れず、プロジェクトごとに venv、ツールは `uv tool` で入れています
 
-## Windows 本体
-
-### 軽量化
+## Windows の軽量化
 
 テレメトリや使わないサービス、自動起動するアプリを止めて、**アイドル時のメモリ使用率は約 17%**（32GB 中 5.3GB）です。
 設定はすべてスクリプトにしてあり、`apply.ps1` で適用、`revert.ps1` で元に戻せます。
 
-![タスマネ](/blog-images/windows-dev-environment/memory-idle.png)
+![アイドル時のタスクマネージャー（メモリ使用率 約 17%）](/blog-images/windows-dev-environment/memory-idle.png)
 
-## dotfiles
+## dotfiles の公開先
 
 ここで紹介した設定は、すべて GitHub で公開しています。興味のある人は覗いてみてはいかがでしょうか。
 
 **https://github.com/kosora623/dotfiles**
-
 
 ## おわりに
 

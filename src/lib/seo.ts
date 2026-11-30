@@ -19,6 +19,8 @@ export interface PageMeta {
   type?: 'website' | 'article';
   /** 記事の公開日（type: 'article' のとき article:published_time に出力） */
   publishedTime?: Date;
+  /** 記事の更新日（article:modified_time に出力） */
+  modifiedTime?: Date;
 }
 
 export interface ResolvedMeta {
@@ -28,6 +30,7 @@ export interface ResolvedMeta {
   url?: string;
   image?: string;
   publishedTime?: string;
+  modifiedTime?: string;
   twitterCard: 'summary' | 'summary_large_image';
 }
 
@@ -48,6 +51,7 @@ export function resolveMeta(meta: PageMeta, pathname: string, siteUrl: URL | und
     url: abs(toPublicPath(pathname)),
     image,
     publishedTime: meta.type === 'article' && meta.publishedTime ? toJstIso(meta.publishedTime) : undefined,
+    modifiedTime: meta.type === 'article' && meta.modifiedTime ? toJstIso(meta.modifiedTime) : undefined,
     twitterCard: image ? 'summary_large_image' : 'summary',
   };
 }
