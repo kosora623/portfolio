@@ -1,4 +1,9 @@
 {
+  "/blog-images/windows-dev-environment/overview.png": {
+    "src": "/opt/blog-images/windows-dev-environment/overview.webp",
+    "width": 1200,
+    "height": 750
+  },
   "/works-images/01/SNSphoto.jpg": {
     "src": "/opt/works-images/01/SNSphoto.webp",
     "width": 1200,
