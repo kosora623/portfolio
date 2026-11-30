@@ -2,6 +2,7 @@
 /** ブログ記事の一覧（作品一覧と同じ組み方） */
 import { tagHref, type BlogPost } from '@/lib/blog-model';
 import PostMeta from './PostMeta.astro';
+import LineIcon from '../icons/LineIcon.astro';
 
 interface Props {
   posts: BlogPost[];
@@ -19,7 +20,7 @@ const { posts, heading = 'Blog', tags = [], currentTag } = Astro.props;
 {currentTag && <p class="crumb mono"><a href="/blog" class="link">blog</a></p>}
 <div class="head">
   <h1>{heading}</h1>
-  <a href="/rss.xml" class="mono rss">RSS</a>
+  <a href="/rss.xml" class="mono rss"><LineIcon name="rss" />RSS</a>
 </div>
 {
   tags.length > 0 && (
@@ -89,12 +90,19 @@ const { posts, heading = 'Blog', tags = [], currentTag } = Astro.props;
     line-height: 1.2;
   }
   .rss {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     margin-left: auto;
     font-size: 13.5px;
     color: var(--color-muted);
   }
-  .rss:hover {
+  .rss:hover,
+  .rss:hover :global(.line-icon) {
     color: var(--color-link);
+  }
+  .rss :global(.line-icon) {
+    stroke-width: 2;
   }
   .empty {
     color: var(--color-muted);

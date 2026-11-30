@@ -19,6 +19,7 @@ export const lineIcons = {
   play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/>',
   external: '<path d="M8 16L16 8M10 8h6v6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  rss: '<circle cx="6" cy="18" r="1.2" fill="currentColor" stroke="none"/><path d="M5 11.5a7.5 7.5 0 017.5 7.5M5 5a14 14 0 0114 14"/>',
   moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
 } as const;
 
