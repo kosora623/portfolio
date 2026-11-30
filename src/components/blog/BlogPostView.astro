@@ -30,7 +30,7 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
         <p id="toc-label" class="mono">目次</p>
         <ol>
           {toc.map(item => (
-            <li class={item.depth === 3 ? 'sub' : undefined}>
+            <li>
               <a href={`#${encodeURIComponent(item.slug)}`}>{item.text}</a>
             </li>
           ))}
@@ -116,10 +116,6 @@ const { post, toc = [], works = [], newer, older } = Astro.props;
   }
   .toc li + li {
     margin-top: 4px;
-  }
-  .toc .sub {
-    padding-left: 1.2em;
-    font-size: 13.5px;
   }
   .toc a {
     color: var(--color-muted);

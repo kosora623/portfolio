@@ -1,4 +1,19 @@
 {
+  "/blog-images/windows-dev-environment/dotfiles.png": {
+    "src": "/opt/blog-images/windows-dev-environment/dotfiles.webp",
+    "width": 822,
+    "height": 759
+  },
+  "/blog-images/windows-dev-environment/launch.png": {
+    "src": "/opt/blog-images/windows-dev-environment/launch.webp",
+    "width": 1200,
+    "height": 747
+  },
+  "/blog-images/windows-dev-environment/memory-idle.png": {
+    "src": "/opt/blog-images/windows-dev-environment/memory-idle.webp",
+    "width": 1200,
+    "height": 750
+  },
   "/blog-images/windows-dev-environment/overview.png": {
     "src": "/opt/blog-images/windows-dev-environment/overview.webp",
     "width": 1200,
