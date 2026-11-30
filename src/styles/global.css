@@ -113,11 +113,16 @@ img {
   height: auto;
 }
 
-/* 中身の短いページでもフッターを画面の下端に置く（ヘッダー / main / フッターの 3 段） */
+/*
+ * 中身の短いページでもフッターを画面の下端に置く（ヘッダー / main / フッターの 3 段）。
+ * 列は minmax(0, 1fr) にする。auto のままだと、コードの長い行などが列を押し広げ、
+ * スマホでページ全体が横に広がる
+ */
 .layout {
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* ページの横幅と左右の余白 */
