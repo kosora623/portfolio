@@ -172,22 +172,27 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   // コードブロックにコピーボタンを置く（JS がない環境ではボタンを出さない）
   document.querySelectorAll('.prose .code-block').forEach(block => {
     const pre = block.querySelector('pre');
-    const tools = block.querySelector('.code-tools');
-    if (!pre || !tools || !navigator.clipboard) return;
+    const head = block.querySelector('.code-head');
+    if (!pre || !head || !navigator.clipboard) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-button';
-    button.textContent = 'コピー';
+    const icon = (d) =>
+      `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+    const copyIcon = icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/>');
+    const doneIcon = icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+    const show = (svg, text) => (button.innerHTML = `${svg}<span>${text}</span>`);
+    show(copyIcon, 'コピー');
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        button.textContent = 'コピーしました';
+        show(doneIcon, 'コピーしました');
       } catch {
-        button.textContent = 'コピーできませんでした';
+        show(copyIcon, 'コピーできませんでした');
       }
-      setTimeout(() => (button.textContent = 'コピー'), 1600);
+      setTimeout(() => show(copyIcon, 'コピー'), 1600);
     });
-    tools.append(button);
+    head.append(button);
   });
 </script>
 
