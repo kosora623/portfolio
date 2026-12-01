@@ -197,6 +197,8 @@ img {
 }
 .prose > * + * { margin-top: 1.4em; }
 .prose h2 { font-size: 1.3em; font-weight: 700; line-height: 1.6; margin-top: 2.2em; }
+/* 本文が見出しから始まるときは、上の余白を足さない（区切り線の下がすでに空いているため） */
+.prose > :first-child { margin-top: 0; }
 /* 節の始まりが分かるように、本文の途中の h2 の上に薄い線を引く */
 .prose > h2:not(:first-child) { margin-top: 2.6em; padding-top: 1.3em; border-top: 1px solid var(--color-line); }
 .prose h3 { font-size: 1.1em; font-weight: 700; line-height: 1.6; margin-top: 1.8em; }
