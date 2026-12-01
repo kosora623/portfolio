@@ -1,14 +1,14 @@
 ---
 title: Windows開発環境 2026
 date: 2026-11-30
-description: 速さ・軽さ・キーボード完結を軸にした Windows 環境の紹介。
+description: 速い！軽い！上手い！なWindows環境を紹介。ver. 2026年
 tags:
   - Windows
   - dotfiles
   - PowerShell
   - SKK
   - AZIK
-draft: false # 公開するときに false にする
+draft: false
 ---
 
 ## はじめに
