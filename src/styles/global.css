@@ -238,7 +238,9 @@ img {
   :root:not([data-theme="light"]) .prose pre, :root:not([data-theme="light"]) .prose pre span { color: var(--shiki-dark); }
 }
 /* 表。狭い画面では表だけを横にスクロールする */
-.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.94em; line-height: 1.6; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.94em; line-height: 1.6; overflow-wrap: normal; }
+/* 表の 1 列目（ツール名・キーなど）は途中で折り返さない。はみ出す表は横にスクロールする */
+.prose td:first-child { white-space: nowrap; }
 .prose th, .prose td { padding: 0.45em 0.9em; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
 .prose :is(th, td):first-child { padding-left: 0; }
 .prose :is(th, td):last-child { padding-right: 0; }
