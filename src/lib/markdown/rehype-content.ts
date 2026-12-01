@@ -5,8 +5,8 @@
  * - img: <span class="content-image"> で包み、遅延読み込みの属性を付ける。
  *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする。
  *   リンクの中にない画像は、元の画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
- * - pre: <div class="code-block"> で包む。右上の <div class="code-tools"> に言語名（Shiki の data-language）を出し、
- *   記事ページの JS がそこにコピーボタンを足す
+ * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
+ *   （Shiki の data-language）を出し、記事ページの JS が右にコピーボタンを足す
  * - a: 外部リンク（http/https）は新しいタブで開く（見た目は CSS の .prose a）
  * - p: 空白（全角スペースを含む）だけの段落は出力しない。画像だけの段落は <p> を外す。先頭がリンクの段落で、リンク先が動画なら埋め込みに置き換える
  * - 生の HTML（raw ノード）は出力しない（react-markdown は rehype-raw なしでは HTML を描画しなかったため）
@@ -184,8 +184,10 @@ function walk(parent: Parent, used: Map<string, number>, inLink = false) {
       if (child.tagName === 'pre') {
         const lang = child.properties.dataLanguage;
         const label = typeof lang === 'string' && !['plaintext', 'text', 'txt'].includes(lang) ? lang : undefined;
-        const tools = el('div', { className: ['code-tools'] }, label ? [el('span', { className: ['code-lang'] }, [{ type: 'text', value: label }])] : []);
-        next.push(el('div', { className: ['code-block'] }, [child, tools]));
+        const head = el('div', { className: ['code-head'] }, [
+          el('span', { className: ['code-lang'] }, label ? [{ type: 'text', value: label }] : []),
+        ]);
+        next.push(el('div', { className: ['code-block'] }, [head, child]));
         continue;
       }
     }

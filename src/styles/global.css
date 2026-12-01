@@ -216,14 +216,15 @@ img {
 .prose .content-image { display: block; }
 /* 画像は元の大きさの画像へのリンク（rehype-content.ts） */
 .prose .content-image-link { display: block; border-bottom: 0; cursor: zoom-in; }
-/* コードのコピーボタン（ボタンは記事ページの JS が置く。JS がなければ出ない） */
-.prose .code-block { position: relative; }
-.prose .code-tools { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; line-height: 1.9; }
-.prose .code-lang { color: var(--color-muted); }
-/* 言語名とボタンがコードの 1 行目に重ならないように、上を空ける */
-.prose .code-block pre { padding-top: 2.6em; }
-.prose .copy-button { padding: 0 8px; border: 1px solid var(--color-line); border-radius: 3px; background: var(--color-paper); color: var(--color-muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.9; cursor: pointer; }
-.prose .copy-button:hover { color: var(--color-link); }
+/*
+ * コードブロック: 枠の上に見出しのバー（左に言語名、右にコピーボタン）を置く。
+ * コピーボタンは記事ページの JS が足す（JS がなければ出ない）
+ */
+.prose .code-block { border: 1px solid var(--color-line); border-radius: 6px; overflow: hidden; background: var(--color-thumb); }
+.prose .code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--color-line); font-family: var(--font-mono); font-size: 12px; line-height: 1.9; color: var(--color-muted); }
+.prose .code-block pre { margin: 0; padding: 14px 16px; background: none; font-size: 0.84em; }
+.prose .copy-button { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--color-muted); font: inherit; cursor: pointer; }
+.prose .copy-button:hover { background: var(--color-paper); color: var(--color-link); }
 .prose .content-image img { display: block; width: 100%; border: 1px solid var(--color-line); background: var(--color-thumb); }
 /* 見出しへのリンク（#）。ふだんは薄く、見出しにカーソルを乗せたときだけ少し濃くする */
 .prose .heading-anchor { margin-left: 0.4em; color: var(--color-line); border-bottom: 0; font-weight: 400; text-decoration: none; }
