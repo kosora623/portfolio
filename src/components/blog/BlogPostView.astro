@@ -6,6 +6,7 @@ import type { TocItem } from '@/lib/markdown/toc';
 import PostMeta from './PostMeta.astro';
 import Icon from '../icons/Icon.astro';
 import LineIcon from '../icons/LineIcon.astro';
+import ImageLightbox from '../ImageLightbox.astro';
 
 interface Props {
   post: BlogPost;
@@ -110,6 +111,8 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     <p class="back mono"><a href="/blog" class="link">記事一覧へ</a></p>
   </footer>
 </article>
+
+<ImageLightbox />
 
 <script is:inline>
   // 共有リンク: 今のページの URL で作り直し、コピーと端末の共有メニューのボタンを出す

@@ -1,0 +1,96 @@
+---
+// 本文の画像をタップしたとき、別ページに移らずその場で大きく見せる。
+// JS がない環境では、これまでどおり元画像へのリンクとして動く。
+---
+
+<dialog class="lightbox" aria-label="画像の拡大表示">
+  <img alt="" decoding="async" />
+  <button type="button" class="lightbox-close" aria-label="閉じる">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+</dialog>
+
+<script is:inline>
+  (() => {
+    const box = document.querySelector('dialog.lightbox');
+    if (!box || typeof box.showModal !== 'function') return;
+    const big = box.querySelector('img');
+    let token = 0;
+    document.querySelectorAll('.prose a.content-image-link').forEach(link => {
+      link.addEventListener('click', e => {
+        // Ctrl / ⌘ / 中クリックは新しいタブで開く動きのままにする
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const thumb = link.querySelector('img');
+        if (!thumb) return;
+        e.preventDefault();
+        const id = ++token;
+        // まず表示中の画像を出し、元画像が読み込めたら差し替える
+        big.src = thumb.currentSrc || thumb.src;
+        big.alt = thumb.alt;
+        const full = new Image();
+        full.onload = () => { if (id === token) big.src = full.src; };
+        full.src = link.href;
+        box.showModal();
+      });
+    });
+    // 画像の外側でも画像の上でも、どこを押しても閉じる
+    box.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => { token++; big.removeAttribute('src'); });
+  })();
+</script>
+
+<style>
+  .lightbox {
+    /* 画面いっぱいの透明な枠にして、背景は ::backdrop で暗くする */
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    /* 上下は閉じるボタンと画像が重ならないだけ空ける */
+    padding: 60px 16px;
+    border: 0;
+    background: transparent;
+    display: none;
+    place-items: center;
+    cursor: zoom-out;
+  }
+  .lightbox[open] {
+    display: grid;
+  }
+  .lightbox::backdrop {
+    background: rgb(10 14 20 / 0.88);
+  }
+  .lightbox img {
+    max-width: 100%;
+    max-height: calc(100dvh - 120px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.45);
+    color: #fff;
+    cursor: pointer;
+  }
+  :global(html:has(dialog.lightbox[open])) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] img {
+      animation: lightbox-in 0.15s ease-out;
+    }
+    @keyframes lightbox-in {
+      from { opacity: 0; transform: scale(0.98); }
+    }
+  }
+</style>
