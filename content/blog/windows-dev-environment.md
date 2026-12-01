@@ -36,7 +36,7 @@ CLIメインで爆速かつ軽量な環境を目指しました。
 
 ## ターミナルとシェル
 
-ターミナルは **Windows Terminal**、シェルは **PowerShell 7** です。一時期 WezTerm も入れてみたのですが、結局ほとんど開かなくなって、Windows に最初から入っている Windows Terminal に落ち着きました。
+ターミナルは **Windows Terminal**、シェルは **PowerShell 7** です。一時期 WezTerm も入れてみたのですが、結局ほとんど開かなくなって、Windows Terminalに落ち着きました。
 
 ### プロンプト：starship
 
@@ -192,7 +192,7 @@ l::Right
  
 ### ステータスバー
  
-上の細いバーは、[Zebar](https://github.com/glzr-io/zebar) のウィジェットを自作しました。ワークスペース、日付と時刻、Wi-Fi・Bluetooth・音量、折りたためるタスクトレイを詰め込んでいます。Windowsのタスクバーは自動で隠しています。
+上の細いバーは、[Zebar](https://github.com/glzr-io/zebar) のウィジェットを自作しました。ワークスペース、日付と時刻、Wi-Fi・Bluetooth・音量、折りたためるタスクトレイを詰め込んでいます。
  
 ### fzf のランチャー
  
@@ -206,7 +206,7 @@ l::Right
  
 言語のバージョン管理は [mise](https://mise.jdx.dev/) にまとめました。
  
-miseはshimsだけで使っていて、プロファイルで `mise activate` はしていません。Nodeは `lts` のフォルダをPATHに直接入れて、コマンドを打つたびの待ち時間をなくしています。Pythonはグローバルにパッケージを入れず、プロジェクトごとにvenvを作り、ツールは `uv tool` で入れています。
+miseはshimsだけで使っていて、プロファイルで `mise activate` はしていません。Nodeは `lts` のフォルダをPATHに直接入れて、コマンドを打つたびの待ち時間を消し飛ばしました。Pythonはグローバルにパッケージを入れず、プロジェクトごとにvenvを作り、ツールは `uv tool` で入れています。
 
 ## Windows の軽量化
 
@@ -224,4 +224,4 @@ miseはshimsだけで使っていて、プロファイルで `mise activate` は
 ## おわりに
 
 「速く・軽く・キーボードで」を軸に、Windows でもかなり快適な環境になりました。
-これからもちょこちょこ手を入れつつ、Linuxでも同じdotfilesを使えるようにしていく予定です。
+これからもちょこちょこ手を入れつつ、Linuxでも同じdotfilesを使えるようにしていきたいです。
