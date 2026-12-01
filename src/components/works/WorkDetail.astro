@@ -4,6 +4,7 @@ import type { WorkFromMd } from '@/lib/work-model';
 import { formatYearMonth } from '@/lib/work-model';
 import { tagInfo } from '@/data/tags';
 import LineIcon from '@/components/icons/LineIcon.astro';
+import ImageLightbox from '@/components/ImageLightbox.astro';
 import type { BlogPost } from '@/lib/blog-model';
 
 interface Props {
@@ -75,6 +76,8 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     <p class="back mono"><a href="/works" class="link">作品一覧へ</a></p>
   </footer>
 </article>
+
+<ImageLightbox />
 
 <style>
   /* 本文の幅（.prose と同じ 36em）の列をページの中央に置く。ブログ記事と同じ */
