@@ -3,7 +3,10 @@
  * Next.js 時代に react-markdown のカスタムコンポーネント（img / a / p）で行っていた処理を、そのまま移植したもの。
  *
  * - img: <span class="content-image"> で包み、遅延読み込みの属性を付ける。
- *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする
+ *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする。
+ *   リンクの中にない画像は、元の画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
+ * - pre: <div class="code-block"> で包む。右上の <div class="code-tools"> に言語名（Shiki の data-language）を出し、
+ *   記事ページの JS がそこにコピーボタンを足す
  * - a: 外部リンク（http/https）は新しいタブで開く（見た目は CSS の .prose a）
  * - p: 空白（全角スペースを含む）だけの段落は出力しない。画像だけの段落は <p> を外す。先頭がリンクの段落で、リンク先が動画なら埋め込みに置き換える
  * - 生の HTML（raw ノード）は出力しない（react-markdown は rehype-raw なしでは HTML を描画しなかったため）
@@ -23,11 +26,10 @@ function el(tagName: string, properties: Element['properties'], children: Elemen
   return { type: 'element', tagName, properties, children };
 }
 
-function imageWrapper(img: Element): Element {
+function imageWrapper(img: Element, inLink: boolean): Element {
   const { src, alt, title } = img.properties;
   const opt = typeof src === 'string' ? optimizedImage(src) : undefined;
-  return el('span', { className: ['content-image'] }, [
-    el('img', {
+  const image = el('img', {
       alt: alt ?? '',
       ...(title != null ? { title } : {}),
       loading: 'lazy',
@@ -36,8 +38,9 @@ function imageWrapper(img: Element): Element {
       height: opt?.height ?? 450,
       decoding: 'async',
       src: opt?.src ?? src ?? '',
-    }),
-  ]);
+    });
+  const body = !inLink && typeof src === 'string' && src ? el('a', { href: src, className: ['content-image-link'] }, [image]) : image;
+  return el('span', { className: ['content-image'] }, [body]);
 }
 
 const embedTitles: Record<EmbedTarget['kind'], string> = {
@@ -154,7 +157,7 @@ function decorateHeading(h: Element, used: Map<string, number>) {
   );
 }
 
-function walk(parent: Parent, used: Map<string, number>) {
+function walk(parent: Parent, used: Map<string, number>, inLink = false) {
   const next: Child[] = [];
   for (const child of parent.children as Child[]) {
     // raw ノードは remark-rehype の allowDangerousHtml で作られる（hast の型定義には含まれない）
@@ -163,19 +166,26 @@ function walk(parent: Parent, used: Map<string, number>) {
       const replaced = transformParagraph(child);
       if (replaced) {
         for (const r of replaced) {
-          if (isElement(r)) walk(r, used);
-          next.push(isElement(r, 'img') ? imageWrapper(r) : r);
+          if (isElement(r)) walk(r, used, inLink);
+          next.push(isElement(r, 'img') ? imageWrapper(r, inLink) : r);
         }
         continue;
       }
     }
     if (isElement(child)) {
-      walk(child, used);
+      walk(child, used, inLink || child.tagName === 'a');
       if (child.tagName === 'a') decorateLink(child);
       // 脚注の見出し（remark-rehype が作る id="footnote-label"）にはリンクを付けない
       if (headingTags.has(child.tagName) && child.properties.id !== 'footnote-label') decorateHeading(child, used);
       if (child.tagName === 'img') {
-        next.push(imageWrapper(child));
+        next.push(imageWrapper(child, inLink));
+        continue;
+      }
+      if (child.tagName === 'pre') {
+        const lang = child.properties.dataLanguage;
+        const label = typeof lang === 'string' && !['plaintext', 'text', 'txt'].includes(lang) ? lang : undefined;
+        const tools = el('div', { className: ['code-tools'] }, label ? [el('span', { className: ['code-lang'] }, [{ type: 'text', value: label }])] : []);
+        next.push(el('div', { className: ['code-block'] }, [child, tools]));
         continue;
       }
     }

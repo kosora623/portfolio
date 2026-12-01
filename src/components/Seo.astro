@@ -28,6 +28,7 @@ const jsonLd = !m.url
           headline: Astro.props.meta.title,
           description: m.description,
           datePublished: m.publishedTime,
+          ...(m.modifiedTime ? { dateModified: m.modifiedTime } : {}),
           url: m.url,
           image: m.image,
           author: person,
@@ -46,5 +47,6 @@ const jsonLd = !m.url
 {m.url && <meta property="og:url" content={m.url} />}
 {m.image && <meta property="og:image" content={m.image} />}
 {m.publishedTime && <meta property="article:published_time" content={m.publishedTime} />}
+{m.modifiedTime && <meta property="article:modified_time" content={m.modifiedTime} />}
 <meta name="twitter:card" content={m.twitterCard} />
 {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}

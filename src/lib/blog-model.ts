@@ -6,6 +6,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: Date;
+  /** 記事を直した日（省略可） */
+  updated?: Date;
   description: string;
   tags: string[];
   /** この記事で取り上げた作品の slug（content/works のファイル名） */
