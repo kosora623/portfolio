@@ -36,7 +36,7 @@ CLIメインで爆速かつ軽量な環境を目指しました。
 
 ## ターミナルとシェル
 
-ターミナルは **Windows Terminal**、シェルは **PowerShell 7** です。
+ターミナルは **Windows Terminal**、シェルは **PowerShell 7** です。一時期 WezTerm も入れてみたのですが、結局ほとんど開かなくなって、Windows に最初から入っている Windows Terminal に落ち着きました。
 
 ### プロンプト：starship
 
@@ -44,6 +44,45 @@ CLIメインで爆速かつ軽量な環境を目指しました。
 
 ブランチ名はPowerShell 側で `.git/HEAD` を直接読んで環境変数に入れ、それを表示しています。
 こうすると Enter を押してから次のプロンプトが出るまでが約 34ms で、リポジトリの中でも外でもほぼ一瞬です。速い！
+
+仕組みはシンプルで、git のブランチ名は `.git/HEAD` というファイルに書いてあるので、それを直接読んでいるだけです。
+ 
+```text
+ref: refs/heads/main
+```
+ 
+`.git/HEAD` の中身はこんな1行なので、`refs/heads/` の後ろを取り出せばブランチ名になります。git コマンドを1回も起動しないので速い、というわけです。
+ 
+```powershell
+# 今いるフォルダから親へたどって .git を探し、HEAD からブランチ名を取り出す
+function Get-GitBranchFast {
+    $d = (Get-Location).ProviderPath
+    while ($d) {
+        $head = Join-Path $d '.git\HEAD'
+        if ([IO.File]::Exists($head)) {
+            $line = [IO.File]::ReadAllText($head).Trim()
+            if ($line -match '^ref: refs/heads/(.+)$') { return $Matches[1] }
+            return $line.Substring(0, 7)   # ブランチ以外（特定のコミット）を指しているとき
+        }
+        $d = [IO.Path]::GetDirectoryName($d)
+    }
+}
+ 
+# starship はプロンプトを出す直前にこの関数を呼んでくれる
+function Invoke-Starship-PreCommand {
+    $env:STARSHIP_GIT_BRANCH = Get-GitBranchFast
+}
+```
+ 
+starship 側では、git 用のモジュールの代わりに、この環境変数を表示するだけです。
+ 
+```toml
+[env_var.GIT_BRANCH]
+variable = "STARSHIP_GIT_BRANCH"
+format = "on [ $env_value]($style) "
+```
+ 
+実際の dotfiles では、worktree（`.git` がフォルダではなくファイルになっている場合）にも対応させています。
 
 ### PowerShell のプロファイル
 
@@ -112,7 +151,7 @@ function y {
 
 日本語入力は **[CorvusSKK](https://github.com/nathancorvussolis/corvusskk)** に、拡張ローマ字入力の **AZIK** を組み合わせています。
 
-**SKK** は、漢字に変換したい部分と送り仮名を、自分で区切って入力する方式です。たとえば「入って」なら `HaiTte` のように、大文字で区切りを伝えます。最初は慣れが要りますが、変換の区切りを間違えることがなくなるので、誤変換がぐっと減ります。**AZIK** は、よく使う音を少ないキーで打てるようにしたローマ字の拡張です。
+**SKK** は、漢字に変換したい部分と送り仮名を、自分で区切って入力する方式です。たとえば「入って」なら `HqTte` のように、大文字で区切りを伝えます。最初は慣れが要りますが、変換の区切りを間違えることがなくなるので、誤変換がぐっと減ります。**AZIK** は、よく使う音を少ないキーで打てるようにしたローマ字の拡張です。
 
 | 入力 | 出るもの |
 | --- | --- |
@@ -164,12 +203,10 @@ l::Right
 ![ランチャー](/blog-images/windows-dev-environment/launch.png)
 
 ## 言語環境
-
-言語のバージョン管理は **[mise](https://mise.jdx.dev/)** にまとめています。
-
-- mise は shims だけで使い、プロファイルで `mise activate` はしていません
-- Node は `lts` のフォルダを PATH に直接入れて、コマンドを打つたびの待ちをなくしています
-- Python はグローバルにパッケージを入れず、プロジェクトごとに venv、ツールは `uv tool` で入れています
+ 
+言語のバージョン管理は [mise](https://mise.jdx.dev/) にまとめました。
+ 
+miseはshimsだけで使っていて、プロファイルで `mise activate` はしていません。Nodeは `lts` のフォルダをPATHに直接入れて、コマンドを打つたびの待ち時間をなくしています。Pythonはグローバルにパッケージを入れず、プロジェクトごとにvenvを作り、ツールは `uv tool` で入れています。
 
 ## Windows の軽量化
 
