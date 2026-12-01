@@ -6,8 +6,8 @@ tags:
   - Windows
   - dotfiles
   - PowerShell
-  - Neovim
   - SKK
+  - AZIK
 draft: false # 公開するときに false にする
 ---
 
