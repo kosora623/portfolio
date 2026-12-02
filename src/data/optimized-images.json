@@ -1,41 +1,49 @@
 {
   "/blog-images/windows-dev-environment/dotfiles.png": {
     "src": "/opt/blog-images/windows-dev-environment/dotfiles.webp",
+    "avif": "/opt/blog-images/windows-dev-environment/dotfiles.avif",
     "width": 822,
     "height": 759
   },
   "/blog-images/windows-dev-environment/launch.png": {
     "src": "/opt/blog-images/windows-dev-environment/launch.webp",
+    "avif": "/opt/blog-images/windows-dev-environment/launch.avif",
     "width": 1200,
     "height": 747
   },
   "/blog-images/windows-dev-environment/memory-idle.png": {
     "src": "/opt/blog-images/windows-dev-environment/memory-idle.webp",
+    "avif": "/opt/blog-images/windows-dev-environment/memory-idle.avif",
     "width": 1200,
     "height": 750
   },
   "/blog-images/windows-dev-environment/overview.png": {
     "src": "/opt/blog-images/windows-dev-environment/overview.webp",
+    "avif": "/opt/blog-images/windows-dev-environment/overview.avif",
     "width": 1200,
     "height": 750
   },
   "/works-images/01/SNSphoto.jpg": {
     "src": "/opt/works-images/01/SNSphoto.webp",
+    "avif": "/opt/works-images/01/SNSphoto.avif",
     "width": 1200,
     "height": 2403
   },
   "/works-images/02/onedayOP.png": {
     "src": "/opt/works-images/02/onedayOP.webp",
+    "avif": "/opt/works-images/02/onedayOP.avif",
     "width": 679,
     "height": 415
   },
   "/works-images/03/03thumbnail.jpg": {
     "src": "/opt/works-images/03/03thumbnail.webp",
+    "avif": "/opt/works-images/03/03thumbnail.avif",
     "width": 1200,
     "height": 675
   },
   "/works-images/05/05thumbnail.png": {
     "src": "/opt/works-images/05/05thumbnail.webp",
+    "avif": "/opt/works-images/05/05thumbnail.avif",
     "width": 1200,
     "height": 539
   }

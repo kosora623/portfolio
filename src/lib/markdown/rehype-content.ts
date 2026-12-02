@@ -4,6 +4,7 @@
  *
  * - img: <span class="content-image"> で包み、遅延読み込みの属性を付ける。
  *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする。
+ *   AVIF 版もあれば <picture> に入れ、AVIF を先、WebP を後に置く（対応しているブラウザは AVIF を使う）。
  *   リンクの中にない画像は、元の画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
  * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
  *   （Shiki の data-language）を出し、記事ページの JS が右にコピーボタンを足す
@@ -39,7 +40,8 @@ function imageWrapper(img: Element, inLink: boolean): Element {
       decoding: 'async',
       src: opt?.src ?? src ?? '',
     });
-  const body = !inLink && typeof src === 'string' && src ? el('a', { href: src, className: ['content-image-link'] }, [image]) : image;
+  const picture = opt?.avif ? el('picture', {}, [el('source', { srcSet: opt.avif, type: 'image/avif' }), image]) : image;
+  const body = !inLink && typeof src === 'string' && src ? el('a', { href: src, className: ['content-image-link'] }, [picture]) : picture;
   return el('span', { className: ['content-image'] }, [body]);
 }
 

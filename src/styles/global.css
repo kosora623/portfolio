@@ -213,7 +213,7 @@ img {
 .prose pre { padding: 1em; overflow-x: auto; background: var(--color-thumb); font-family: var(--font-mono); font-size: 0.875em; line-height: 1.7; }
 .prose hr { border: 0; border-top: 1px solid var(--color-line); }
 .prose del { color: var(--color-muted); }
-.prose .content-image { display: block; }
+.prose .content-image, .prose .content-image picture { display: block; }
 /* 画像は元の大きさの画像へのリンク（rehype-content.ts） */
 .prose .content-image-link { display: block; border-bottom: 0; cursor: zoom-in; }
 /*

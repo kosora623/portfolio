@@ -8,7 +8,7 @@ import type { WorkFromMd } from '@/lib/work-model';
 import { tagInfo } from '@/data/tags';
 import LineIcon from '@/components/icons/LineIcon.astro';
 import { groupByYear } from '@/lib/work-model';
-import { listThumbnailSrc } from '@/lib/thumbnail';
+import { listThumbnail } from '@/lib/thumbnail';
 
 interface Props {
   works: WorkFromMd[];
@@ -48,7 +48,15 @@ const filters = [
           <li data-tags={work.tags.join(' ')}>
             <a href={`/works/${work.slug}`} class="card">
               <span class="thumb">
-                {work.thumbnailUrl && <img src={listThumbnailSrc(work.thumbnailUrl)} alt="" loading={yi === 0 && i < 4 ? 'eager' : 'lazy'} decoding="async" width="384" height="216" />}
+                {work.thumbnailUrl && (() => {
+                  const t = listThumbnail(work.thumbnailUrl);
+                  return (
+                    <picture>
+                      {t.avif && <source srcset={t.avif} type="image/avif" />}
+                      <img src={t.src} alt="" loading={yi === 0 && i < 4 ? 'eager' : 'lazy'} decoding="async" width="384" height="216" />
+                    </picture>
+                  );
+                })()}
               </span>
               <b>{work.title}</b>
               <span class="meta">
@@ -163,6 +171,10 @@ const filters = [
     max-width: 100%;
     background: var(--color-thumb);
     overflow: hidden;
+  }
+  /* <picture> は箱を作らず、img が枠いっぱいに広がるようにする */
+  .thumb picture {
+    display: contents;
   }
   .thumb img {
     width: 100%;
