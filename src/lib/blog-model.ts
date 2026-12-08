@@ -14,8 +14,8 @@ export interface BlogPost {
   works: string[];
   /** OGP 画像（public/ からのパス、または絶対 URL）。省略可 */
   image?: string;
-  /** アドベントカレンダーの記事か（告知は共有 URL の # 以降で開いたときだけ出す） */
-  adventCalendar?: boolean;
+  /** 共有 URL の # 以降に書いた一文を出せる記事か（src/lib/link-note.ts） */
+  linkNote?: boolean;
   draft: boolean;
 }
 

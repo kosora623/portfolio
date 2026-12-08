@@ -51,9 +51,9 @@ const blog = defineCollection({
     works: z.array(reference('works')).default([]),
     // 共有したときの OGP 画像（public/ からのパス、または絶対 URL）。省略時は記事ごとに自動生成した画像を使う
     image: z.string().optional(),
-    // アドベントカレンダーの記事なら true。共有 URL の # 以降にカレンダー名を付けて開いたときだけ
-    // 「この記事は〇〇のアドベントカレンダーの記事です。」と出す（名前はサイトに書かない。src/lib/advent-note.ts）
-    adventCalendar: z.boolean().default(false),
+    // true にすると、共有 URL の # 以降に文を付けて開いたときだけ、日付の下にその文を出す
+    // （例: アドベントカレンダーの告知。文の中身はサイトに書かない。src/lib/link-note.ts）
+    linkNote: z.boolean().default(false),
     // true の記事は npm run build に含めない（npm run dev では確認用に表示する）
     draft: z.boolean().default(false),
   }),

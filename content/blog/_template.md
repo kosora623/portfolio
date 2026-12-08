@@ -10,7 +10,7 @@ tags:
 #   - oneday-op
 # image: /blog-images/xx.png # 共有したときの画像（1200×630 推奨）。省略すると自動で作ります
 # updated: 2026-11-20 # 記事を直した日（省略可）。書くと日付の横に「更新」と出ます
-# adventCalendar: true # アドベントカレンダーの記事。共有 URL の末尾に #ac=カレンダー名&day=8 を付けて開いたときだけ告知が出ます
+# linkNote: true # 共有 URL の末尾に #note=好きな文 か #ac=アドカレ名&day=8 を付けて開いたときだけ、日付の下にその文が出ます（検索結果には出ません）
 draft: true # true の間は npm run build に含まれません（npm run dev では表示されます）
 ---
 

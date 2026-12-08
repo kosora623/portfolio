@@ -33,8 +33,8 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   <p class="crumb mono"><a href="/blog" class="link">blog</a></p>
   <h1>{post.title}</h1>
   <PostMeta post={post} linkTags />
-  {/* アドベントカレンダーの告知。中身は空で出し、URL の # 以降にカレンダー名があるときだけ JS が埋める */}
-  {post.adventCalendar && <p class="advent-note" hidden />}
+  {/* 共有リンクから開いた人にだけ見せる一文。中身は空で出し、URL の # 以降に文があるときだけ JS が埋める */}
+  {post.linkNote && <p class="link-note" hidden />}
   {
     toc.length > 0 && (
       <nav class="toc" aria-labelledby="toc-label">
@@ -117,14 +117,13 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
 <ImageLightbox />
 
 <script>
-  import { adventNoteParts, parseAdventHash } from '@/lib/advent-note';
+  import { parseLinkNote } from '@/lib/link-note';
 
-  const box = document.querySelector<HTMLElement>('.advent-note');
-  const note = box && parseAdventHash(location.hash);
+  const box = document.querySelector<HTMLElement>('.link-note');
+  const note = box && parseLinkNote(location.hash);
   if (box && note) {
-    const { before, label, after } = adventNoteParts(note);
-    const middle = note.url ? Object.assign(document.createElement('a'), { href: note.url, textContent: label }) : label;
-    if (middle instanceof HTMLAnchorElement) middle.rel = 'noopener noreferrer';
+    const { before, label, after, url } = note;
+    const middle = url ? Object.assign(document.createElement('a'), { href: url, textContent: label, rel: 'noopener noreferrer' }) : label;
     box.replaceChildren(before, middle, after);
     box.hidden = false;
   }
@@ -237,8 +236,8 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     margin-top: 24px;
     padding-top: 36px;
   }
-  /* アドベントカレンダーの告知: 日付の下に小さく 1 行 */
-  .advent-note {
+  /* 共有リンクから開いた人にだけ見せる一文: 日付の下に小さく */
+  .link-note {
     margin-top: 14px;
     padding: 10px 14px;
     border-left: 2px solid var(--color-line);
@@ -247,10 +246,10 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     font-size: 14px;
     line-height: 1.7;
   }
-  .advent-note[hidden] {
+  .link-note[hidden] {
     display: none;
   }
-  .advent-note :global(a) {
+  .link-note :global(a) {
     color: var(--color-link);
   }
   .toc {
