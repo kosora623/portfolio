@@ -33,6 +33,8 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   <p class="crumb mono"><a href="/blog" class="link">blog</a></p>
   <h1>{post.title}</h1>
   <PostMeta post={post} linkTags />
+  {/* アドベントカレンダーの告知。中身は空で出し、URL の # 以降にカレンダー名があるときだけ JS が埋める */}
+  {post.adventCalendar && <p class="advent-note" hidden />}
   {
     toc.length > 0 && (
       <nav class="toc" aria-labelledby="toc-label">
@@ -113,6 +115,20 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
 </article>
 
 <ImageLightbox />
+
+<script>
+  import { adventNoteParts, parseAdventHash } from '@/lib/advent-note';
+
+  const box = document.querySelector<HTMLElement>('.advent-note');
+  const note = box && parseAdventHash(location.hash);
+  if (box && note) {
+    const { before, label, after } = adventNoteParts(note);
+    const middle = note.url ? Object.assign(document.createElement('a'), { href: note.url, textContent: label }) : label;
+    if (middle instanceof HTMLAnchorElement) middle.rel = 'noopener noreferrer';
+    box.replaceChildren(before, middle, after);
+    box.hidden = false;
+  }
+</script>
 
 <script is:inline>
   // 共有リンク: 今のページの URL で作り直し、コピーと端末の共有メニューのボタンを出す
@@ -220,6 +236,22 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     border-top: 1px solid var(--color-line);
     margin-top: 24px;
     padding-top: 36px;
+  }
+  /* アドベントカレンダーの告知: 日付の下に小さく 1 行 */
+  .advent-note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 2px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-line) 25%, transparent);
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .advent-note[hidden] {
+    display: none;
+  }
+  .advent-note :global(a) {
+    color: var(--color-link);
   }
   .toc {
     margin-top: 24px;
