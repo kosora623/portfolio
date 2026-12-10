@@ -9,7 +9,7 @@ interface Props {
 const m = resolveMeta(Astro.props.meta, Astro.url.pathname, Astro.site);
 
 // 検索エンジン向けの構造化データ（JSON-LD）。絶対 URL が必要なので site が設定されているときだけ出す
-const path = toPublicPath(Astro.url.pathname);
+const path = Astro.props.meta.canonicalPath ?? toPublicPath(Astro.url.pathname);
 const home = Astro.site ? new URL('/', Astro.site).href : undefined;
 const person = {
   '@type': 'Person',

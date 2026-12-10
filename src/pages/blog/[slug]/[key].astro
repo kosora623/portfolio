@@ -1,0 +1,58 @@
+---
+/**
+ * 共有用の別 URL（/blog/<記事>/<キー>）。元の記事と同じ内容に、本文の前後の一文を足す。
+ * 文は環境変数 LINK_NOTE_… から読む（src/lib/link-notes.ts）。noindex・canonical は元の記事。
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogPostView from '@/components/blog/BlogPostView.astro';
+import { getPostEntries } from '@/lib/blog';
+import { renderEntryWithHeadings } from '@/lib/markdown/render';
+import { buildToc } from '@/lib/markdown/toc';
+import { getAllWorks } from '@/lib/works';
+import { noteSegments, parseLinkNotes } from '@/lib/link-notes';
+
+export const getStaticPaths = (async () => {
+  const entries = await getPostEntries();
+  const works = await getAllWorks();
+  const notes = parseLinkNotes(process.env, entries.map(e => e.post.slug));
+  return notes.map(note => {
+    const i = entries.findIndex(e => e.post.slug === note.post);
+    const { entry, post } = entries[i];
+    return {
+      params: { slug: note.post, key: note.key },
+      props: {
+        entry,
+        post,
+        works: works.filter(w => post.works.includes(w.slug)),
+        newer: entries[i - 1]?.post,
+        older: entries[i + 1]?.post,
+        top: note.top,
+        bottom: note.bottom,
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { entry, post, works, newer, older, top, bottom } = Astro.props;
+const { html, headings } = await renderEntryWithHeadings(entry);
+const toc = buildToc(headings);
+const image = post.image ?? `/og/blog/${post.slug}.png`;
+---
+
+<BaseLayout
+  robots="noindex"
+  meta={{ title: post.title, description: post.description, type: 'article', publishedTime: post.date, modifiedTime: post.updated, image, canonicalPath: `/blog/${post.slug}` }}
+>
+  <BlogPostView
+    post={post}
+    toc={toc}
+    works={works}
+    newer={newer}
+    older={older}
+    topNote={top ? noteSegments(top) : undefined}
+    bottomNote={bottom ? noteSegments(bottom) : undefined}
+  >
+    <Fragment set:html={html} />
+  </BlogPostView>
+</BaseLayout>

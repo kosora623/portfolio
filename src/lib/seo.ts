@@ -21,6 +21,8 @@ export interface PageMeta {
   publishedTime?: Date;
   /** 記事の更新日（article:modified_time に出力） */
   modifiedTime?: Date;
+  /** canonical / og:url に使うパス（省略時はこのページのパス）。共有用の別 URL で元の記事を指すときに使う */
+  canonicalPath?: string;
 }
 
 export interface ResolvedMeta {
@@ -48,7 +50,7 @@ export function resolveMeta(meta: PageMeta, pathname: string, siteUrl: URL | und
     title: meta.title === site.title ? meta.title : `${meta.title} | ${site.title}`,
     description: meta.description,
     type: meta.type ?? 'website',
-    url: abs(toPublicPath(pathname)),
+    url: abs(meta.canonicalPath ?? toPublicPath(pathname)),
     image,
     publishedTime: meta.type === 'article' && meta.publishedTime ? toJstIso(meta.publishedTime) : undefined,
     modifiedTime: meta.type === 'article' && meta.modifiedTime ? toJstIso(meta.modifiedTime) : undefined,
