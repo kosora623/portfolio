@@ -3,6 +3,7 @@
 import type { BlogPost } from '@/lib/blog-model';
 import type { WorkFromMd } from '@/lib/work-model';
 import type { TocItem } from '@/lib/markdown/toc';
+import type { NoteSegment } from '@/lib/link-notes';
 import PostMeta from './PostMeta.astro';
 import Icon from '../icons/Icon.astro';
 import LineIcon from '../icons/LineIcon.astro';
@@ -18,9 +19,12 @@ interface Props {
   newer?: BlogPost;
   /** 1 つ古い記事（ない場合は undefined） */
   older?: BlogPost;
+  /** 共有用の別 URL（src/lib/link-notes.ts）で本文の前後に足す文 */
+  topNote?: NoteSegment[];
+  bottomNote?: NoteSegment[];
 }
 
-const { post, toc = [], works = [], newer, older } = Astro.props;
+const { post, toc = [], works = [], newer, older, topNote, bottomNote } = Astro.props;
 
 /** 共有リンク。site が設定されていれば絶対 URL で作り、なければ JS がページの URL で作り直す */
 const pageUrl = Astro.site ? new URL(`/blog/${post.slug}`, Astro.site).href : `/blog/${post.slug}`;
@@ -33,8 +37,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   <p class="crumb mono"><a href="/blog" class="link">blog</a></p>
   <h1>{post.title}</h1>
   <PostMeta post={post} linkTags />
-  {/* 共有リンクから開いた人にだけ見せる一文。中身は空で出し、URL の # 以降に文があるときだけ JS が埋める */}
-  {post.linkNote && <p class="link-note" hidden />}
+  {topNote && <p class="link-note">{topNote.map(s => (s.href ? <a href={s.href}>{s.text}</a> : s.text))}</p>}
   {
     toc.length > 0 && (
       <nav class="toc" aria-labelledby="toc-label">
@@ -54,6 +57,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   <div class="post-grid">
     <div class="prose body">
       <slot />
+      {bottomNote && <p class="link-note bottom">{bottomNote.map(s => (s.href ? <a href={s.href}>{s.text}</a> : s.text))}</p>}
     </div>
     {
       toc.length > 0 && (
@@ -71,7 +75,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     }
   </div>
   <footer class="post-end">
-    <div class="share mono" data-title={shareText}>
+    <div class="share mono" data-title={shareText} data-path={`/blog/${post.slug}`}>
       <span class="share-label">共有</span>
       <a href={xHref} target="_blank" rel="noopener noreferrer" data-share="x"><Icon name="x" class="brand-icon" />X</a>
       <a href={bskyHref} target="_blank" rel="noopener noreferrer" data-share="bluesky"><Icon name="bluesky" class="brand-icon" />Bluesky</a>
@@ -116,25 +120,13 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
 
 <ImageLightbox />
 
-<script>
-  import { parseLinkNote } from '@/lib/link-note';
-
-  const box = document.querySelector<HTMLElement>('.link-note');
-  const note = box && parseLinkNote(location.hash);
-  if (box && note) {
-    const { before, label, after, url } = note;
-    const middle = url ? Object.assign(document.createElement('a'), { href: url, textContent: label, rel: 'noopener noreferrer' }) : label;
-    box.replaceChildren(before, middle, after);
-    box.hidden = false;
-  }
-</script>
-
 <script is:inline>
   // 共有リンク: 今のページの URL で作り直し、コピーと端末の共有メニューのボタンを出す
   (() => {
     const box = document.querySelector('.share');
     if (!box) return;
-    const url = location.origin + location.pathname;
+    // 共有用の別 URL（/blog/<記事>/<キー>）で開いていても、共有するのは元の記事の URL
+    const url = location.origin + (box.dataset.path || location.pathname);
     const title = box.dataset.title || document.title;
     const x = box.querySelector('[data-share="x"]');
     const bsky = box.querySelector('[data-share="bluesky"]');
@@ -236,7 +228,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     margin-top: 24px;
     padding-top: 36px;
   }
-  /* 共有リンクから開いた人にだけ見せる一文: 日付の下に小さく */
+  /* 共有用の別 URL だけで出す、本文の前後の一文 */
   .link-note {
     margin-top: 14px;
     padding: 10px 14px;
@@ -246,11 +238,15 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     font-size: 14px;
     line-height: 1.7;
   }
-  .link-note[hidden] {
-    display: none;
+  .link-note.bottom {
+    margin-top: 40px;
   }
-  .link-note :global(a) {
+  .link-note a {
     color: var(--color-link);
+    text-decoration: none;
+  }
+  .link-note a:hover {
+    text-decoration: underline;
   }
   .toc {
     margin-top: 24px;

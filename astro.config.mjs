@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeContent from './src/lib/markdown/rehype-content.ts';
+import { isLinkNotePath } from './src/lib/link-notes.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,7 +17,8 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   // sitemap-index.xml / sitemap-0.xml を出力する（site が未設定のときは何もしない）
-  integrations: [sitemap()],
+  // 共有用の別 URL（/blog/<記事>/<キー>。src/lib/link-notes.ts）は載せない
+  integrations: [sitemap({ filter: page => !isLinkNotePath(new URL(page).pathname) })],
   vite: {
     plugins: [tailwindcss()],
   },
