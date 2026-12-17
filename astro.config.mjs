@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeContent from './src/lib/markdown/rehype-content.ts';
+import remarkSkipMissingImages from './src/lib/markdown/remark-skip-missing-images.ts';
 import { isLinkNotePath } from './src/lib/link-notes.ts';
 
 // https://astro.build/config
@@ -27,6 +28,7 @@ export default defineConfig({
     // ここは Astro 標準の render() を使う場合のための設定。
     syntaxHighlight: 'shiki',
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' }, defaultColor: false },
-    processor: unified({ smartypants: false, rehypePlugins: [rehypeContent] }),
+    // 存在しない相対パスの画像でページ全体が 500 にならないよう、Astro 側の処理からは取り除く
+    processor: unified({ smartypants: false, remarkPlugins: [remarkSkipMissingImages], rehypePlugins: [rehypeContent] }),
   },
 });

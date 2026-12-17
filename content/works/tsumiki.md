@@ -1,0 +1,15 @@
+---
+slug: tsumiki
+title: 自習アプリ「TSUMIKI」
+year: 2026
+month: 11
+tags:
+  - code
+summary: 積んだままの記事や動画を空き時間に読めるように提案するWebアプリ
+thumbnailUrl: /works-images/preparation.jpg
+draft: true
+---
+
+積んだままの技術記事などを空き時間に合う形にして提案する自習アプリ。名前は「積み記事」と「積み木」から来ています。
+
+使い方は後で読もう(見よう)と思っている記事や動画、Xのブックマーク([Bookmark Sorter](/works/bookmark-sorter) の書き出し)などを放り込んでおくだけです。暇なときに空き時間と気分を選ぶと、自分が積んだものの中から、その時間でできることを提案します。

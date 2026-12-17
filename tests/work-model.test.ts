@@ -40,3 +40,8 @@ test('adjacentWorks: 前後の作品。端と存在しない slug', () => {
   assert.deepEqual(adjacentWorks(list, 'a'), { newer: undefined, older: list[1] });
   assert.deepEqual(adjacentWorks(list, 'none'), {});
 });
+
+test('normalizeWork: draft は true のときだけ true', () => {
+  assert.equal(normalizeWork({ title: 'A', year: 2025, draft: true }, '', 'a').draft, true);
+  assert.equal(normalizeWork({ title: 'A', year: 2025 }, '', 'a').draft, false);
+});

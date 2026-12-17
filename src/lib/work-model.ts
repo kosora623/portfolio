@@ -13,6 +13,8 @@ export interface WorkFromMd {
   tags: string[];
   summary: string;
   thumbnailUrl?: string;
+  /** 下書き（開発サーバーでだけ表示される） */
+  draft?: boolean;
   content?: string;
 }
 
@@ -30,6 +32,7 @@ export function normalizeWork(
     tags: (data.tags as string[] | undefined) ?? [],
     summary: (data.summary as string | undefined) ?? '',
     thumbnailUrl: (data.thumbnailUrl as string | undefined) ?? undefined,
+    draft: data.draft === true,
     content: content ?? '',
   } as WorkFromMd;
 }

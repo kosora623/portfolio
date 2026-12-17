@@ -1,0 +1,80 @@
+---
+// 本文の横スライドのギャラリー（.content-gallery、rehype-content.ts が作る）に、
+// 左右の矢印ボタンと、何枚目かを示す点（ページ送り）を足す。
+// JS がない環境では、ボタンも点も出ず、横スクロールだけで見られる。見た目は global.css の .gallery-*
+---
+
+<script is:inline>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const arrow = d =>
+      `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" /></svg>`;
+
+    document.querySelectorAll('.prose .content-gallery').forEach(gallery => {
+      const items = [...gallery.children];
+      if (items.length < 2) return;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'gallery';
+      gallery.replaceWith(wrap);
+      wrap.append(gallery);
+
+      const button = (cls, label, d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `gallery-arrow ${cls}`;
+        b.setAttribute('aria-label', label);
+        b.innerHTML = arrow(d);
+        wrap.append(b);
+        return b;
+      };
+      const prev = button('gallery-prev', '前の画像', 'M15 5l-7 7 7 7');
+      const next = button('gallery-next', '次の画像', 'M9 5l7 7-7 7');
+
+      const nav = document.createElement('div');
+      nav.className = 'gallery-dots';
+      const dots = items.map((_, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', `${i + 1} 枚目の画像`);
+        d.addEventListener('click', () => go(i));
+        nav.append(d);
+        return d;
+      });
+      wrap.append(nav);
+
+      // いま先頭に見えている画像の番号。右端まで送ったときは最後の 1 枚とみなす
+      const current = () => {
+        const max = gallery.scrollWidth - gallery.clientWidth;
+        if (gallery.scrollLeft >= max - 2) return items.length - 1;
+        let best = 0;
+        items.forEach((item, i) => {
+          if (Math.abs(item.offsetLeft - gallery.scrollLeft) < Math.abs(items[best].offsetLeft - gallery.scrollLeft)) best = i;
+        });
+        return best;
+      };
+      const go = i => {
+        const t = Math.max(0, Math.min(items.length - 1, i));
+        gallery.scrollTo({ left: items[t].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+      };
+      const update = () => {
+        const i = current();
+        dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+        prev.disabled = gallery.scrollLeft <= 2;
+        next.disabled = i === items.length - 1;
+      };
+
+      prev.addEventListener('click', () => go(current() - 1));
+      next.addEventListener('click', () => go(current() + 1));
+      gallery.addEventListener('scroll', update, { passive: true });
+      gallery.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          go(current() + (e.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      addEventListener('resize', update);
+      update();
+    });
+  })();
+</script>

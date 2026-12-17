@@ -66,6 +66,7 @@ const filters = [
                     {tagInfo[t].name}
                   </span>
                 ))}
+                {work.draft && <span class="draft">下書き</span>}
               </span>
             </a>
           </li>
@@ -213,6 +214,12 @@ const filters = [
   .tag :global(.line-icon) {
     width: 14px;
     height: 14px;
+  }
+  /* ブログの下書きラベル（PostMeta.astro）と同じ見た目 */
+  .draft {
+    color: var(--color-ink);
+    border: 1px solid currentColor;
+    padding: 0 6px;
   }
 
   @media (max-width: 900px) {

@@ -10,12 +10,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** /works-images/01/a.jpg → /works-images/thumbs/01/a.webp */
+/** /works-images/<slug>/a.jpg → /works-images/thumbs/<slug>/a.webp */
 export function thumbPathFor(url: string): string {
   return url.replace(/^\/works-images\//, '/works-images/thumbs/').replace(/\.[^./]+$/, '.webp');
 }
 
-/** /works-images/01/a.jpg → /opt/works-images/01/a.webp */
+/** /works-images/<slug>/a.jpg → /opt/works-images/<slug>/a.webp */
 export function optimizedPathFor(url: string): string {
   return '/opt' + url.replace(/\.[^./]+$/, '.webp');
 }

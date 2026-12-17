@@ -6,6 +6,7 @@
  *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする。
  *   AVIF 版もあれば <picture> に入れ、AVIF を先、WebP を後に置く（対応しているブラウザは AVIF を使う）。
  *   リンクの中にない画像は、元の画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
+ * - 空行を挟まずに並べた 2 枚以上の画像は <div class="content-gallery"> にまとめ、横にスライドして見られるようにする
  * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
  *   （Shiki の data-language）を出し、記事ページの JS が右にコピーボタンを足す
  * - a: 外部リンク（http/https）は新しいタブで開く（見た目は CSS の .prose a）
@@ -60,9 +61,10 @@ function youtubeFacade(src: string): string {
   const id = src.split('/embed/')[1];
   const player = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
   return (
-    '<style>*{margin:0}html,body{height:100%;background:#1d2129}' +
+    // img は block にする（インラインのままだと下に文字の行の隙間ができ、数 px はみ出してスクロールバーが出る）
+    '<style>*{margin:0}html,body{height:100%;overflow:hidden;background:#1d2129}' +
     'a{display:block;height:100%;position:relative}' +
-    'img{width:100%;height:100%;object-fit:cover}' +
+    'img{display:block;width:100%;height:100%;object-fit:cover}' +
     'span{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:12px;background:rgba(0,0,0,.72)}' +
     'span::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}' +
     'a:hover span,a:focus-visible span{background:#d00}a:focus-visible{outline:3px solid #fff;outline-offset:-3px}</style>' +
@@ -115,6 +117,11 @@ function transformParagraph(p: Element): Child[] | null {
   const [first] = p.children;
   if (p.children.length === 1 && isElement(first, 'img')) {
     return p.children; // 画像だけの段落は <p> で包まない
+  }
+  // 空行を挟まずに並べた画像（画像だけの段落に 2 枚以上）は、横にスライドして見るギャラリーにする
+  const imgs = p.children.filter((c): c is Element => isElement(c, 'img'));
+  if (imgs.length >= 2 && p.children.every(c => isElement(c, 'img') || isElement(c, 'br') || (c.type === 'text' && /^[\s　]*$/.test(c.value)))) {
+    return [el('div', { className: ['content-gallery'], tabIndex: 0, role: 'region', ariaLabel: '画像ギャラリー（横にスクロール）' }, imgs)]; // 各画像は walk で content-image に包まれる
   }
   // 埋め込みにするのは、URL をそのまま 1 行に書いた段落だけ。
   // 「[動画はこちらから](URL)」のように文字を付けたリンクはリンクのまま残す

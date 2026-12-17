@@ -226,6 +226,25 @@ img {
 .prose .copy-button { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--color-muted); font: inherit; cursor: pointer; }
 .prose .copy-button:hover { background: var(--color-paper); color: var(--color-link); }
 .prose .content-image img { display: block; width: 100%; border: 1px solid var(--color-line); background: var(--color-thumb); }
+/* 空行なしで並べた画像は、横にスライドして見るギャラリー（rehype-content.ts）。JS なしで scroll-snap を使う */
+.prose .content-gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
+.prose .content-gallery > .content-image { flex: 0 0 85%; scroll-snap-align: start; }
+.prose .content-gallery img { height: auto; }
+.prose .content-gallery { position: relative; } /* 画像の offsetLeft をギャラリー基準にする（ImageGallery.astro） */
+/* JS が足す矢印ボタンと点（ImageGallery.astro）。JS があるときは点で位置が分かるので、スクロールバーは隠す */
+.prose .gallery { position: relative; }
+.prose .gallery .content-gallery { scrollbar-width: none; padding-bottom: 0; }
+.prose .gallery .content-gallery::-webkit-scrollbar { display: none; }
+.prose .gallery-arrow { position: absolute; top: calc(50% - 16px); translate: 0 -50%; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(0 0 0 / 0.5); color: #fff; cursor: pointer; transition: opacity 0.15s; }
+.prose .gallery-arrow:hover { background: rgb(0 0 0 / 0.7); }
+.prose .gallery-arrow:disabled { opacity: 0; pointer-events: none; }
+.prose .gallery-prev { left: 8px; }
+.prose .gallery-next { right: 8px; }
+.prose .gallery-dots { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+.prose .gallery-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.prose .gallery-dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--color-line); transition: background 0.15s, transform 0.15s; }
+.prose .gallery-dots button:hover::before { background: var(--color-muted); }
+.prose .gallery-dots button[aria-current="true"]::before { background: var(--color-link); transform: scale(1.25); }
 /* 見出しへのリンク（#）。ふだんは薄く、見出しにカーソルを乗せたときだけ少し濃くする */
 .prose .heading-anchor { margin-left: 0.4em; color: var(--color-line); border-bottom: 0; font-weight: 400; text-decoration: none; }
 .prose :is(h2, h3, h4):hover .heading-anchor, .prose .heading-anchor:focus-visible { color: var(--color-muted); }

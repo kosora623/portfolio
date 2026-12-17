@@ -1,15 +1,15 @@
 ---
 slug: M3-2025-autumn
-title: "M3-2025-秋"
+title: "楽曲「Symphony No.210 - Daudr」"
 year: 2025
 month: 10
 tags:
   - music
   - video
-summary: "準備中のページです。"
+summary: "2025M3秋で作成した曲"
 thumbnailUrl: /works-images/preparation.jpg
-# 内容ができたら false にする（または行ごと消す）
-draft: true
 ---
 
-準備中の内容です。
+アルバム「ĐëmølisheR」に1曲書きました。ジャンルはGothic Hardcoreよ。
+
+https://youtu.be/HIg6V9uSZZI?si=xBM-_Y04fkZq8sMu
