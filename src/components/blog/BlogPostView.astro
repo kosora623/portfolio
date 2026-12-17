@@ -209,9 +209,14 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
 </script>
 
 <style>
-  /* 本文の幅（.prose と同じ 36em）の列をページの中央に置く。広い画面で右だけが空かないように */
+  /*
+   * 本文の列をページの中央に置く。広い画面で右だけが空かないように。
+   * ブログ記事の本文は 48em（1 行約 48 文字。D-78）。PC では本文と右の目次を合わせた幅がヘッダーの幅とほぼ揃う。
+   * Works の本文（.prose の 36em）はそのまま
+   */
   article {
-    max-width: 36em;
+    --post-width: 48em;
+    max-width: var(--post-width);
     margin-inline: auto;
   }
   .crumb {
@@ -226,6 +231,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     padding-block: 10px 6px;
   }
   .body {
+    max-width: var(--post-width);
     border-top: 1px solid var(--color-line);
     margin-top: 24px;
     padding-top: 36px;
@@ -324,11 +330,11 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   }
   @media (min-width: 1000px) {
     article.has-side {
-      max-width: calc(36em + 276px);
+      max-width: calc(var(--post-width) + 276px);
     }
     .has-side .post-grid {
       display: grid;
-      grid-template-columns: minmax(0, 36em) 220px;
+      grid-template-columns: minmax(0, var(--post-width)) 220px;
       gap: 56px;
       align-items: start;
     }
@@ -391,7 +397,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
     }
   }
   .post-end {
-    max-width: 36em;
+    max-width: var(--post-width);
     margin-top: 56px;
     border-top: 1px solid var(--color-line);
   }
