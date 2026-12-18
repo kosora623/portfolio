@@ -4,7 +4,7 @@ date: 2026-12-18
 description: "ご飯食べヨ"
 tags:
   - 機械学習
-draft: true
+draft: false
 ---
 
 この記事はデジクリ Advent Calendar 2026 18日目の記事です。
