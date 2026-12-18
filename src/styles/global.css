@@ -209,6 +209,28 @@ img {
 .prose ol { list-style: decimal; }
 .prose li + li { margin-top: 0.3em; }
 .prose blockquote { padding-left: 1em; border-left: 3px solid var(--color-line); color: var(--color-muted); }
+/* 大きな字の段落（「[!big] 文」。rehype-content.ts） */
+.prose .content-big { font-size: 1.6em; font-weight: 700; line-height: 1.5; }
+/* 折りたたみ（「> [!fold] タイトル」。rehype-content.ts）。閉じた状態ではタイトルだけを出す */
+.prose .content-fold { border-left: 3px solid var(--color-line); padding-left: 1em; }
+.prose .content-fold > summary { display: flex; align-items: center; gap: 8px; width: fit-content; cursor: pointer; color: var(--color-muted); font-weight: 700; list-style: none; }
+.prose .content-fold > summary::-webkit-details-marker { display: none; }
+.prose .content-fold > summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.prose .content-fold[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.prose .content-fold > summary:hover { color: var(--color-link); }
+.prose .content-fold-body { margin-top: 0.6em; }
+.prose .content-fold-body > * + * { margin-top: 1.4em; }
+.prose .content-fold-body > h3:first-child { margin-top: 0.6em; }
+/* 見出しで開閉する折りたたみ。見出しの左に「>」を置き、開くと下を向く。h2 なら節の区切り線も h2 と同じに引く */
+.prose .content-fold-heading { border-left: 0; padding-left: 0; }
+.prose > .content-fold-heading:has(> summary > h2) { margin-top: 2.6em; padding-top: 1.3em; border-top: 1px solid var(--color-line); }
+.prose .content-fold-heading > summary { width: auto; color: inherit; font-weight: inherit; }
+.prose .content-fold-heading > summary::after { content: none; }
+.prose .content-fold-heading > summary::before { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.prose .content-fold-heading[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+.prose .content-fold-heading > summary > :is(h2, h3, h4) { margin: 0; }
+.prose .content-fold-heading > summary:hover > :is(h2, h3, h4) { color: var(--color-link); }
+.prose .content-fold-heading > .content-fold-body { margin-top: 1.4em; }
 .prose :not(pre) > code { font-family: var(--font-mono); font-size: 0.9em; padding: 0.1em 0.35em; background: var(--color-thumb); }
 .prose pre { padding: 1em; overflow-x: auto; background: var(--color-thumb); font-family: var(--font-mono); font-size: 0.875em; line-height: 1.7; }
 .prose hr { border: 0; border-top: 1px solid var(--color-line); }
@@ -225,11 +247,12 @@ img {
 .prose .code-block pre { margin: 0; padding: 14px 16px; background: none; font-size: 0.84em; }
 .prose .copy-button { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--color-muted); font: inherit; cursor: pointer; }
 .prose .copy-button:hover { background: var(--color-paper); color: var(--color-link); }
-.prose .content-image img { display: block; width: 100%; border: 1px solid var(--color-line); background: var(--color-thumb); }
+/* 横長の画像は列の幅いっぱい、正方形・縦長の画像は画面の高さの 75% までに縮めて中央に置く（小さい画像は引き伸ばさない） */
+.prose .content-image img { display: block; width: auto; max-width: 100%; height: auto; max-height: 75vh; margin-inline: auto; border: 1px solid var(--color-line); background: var(--color-thumb); }
 /* 空行なしで並べた画像は、横にスライドして見るギャラリー（rehype-content.ts）。JS なしで scroll-snap を使う */
 .prose .content-gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
 .prose .content-gallery > .content-image { flex: 0 0 85%; scroll-snap-align: start; }
-.prose .content-gallery img { height: auto; }
+.prose .content-gallery img { width: 100%; height: auto; max-height: none; }
 .prose .content-gallery { position: relative; } /* 画像の offsetLeft をギャラリー基準にする（ImageGallery.astro） */
 /* JS が足す矢印ボタンと点（ImageGallery.astro）。JS があるときは点で位置が分かるので、スクロールバーは隠す */
 .prose .gallery { position: relative; }

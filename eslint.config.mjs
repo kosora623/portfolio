@@ -4,7 +4,8 @@ import astro from 'eslint-plugin-astro';
 
 export default defineConfig(
   {
-    ignores: ['node_modules/**', 'out/**', 'dist/**', '.astro/**'],
+    // .github/modernize は外部ツールが生成するファイル（git の管理外）
+    ignores: ['node_modules/**', 'out/**', 'dist/**', '.astro/**', '.github/modernize/**'],
   },
   tseslint.configs.recommended,
   astro.configs.recommended,

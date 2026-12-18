@@ -10,7 +10,10 @@
  * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
  *   （Shiki の data-language）を出し、記事ページの JS が右にコピーボタンを足す
  * - a: 外部リンク（http/https）は新しいタブで開く（見た目は CSS の .prose a）
- * - p: 空白（全角スペースを含む）だけの段落は出力しない。画像だけの段落は <p> を外す。先頭がリンクの段落で、リンク先が動画なら埋め込みに置き換える
+ * - p: 空白（全角スペースを含む）だけの段落は出力しない。画像だけの段落は <p> を外す。先頭がリンクの段落で、リンク先が動画なら埋め込みに置き換える。
+ *   「[!big] 文」で始まる段落は大きな字（<p class="content-big">）にする
+ * - blockquote: 「> [!fold] タイトル」で始まる引用は折りたたみ（<details class="content-fold">）にする。
+ *   タイトルを書かずに「> [!fold]」の次の行を見出しにすると、その見出しで開閉する
  * - 生の HTML（raw ノード）は出力しない（react-markdown は rehype-raw なしでは HTML を描画しなかったため）
  * - h2〜h4: 見出しの文字から id を付け、見出しへのリンク（#）を末尾に置く（見出し単位で URL を共有できるように）
  */
@@ -111,10 +114,17 @@ function isBareUrlParagraph(p: Element): boolean {
   return text === String(a.properties.href ?? '').trim();
 }
 
+const BIG_MARKER = /^\s*\[!big\][ \t]*/i;
+
 /** 段落を置き換える要素の配列を返す（変更しない場合は null） */
 function transformParagraph(p: Element): Child[] | null {
   if (isBlankParagraph(p)) return [];
   const [first] = p.children;
+  // 「[!big] 文」で始まる段落は大きな字で出す（[!big] は消す）
+  if (first?.type === 'text' && BIG_MARKER.test(first.value)) {
+    const rest = [{ ...first, value: first.value.replace(BIG_MARKER, '') }, ...p.children.slice(1)];
+    return [el('p', { className: ['content-big'] }, rest)];
+  }
   if (p.children.length === 1 && isElement(first, 'img')) {
     return p.children; // 画像だけの段落は <p> で包まない
   }
@@ -166,11 +176,59 @@ function decorateHeading(h: Element, used: Map<string, number>) {
   );
 }
 
+const FOLD_MARKER = /^\s*\[!fold\][ \t]*/i;
+
+/**
+ * 「> [!fold] タイトル」で始まる引用を、折りたたみ（<details>）にする。
+ * 1 行目（[!fold] の後ろ、改行まで）を <summary> に、残りを中身にする。該当しなければ null
+ */
+function foldBlockquote(bq: Element): Element | null {
+  const firstIndex = bq.children.findIndex(c => c.type === 'element');
+  const first = bq.children[firstIndex];
+  if (!first || !isElement(first, 'p')) return null;
+  const head = first.children[0];
+  if (!head || head.type !== 'text' || !FOLD_MARKER.test(head.value)) return null;
+
+  const inline = [{ ...head, value: head.value.replace(FOLD_MARKER, '') }, ...first.children.slice(1)];
+  const summary: ElementContent[] = [];
+  const rest: ElementContent[] = [];
+  for (const c of inline) {
+    if (rest.length === 0 && c.type === 'text' && c.value.includes('\n')) {
+      const i = c.value.indexOf('\n');
+      summary.push({ ...c, value: c.value.slice(0, i) });
+      rest.push({ ...c, value: c.value.slice(i + 1) });
+    } else if (rest.length === 0 && !isElement(c as Child, 'br')) {
+      summary.push(c);
+    } else {
+      rest.push(c);
+    }
+  }
+  const body = [
+    ...(rest.length && !isBlankParagraph(el('p', {}, rest)) ? [el('p', {}, rest)] : []),
+    ...bq.children.slice(firstIndex + 1),
+  ];
+  // 「> [!fold]」の行にタイトルがなく、次が見出しなら、その見出しを開閉ボタンにする（見出しは目次にも残る）
+  const titleless = summary.every(c => c.type === 'text' && /^[\s　]*$/.test(c.value));
+  const firstBody = body.findIndex(c => c.type === 'element');
+  const heading = body[firstBody];
+  if (titleless && heading && heading.type === 'element' && headingTags.has(heading.tagName)) {
+    return el('details', { className: ['content-fold', 'content-fold-heading'] }, [
+      el('summary', {}, [heading]),
+      el('div', { className: ['content-fold-body'] }, body.slice(firstBody + 1)),
+    ]);
+  }
+  return el('details', { className: ['content-fold'] }, [
+    el('summary', {}, summary.length ? summary : [{ type: 'text', value: '詳しく見る' }]),
+    el('div', { className: ['content-fold-body'] }, body),
+  ]);
+}
+
 function walk(parent: Parent, used: Map<string, number>, inLink = false) {
   const next: Child[] = [];
-  for (const child of parent.children as Child[]) {
+  for (let child of parent.children as Child[]) {
     // raw ノードは remark-rehype の allowDangerousHtml で作られる（hast の型定義には含まれない）
     if ((child as { type: string }).type === 'raw') continue;
+    if (isElement(child, 'blockquote')) child = foldBlockquote(child) ?? child;
     if (isElement(child, 'p')) {
       const replaced = transformParagraph(child);
       if (replaced) {
