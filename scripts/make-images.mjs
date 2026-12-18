@@ -16,7 +16,7 @@
  * 生成していない画像は、元の画像をそのまま表示する（src/lib/thumbnail.ts）。
  */
 import { createRequire } from 'node:module';
-import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { thumbPathFor, optimizedPathFor, avifPathFor, OPTIMIZED_MANIFEST } from '../src/lib/thumbnail.ts';
 
@@ -39,6 +39,17 @@ for (const dir of ['content/works', 'content/blog']) {
   }
 }
 
+/** public/ に元の画像がなければ警告して飛ばす（1 枚欠けていても、ほかの画像は作る） */
+async function exists(url) {
+  try {
+    await access(join(root, 'public', url));
+    return true;
+  } catch {
+    console.warn(`skip  ${url}（public/ にファイルがありません）`);
+    return false;
+  }
+}
+
 const kb = n => `${Math.round(n / 1024)} KB`;
 
 // AVIF の画質。WebP と見た目が同じくらいになる値（AVIF は数値が低くても WebP より劣化が目立ちにくい）
@@ -53,6 +64,7 @@ async function writeBoth(pipeline, webpOut, webpOptions) {
 const sizes = ({ webp, avif }) => `webp ${kb(webp.size)} / avif ${kb(avif.size)}`;
 
 for (const url of [...thumbs].sort()) {
+  if (!(await exists(url))) continue;
   const out = join(root, 'public', thumbPathFor(url));
   await mkdir(dirname(out), { recursive: true });
   const pipeline = sharp(join(root, 'public', url))
@@ -64,6 +76,7 @@ for (const url of [...thumbs].sort()) {
 
 const manifest = {};
 for (const url of [...bodies].sort()) {
+  if (!(await exists(url))) continue;
   const src = optimizedPathFor(url);
   const out = join(root, 'public', src);
   await mkdir(dirname(out), { recursive: true });
