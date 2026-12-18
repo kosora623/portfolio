@@ -71,7 +71,8 @@ function layout(post: BlogPost): { tree: Node; titleText: string; monoText: stri
             post.title,
           ),
         ),
-        h({ justifyContent: 'space-between', alignItems: 'center', fontFamily: 'JetBrains Mono' }, [
+        // タグなどの日本語は JetBrains Mono にないので、Noto Sans JP（400）で描く
+        h({ justifyContent: 'space-between', alignItems: 'center', fontFamily: 'JetBrains Mono, Noto Sans JP' }, [
           h({ fontSize: 24, color: color.muted, whiteSpace: 'pre' }, meta),
           h({ alignItems: 'center', gap: 12, fontSize: 28, fontWeight: 500 }, [square, site.shortName]),
         ]),
@@ -91,6 +92,7 @@ export async function renderPostOgImage(post: BlogPost): Promise<Uint8Array<Arra
       { name: 'Noto Sans JP', data: await loadGoogleFont('Noto Sans JP', 700, titleText), weight: 700 as const },
       { name: 'JetBrains Mono', data: await loadGoogleFont('JetBrains Mono', 400, monoText), weight: 400 as const },
       { name: 'JetBrains Mono', data: await loadGoogleFont('JetBrains Mono', 500, monoText), weight: 500 as const },
+      { name: 'Noto Sans JP', data: await loadGoogleFont('Noto Sans JP', 400, monoText), weight: 400 as const },
     ];
   } catch (e) {
     console.warn(`[og-image] ${post.slug}: ${(e as Error).message}。共通の OGP 画像を使います`);
