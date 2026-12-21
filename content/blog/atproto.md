@@ -14,7 +14,7 @@ works:
 デジクリは芝浦工業大学の創作サークルです。
 デジクリについて、詳しくは[こちらのサイト](https://digicre.net/)をご覧ください。
 
-同日21日目の記事Part2は、22nd / 五月病さんより「[なんか書きます]()」です。
+同日21日目の記事Part1は、22nd / 五月病さんより「[なんか書きます]()」です。
 また、20日目の記事は、23rd / ひもろぎさんの「[\~2026良かった音楽集~](https://note.com/himorogi_2r96/n/n99fd207ee7db?app_launch=false)」と21st / ロペさんの「[WiiリモコンでUnityを触る](https://note.com/ropera_88/n/n6f4d0446cb00)」です。
 
 ## はじめに
@@ -36,9 +36,7 @@ https://note.com/shiva_sun48/n/n5ce4ed60544f
 ![](/works-images/pikkles/s5.png)
 ![](/works-images/pikkles/s6.png)
 
-https://pikkles.kosora623.com
-
-PikklesはAT Protocolを使って作りました。この記事では、作りながら知ったことを書いていこうと思います。
+PikklesはAT Protocolを使って作りました。この記事では、作りながら知ったことを書いていきます。
 
 ## AT Protocolとは
 
@@ -135,19 +133,24 @@ Pikklesはハッカソンで作ったアプリなので、いつまで動くか�
 
 実は、Blueskyのアカウントを持っている人は、もうAT Protocolのアカウントも持っています。自分のPDSの中身は[PDSls](https://pdsls.dev/)で見られるので、ぜひハンドルを入れてのぞいてみてください。投稿やいいねが1件ずつ記録として並んでいるのが見られます。
 
-Pikklesでステッカーを作ると、そこに `com.kosora623.pikkles.sticker` が増えるはずです。よかったら触ってみてね~
+そこにPikklesのステッカーが並んだら、私はとてもうれしいです。よかったら触ってみてね~
 
 https://pikkles.kosora623.com
 
-## 出典・参考
+### 追記
+しばしばんへ。
+私は、田舎風のﾎﾞﾄﾞﾎﾞﾄﾞカレー派です。
 
-- AT Protocol 公式サイト: https://atproto.com/ja
-- プロトコル概要（AT Protocol 公式）: https://atproto.com/ja/guides/overview
-- 分散システムエンジニアのためのatproto（AT Protocol 公式）: https://atproto.com/ja/articles/atproto-for-distsys-engineers
-- Lexicon（AT Protocol 仕様）: https://atproto.com/specs/lexicon#lexicon-publication-and-resolution
-- bluesky-social/atproto（GitHub）: https://github.com/bluesky-social/atproto
-- Lexicon Garden: https://lexicon.garden/
-- PDSls: https://pdsls.dev/
+> [!fold]
+> ## 出典・参考
+>
+> - AT Protocol 公式サイト: https://atproto.com/ja
+> - プロトコル概要（AT Protocol 公式）: https://atproto.com/ja/guides/overview
+> - 分散システムエンジニアのためのatproto（AT Protocol 公式）: https://atproto.com/ja/articles/atproto-for-distsys-engineers
+> - Lexicon（AT Protocol 仕様）: https://atproto.com/specs/lexicon#lexicon-publication-and-resolution
+> - bluesky-social/atproto（GitHub）: https://github.com/bluesky-social/atproto
+> - Lexicon Garden: https://lexicon.garden/
+> - PDSls: https://pdsls.dev/
 
 明日の記事は、22nd / つくもさんの「dotfilesかRustの話をします」です。
 
