@@ -251,8 +251,19 @@ img {
 .prose .content-image img { display: block; width: auto; max-width: 100%; height: auto; max-height: 75vh; margin-inline: auto; border: 1px solid var(--color-line); background: var(--color-thumb); }
 /* 空行なしで並べた画像は、横にスライドして見るギャラリー（rehype-content.ts）。JS なしで scroll-snap を使う */
 .prose .content-gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; }
-.prose .content-gallery > .content-image { flex: 0 0 85%; scroll-snap-align: start; }
+/*
+ * 4 枚以上のギャラリー。各画像の幅を「そろえたい高さ × 縦横比」にして、縦長と横長が混ざっても高さをそろえる。
+ * ただし列の 85% より広くはしない（横長の画像はそのぶん低くなるが、切り抜かない）。
+ * 縦横比（--ratio）は rehype-content.ts が付ける。分からない画像は 16:9 とみなす
+ */
+.prose .content-gallery > .content-image { flex: 0 0 auto; width: min(85%, calc(min(60vh, 420px) * var(--ratio, 1.7778))); scroll-snap-align: start; }
 .prose .content-gallery img { width: 100%; height: auto; max-height: none; }
+/* 2〜3 枚は横に並べる。幅は縦横比で分ける（rehype-content.ts の fitRow）ので、高さがそろい、列の幅いっぱいになる */
+.prose .content-row { display: flex; align-items: flex-start; gap: 8px; }
+.prose .content-row > .content-image { flex: 1 1 0; min-width: 0; }
+.prose .content-row img { max-height: 60vh; }
+.prose .content-row-fit .content-image-link, .prose .content-row-fit picture { height: 100%; }
+.prose .content-row-fit img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .prose .content-gallery { position: relative; } /* 画像の offsetLeft をギャラリー基準にする（ImageGallery.astro） */
 /* JS が足す矢印ボタンと点（ImageGallery.astro）。JS があるときは点で位置が分かるので、スクロールバーは隠す */
 .prose .gallery { position: relative; }
@@ -301,6 +312,24 @@ img {
 /* 動画の埋め込み（16:9。B-2） */
 .prose .content-embed { aspect-ratio: 16 / 9; max-width: 100%; background: var(--color-ink); }
 .prose .content-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* URL だけの段落のリンクカード（ビルド時に取得した OGP） */
+.prose .link-card { display: flex; height: 7.5rem; margin-block: 1.5em; border: 1px solid var(--color-line); border-radius: 8px; overflow: hidden; color: var(--color-ink); background: var(--color-thumb); transition: border-color 0.15s, box-shadow 0.15s; }
+.prose .link-card:hover { border: 1px solid var(--color-link); box-shadow: 0 2px 10px rgb(0 0 0 / 0.12); }
+.prose .link-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 0.8rem 1.1rem; }
+.prose .link-card-title { font-size: 0.95rem; font-weight: 700; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.prose .link-card-desc { color: var(--color-muted); font-size: 0.78rem; line-height: 1.5; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.prose .link-card-site { display: flex; align-items: center; gap: 0.4rem; color: var(--color-muted); font-size: 0.75rem; font-family: var(--font-mono); white-space: nowrap; }
+.prose .link-card-site span { overflow: hidden; text-overflow: ellipsis; }
+.prose .link-card-icon { flex: none; width: 14px; height: 14px; border-radius: 2px; }
+.prose .link-card-image { flex: none; height: 100%; aspect-ratio: 1.91 / 1; max-width: 40%; border-left: 1px solid var(--color-line); background: var(--color-paper); }
+.prose .link-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 480px) {
+  .prose .link-card { height: 6rem; }
+  .prose .link-card-body { padding: 0.6rem 0.8rem; gap: 0.25rem; }
+  .prose .link-card-title { font-size: 0.85rem; }
+  .prose .link-card-desc { display: none; }
+  .prose .link-card-image { max-width: 42%; }
+}
 
 /*
  * 控えめな動き。リンクやボタンの色は少しだけゆっくり変える。

@@ -6,11 +6,13 @@
  *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする。
  *   AVIF 版もあれば <picture> に入れ、AVIF を先、WebP を後に置く（対応しているブラウザは AVIF を使う）。
  *   リンクの中にない画像は、元の画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
- * - 空行を挟まずに並べた 2 枚以上の画像は <div class="content-gallery"> にまとめ、横にスライドして見られるようにする
+ * - 空行を挟まずに並べた画像は、2〜3 枚なら <div class="content-row"> で高さをそろえて横に並べ（列の幅いっぱい）、
+ *   4 枚以上なら <div class="content-gallery"> にまとめて横にスライドして見られるようにする
  * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
  *   （Shiki の data-language）を出し、記事ページの JS が右にコピーボタンを足す
  * - a: 外部リンク（http/https）は新しいタブで開く（見た目は CSS の .prose a）
  * - p: 空白（全角スペースを含む）だけの段落は出力しない。画像だけの段落は <p> を外す。先頭がリンクの段落で、リンク先が動画なら埋め込みに置き換える。
+ *   動画以外の URL だけの段落は、ビルド時にリンク先の OGP を取得してリンクカード（<a class="link-card">）にする（取得できなければリンクのまま）
  *   「[!big] 文」で始まる段落は大きな字（<p class="content-big">）にする
  * - blockquote: 「> [!fold] タイトル」で始まる引用は折りたたみ（<details class="content-fold">）にする。
  *   タイトルを書かずに「> [!fold]」の次の行を見出しにすると、その見出しで開閉する
@@ -19,6 +21,7 @@
  */
 import type { Element, ElementContent, Root, RootContent } from 'hast';
 import { resolveEmbed, type EmbedTarget } from '../embed';
+import { fetchOgp, type Ogp } from '../ogp';
 import { optimizedImage } from '../thumbnail';
 
 type Parent = Root | Element;
@@ -46,7 +49,30 @@ function imageWrapper(img: Element, inLink: boolean): Element {
     });
   const picture = opt?.avif ? el('picture', {}, [el('source', { srcSet: opt.avif, type: 'image/avif' }), image]) : image;
   const body = !inLink && typeof src === 'string' && src ? el('a', { href: src, className: ['content-image-link'] }, [picture]) : picture;
-  return el('span', { className: ['content-image'] }, [body]);
+  // 縦横の大きさが分かっている画像だけ、横に並べるときの幅の配分（fitRow）に使う
+  return el('span', { className: ['content-image'], ...(opt ? { dataRatio: (opt.width / opt.height).toFixed(4) } : {}) }, [body]);
+}
+
+/**
+ * 横に並べる画像（.content-row）の幅を、縦横比に合わせて分ける。
+ * flex-grow を縦横比にすると、どの画像も同じ高さになり、合計で列の幅いっぱいになる。
+ * 大きさの分からない画像（npm run images をまだ実行していない）が混ざるときは何もしない（CSS で切らずに並べる）
+ */
+function fitRow(row: Element) {
+  const items = row.children.filter((c): c is Element => c.type === 'element');
+  const ratios = items.map(item => Number(item.properties.dataRatio));
+  if (!ratios.every(r => r > 0)) return;
+  row.properties.className = ['content-row', 'content-row-fit'];
+  items.forEach((item, i) => {
+    item.properties.style = `flex:${ratios[i]} 1 0%;aspect-ratio:${ratios[i]}`;
+  });
+}
+
+/** ギャラリーの各画像に縦横比（CSS の --ratio）を付ける。幅を高さに合わせて決めるため（global.css） */
+function setGalleryRatios(gallery: Element) {
+  for (const item of gallery.children) {
+    if (item.type === 'element' && Number(item.properties.dataRatio) > 0) item.properties.style = `--ratio:${item.properties.dataRatio}`;
+  }
 }
 
 const embedTitles: Record<EmbedTarget['kind'], string> = {
@@ -90,6 +116,32 @@ function embed(target: EmbedTarget): Element {
   ]);
 }
 
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+function linkCard(ogp: Ogp): Element {
+  const text = (s: string) => [{ type: 'text' as const, value: s }];
+  const body = el('span', { className: ['link-card-body'] }, [
+    el('span', { className: ['link-card-title'] }, text(ogp.title)),
+    ...(ogp.description ? [el('span', { className: ['link-card-desc'] }, text(ogp.description))] : []),
+    el('span', { className: ['link-card-site'] }, [
+      ...(ogp.icon ? [el('img', { className: ['link-card-icon'], src: ogp.icon, alt: '', width: 14, height: 14, loading: 'lazy', referrerPolicy: 'no-referrer' })] : []),
+      el('span', {}, text(hostOf(ogp.url))),
+    ]),
+  ]);
+  const image = ogp.image
+    ? [el('span', { className: ['link-card-image'] }, [el('img', { src: ogp.image, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer' })])]
+    : [];
+  return el('a', { className: ['link-card'], href: ogp.url, target: '_blank', rel: ['noopener', 'noreferrer'] }, [body, ...image]);
+}
+
+const isLinkCard = (n: Child) => isElement(n, 'a') && Array.isArray(n.properties.className) && n.properties.className.includes('link-card');
+
 function decorateLink(a: Element) {
   const href = a.properties.href;
   if (typeof href === 'string' && /^https?:\/\//.test(href)) {
@@ -116,8 +168,85 @@ function isBareUrlParagraph(p: Element): boolean {
 
 const BIG_MARKER = /^\s*\[!big\][ \t]*/i;
 
+/** リンクカードにする候補の URL（URL だけの段落で、動画の埋め込みにならないもの） */
+function cardUrl(p: Element): string | null {
+  const [a] = p.children.filter(c => !(c.type === 'text' && /^[\s\u3000]*$/.test(c.value)));
+  if (!isBareUrlParagraph(p) || !isElement(a, 'a')) return null;
+  const href = a.properties.href;
+  return typeof href === 'string' && /^https?:\/\//.test(href) && !resolveEmbed(href) ? href : null;
+}
+
+/**
+ * 段落を行（ソフト改行 / <br>）で分ける。「詳しくはこちら\nhttps://…」のように
+ * 前後の文と空行を挟まずに書いた URL の行も、カードや埋め込みにできるようにするため
+ */
+function splitLines(p: Element): ElementContent[][] {
+  const lines: ElementContent[][] = [[]];
+  for (const c of p.children) {
+    if (c.type === 'text' && c.value.includes('\n')) {
+      c.value.split('\n').forEach((part, i) => {
+        if (i > 0) lines.push([]);
+        if (part) lines[lines.length - 1].push({ ...c, value: part });
+      });
+    } else if (isElement(c as Child, 'br')) {
+      lines.push([]);
+    } else {
+      lines[lines.length - 1].push(c);
+    }
+  }
+  return lines;
+}
+
+/** URL だけの行の URL（そうでなければ null） */
+function lineUrl(line: ElementContent[]): string | null {
+  const p = el('p', {}, line);
+  const a = line.find(c => c.type === 'element');
+  return isBareUrlParagraph(p) && a?.type === 'element' && typeof a.properties.href === 'string' ? a.properties.href : null;
+}
+
+function collectCardUrls(node: Parent, out: Set<string>) {
+  for (const c of node.children as Child[]) {
+    if (!isElement(c)) continue;
+    if (c.tagName === 'p') {
+      for (const line of splitLines(c)) {
+        const url = cardUrl(el('p', {}, line));
+        if (url) out.add(url);
+      }
+    } else collectCardUrls(c, out);
+  }
+}
+
+/**
+ * 段落の中に、カードか埋め込みになる URL だけの行があれば、その行の前後で段落を分ける。
+ * 分けた段落の改行は、元の行の区切りのまま（ソフト改行）にする
+ */
+function splitUrlLines(p: Element, cards: Map<string, Ogp>): Element[] {
+  const lines = splitLines(p);
+  if (lines.length < 2) return [p];
+  const special = (line: ElementContent[]) => {
+    const url = lineUrl(line);
+    return !!url && (cards.has(url) || !!resolveEmbed(url));
+  };
+  if (!lines.some(special)) return [p];
+  const out: Element[] = [];
+  let buf: ElementContent[][] = [];
+  const flush = () => {
+    const kids = buf.flatMap((l, i) => (i === 0 ? l : [{ type: 'text' as const, value: '\n' }, ...l]));
+    if (kids.length) out.push(el('p', {}, kids));
+    buf = [];
+  };
+  for (const line of lines) {
+    if (special(line)) {
+      flush();
+      out.push(el('p', {}, line));
+    } else buf.push(line);
+  }
+  flush();
+  return out;
+}
+
 /** 段落を置き換える要素の配列を返す（変更しない場合は null） */
-function transformParagraph(p: Element): Child[] | null {
+function transformParagraph(p: Element, cards: Map<string, Ogp>): Child[] | null {
   if (isBlankParagraph(p)) return [];
   const [first] = p.children;
   // 「[!big] 文」で始まる段落は大きな字で出す（[!big] は消す）
@@ -131,7 +260,8 @@ function transformParagraph(p: Element): Child[] | null {
   // 空行を挟まずに並べた画像（画像だけの段落に 2 枚以上）は、横にスライドして見るギャラリーにする
   const imgs = p.children.filter((c): c is Element => isElement(c, 'img'));
   if (imgs.length >= 2 && p.children.every(c => isElement(c, 'img') || isElement(c, 'br') || (c.type === 'text' && /^[\s　]*$/.test(c.value)))) {
-    return [el('div', { className: ['content-gallery'], tabIndex: 0, role: 'region', ariaLabel: '画像ギャラリー（横にスクロール）' }, imgs)]; // 各画像は walk で content-image に包まれる
+    if (imgs.length <= 3) return [el('div', { className: ['content-row'] }, imgs)]; // 各画像は walk で content-image に包まれる
+    return [el('div', { className: ['content-gallery'], tabIndex: 0, role: 'region', ariaLabel: '画像ギャラリー（横にスクロール）' }, imgs)];
   }
   // 埋め込みにするのは、URL をそのまま 1 行に書いた段落だけ。
   // 「[動画はこちらから](URL)」のように文字を付けたリンクはリンクのまま残す
@@ -139,6 +269,9 @@ function transformParagraph(p: Element): Child[] | null {
     const target = resolveEmbed(first.properties.href);
     if (target) return [embed(target)];
   }
+  const url = cardUrl(p);
+  const ogp = url ? cards.get(url) : undefined;
+  if (ogp) return [linkCard(ogp)];
   return null;
 }
 
@@ -223,24 +356,39 @@ function foldBlockquote(bq: Element): Element | null {
   ]);
 }
 
-function walk(parent: Parent, used: Map<string, number>, inLink = false) {
+function walk(parent: Parent, used: Map<string, number>, cards: Map<string, Ogp>, inLink = false) {
   const next: Child[] = [];
   for (let child of parent.children as Child[]) {
     // raw ノードは remark-rehype の allowDangerousHtml で作られる（hast の型定義には含まれない）
     if ((child as { type: string }).type === 'raw') continue;
     if (isElement(child, 'blockquote')) child = foldBlockquote(child) ?? child;
     if (isElement(child, 'p')) {
-      const replaced = transformParagraph(child);
-      if (replaced) {
-        for (const r of replaced) {
-          if (isElement(r)) walk(r, used, inLink);
-          next.push(isElement(r, 'img') ? imageWrapper(r, inLink) : r);
-        }
+      const parts = splitUrlLines(child, cards);
+      const replacedParts = parts.map(part => transformParagraph(part, cards));
+      if (parts.length > 1 || replacedParts[0]) {
+        parts.forEach((part, i) => {
+          const replaced = replacedParts[i];
+          if (!replaced) {
+            walk(part, used, cards, inLink);
+            next.push(part);
+            return;
+          }
+          for (const r of replaced) {
+            if (isLinkCard(r)) {
+              next.push(r); // リンクカードは中の画像を content-image に包まない
+              continue;
+            }
+            if (isElement(r)) walk(r, used, cards, inLink);
+            if (isElement(r, 'div') && Array.isArray(r.properties.className) && r.properties.className.includes('content-row')) fitRow(r);
+            if (isElement(r, 'div') && Array.isArray(r.properties.className) && r.properties.className.includes('content-gallery')) setGalleryRatios(r);
+            next.push(isElement(r, 'img') ? imageWrapper(r, inLink) : r);
+          }
+        });
         continue;
       }
     }
     if (isElement(child)) {
-      walk(child, used, inLink || child.tagName === 'a');
+      walk(child, used, cards, inLink || child.tagName === 'a');
       if (child.tagName === 'a') decorateLink(child);
       // 脚注の見出し（remark-rehype が作る id="footnote-label"）にはリンクを付けない
       if (headingTags.has(child.tagName) && child.properties.id !== 'footnote-label') decorateHeading(child, used);
@@ -264,7 +412,16 @@ function walk(parent: Parent, used: Map<string, number>, inLink = false) {
 }
 
 export default function rehypeContent() {
-  return (tree: Root) => {
-    walk(tree, new Map());
+  return async (tree: Root) => {
+    const urls = new Set<string>();
+    collectCardUrls(tree, urls);
+    const cards = new Map<string, Ogp>();
+    await Promise.all(
+      [...urls].map(async url => {
+        const ogp = await fetchOgp(url);
+        if (ogp) cards.set(url, ogp);
+      }),
+    );
+    walk(tree, new Map(), cards);
   };
 }

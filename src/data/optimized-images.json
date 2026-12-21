@@ -1,4 +1,28 @@
 {
+  "/blog-images/atproto/IMG_4252.jpg": {
+    "src": "/opt/blog-images/atproto/IMG_4252.webp",
+    "avif": "/opt/blog-images/atproto/IMG_4252.avif",
+    "width": 1200,
+    "height": 900
+  },
+  "/blog-images/atproto/error.png": {
+    "src": "/opt/blog-images/atproto/error.webp",
+    "avif": "/opt/blog-images/atproto/error.avif",
+    "width": 1200,
+    "height": 451
+  },
+  "/blog-images/atproto/hack.JPG": {
+    "src": "/opt/blog-images/atproto/hack.webp",
+    "avif": "/opt/blog-images/atproto/hack.avif",
+    "width": 1200,
+    "height": 1600
+  },
+  "/blog-images/atproto/lexicon.png": {
+    "src": "/opt/blog-images/atproto/lexicon.webp",
+    "avif": "/opt/blog-images/atproto/lexicon.avif",
+    "width": 1200,
+    "height": 2601
+  },
   "/blog-images/windows-dev-environment/dotfiles.png": {
     "src": "/opt/blog-images/windows-dev-environment/dotfiles.webp",
     "avif": "/opt/blog-images/windows-dev-environment/dotfiles.avif",
