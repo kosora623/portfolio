@@ -152,6 +152,6 @@ https://pikkles.kosora623.com
 > - Lexicon Garden: https://lexicon.garden/
 > - PDSls: https://pdsls.dev/
 
-明日の記事は、22nd / つくもさんの「dotfilesかRustの話をします」です。
+明日の記事は、22nd / つくもさんの「[]()」、「[なんとなく分かった気になれるLeptos入門 〜ブログの話を添えて〜](https://blog.tsukumo.f5.si/post/2026-advent-2.md)」の2本です！
 
 お楽しみに！
