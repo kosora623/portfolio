@@ -191,6 +191,14 @@
     "large": "/opt/large/works-images/celestime-memories/thumbnail.webp",
     "largeAvif": "/opt/large/works-images/celestime-memories/thumbnail.avif"
   },
+  "/works-images/cn2jp/cn2jp.png": {
+    "src": "/opt/works-images/cn2jp/cn2jp.webp",
+    "avif": "/opt/works-images/cn2jp/cn2jp.avif",
+    "width": 1200,
+    "height": 704,
+    "large": "/opt/large/works-images/cn2jp/cn2jp.webp",
+    "largeAvif": "/opt/large/works-images/cn2jp/cn2jp.avif"
+  },
   "/works-images/japaneseculturevideo/SNSphoto.jpg": {
     "src": "/opt/works-images/japaneseculturevideo/SNSphoto.webp",
     "avif": "/opt/works-images/japaneseculturevideo/SNSphoto.avif",
@@ -198,6 +206,14 @@
     "height": 2403,
     "large": "/opt/large/works-images/japaneseculturevideo/SNSphoto.webp",
     "largeAvif": "/opt/large/works-images/japaneseculturevideo/SNSphoto.avif"
+  },
+  "/works-images/japaneseculturevideo/thumbnail.jpg": {
+    "src": "/opt/works-images/japaneseculturevideo/thumbnail.webp",
+    "avif": "/opt/works-images/japaneseculturevideo/thumbnail.avif",
+    "width": 1200,
+    "height": 1319,
+    "large": "/opt/large/works-images/japaneseculturevideo/thumbnail.webp",
+    "largeAvif": "/opt/large/works-images/japaneseculturevideo/thumbnail.avif"
   },
   "/works-images/joya-game-vst/demoplay.png": {
     "src": "/opt/works-images/joya-game-vst/demoplay.webp",
@@ -215,6 +231,14 @@
     "large": "/opt/large/works-images/joya-game-vst/gameover.webp",
     "largeAvif": "/opt/large/works-images/joya-game-vst/gameover.avif"
   },
+  "/works-images/omiya-fes-30th/oomiyafes30th.png": {
+    "src": "/opt/works-images/omiya-fes-30th/oomiyafes30th.webp",
+    "avif": "/opt/works-images/omiya-fes-30th/oomiyafes30th.avif",
+    "width": 1200,
+    "height": 594,
+    "large": "/opt/large/works-images/omiya-fes-30th/oomiyafes30th.webp",
+    "largeAvif": "/opt/large/works-images/omiya-fes-30th/oomiyafes30th.avif"
+  },
   "/works-images/oneday-op/onedayOP.png": {
     "src": "/opt/works-images/oneday-op/onedayOP.webp",
     "avif": "/opt/works-images/oneday-op/onedayOP.avif",
@@ -222,6 +246,14 @@
     "height": 415,
     "large": "/opt/large/works-images/oneday-op/onedayOP.webp",
     "largeAvif": "/opt/large/works-images/oneday-op/onedayOP.avif"
+  },
+  "/works-images/pikkles/pikkles.png": {
+    "src": "/opt/works-images/pikkles/pikkles.webp",
+    "avif": "/opt/works-images/pikkles/pikkles.avif",
+    "width": 1200,
+    "height": 630,
+    "large": "/opt/large/works-images/pikkles/pikkles.webp",
+    "largeAvif": "/opt/large/works-images/pikkles/pikkles.avif"
   },
   "/works-images/pikkles/s3.png": {
     "src": "/opt/works-images/pikkles/s3.webp",
@@ -262,5 +294,21 @@
     "height": 539,
     "large": "/opt/large/works-images/portfolio-site/thumbnail.webp",
     "largeAvif": "/opt/large/works-images/portfolio-site/thumbnail.avif"
+  },
+  "/works-images/seat/seat.png": {
+    "src": "/opt/works-images/seat/seat.webp",
+    "avif": "/opt/works-images/seat/seat.avif",
+    "width": 892,
+    "height": 400,
+    "large": "/opt/large/works-images/seat/seat.webp",
+    "largeAvif": "/opt/large/works-images/seat/seat.avif"
+  },
+  "/works-images/shell-doctor/sd.png": {
+    "src": "/opt/works-images/shell-doctor/sd.webp",
+    "avif": "/opt/works-images/shell-doctor/sd.avif",
+    "width": 1099,
+    "height": 1081,
+    "large": "/opt/large/works-images/shell-doctor/sd.webp",
+    "largeAvif": "/opt/large/works-images/shell-doctor/sd.avif"
   }
 }

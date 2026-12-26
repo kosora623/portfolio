@@ -6,7 +6,7 @@
  * 1. 一覧用サムネイル: frontmatter の thumbnailUrl（/works-images/...）から
  *    public/works-images/thumbs/ 以下に 384x216（16:9・中央で切り抜き）の AVIF と WebP。
  *    一覧のサムネイル枠は最大 128x72 なので、3 倍の解像度まで足りる。
- * 2. 本文用: 本文の ![](/...) の画像から public/opt/ 以下に、幅 1200px まで（拡大はしない）の AVIF と WebP。
+ * 2. 本文用: 本文の ![](/...) の画像と、作品の thumbnailUrl（作品ページの先頭に出す）から public/opt/ 以下に、幅 1200px まで（拡大はしない）の AVIF と WebP。
  *    本文の列は最大でおよそ 600px なので、高解像度の画面でも足りる。
  *    縦横の大きさを src/data/optimized-images.json に書き、本文の <img> の width / height に使う。
  * 3. 拡大表示用: 2 と同じ画像から public/opt/large/ 以下に、幅 2400px まで・高画質の AVIF と WebP。
@@ -30,6 +30,7 @@ import {
   largePathFor,
   sharePathFor,
   avifPathFor,
+  PLACEHOLDER_THUMBNAIL,
   OPTIMIZED_MANIFEST,
 } from '../src/lib/thumbnail.ts';
 
@@ -85,7 +86,11 @@ for (const dir of ['content/works', 'content/blog']) {
     const text = await readFile(join(root, dir, name), 'utf8');
     const m = text.match(/^(?:thumbnailUrl|image):\s*['"]?(\/(?:works|blog)-images\/[^'"\r\n]+?)['"]?\s*(?:#.*)?$/m);
     if (m) {
-      if (dir === 'content/works') urls.thumb.add(m[1]);
+      if (dir === 'content/works') {
+        urls.thumb.add(m[1]);
+        // 作品ページの先頭にも、本文の画像と同じ大きさで出す（src/lib/work-thumbnail.ts）
+        if (m[1] !== PLACEHOLDER_THUMBNAIL) urls.body.add(m[1]);
+      }
       urls.share.add(m[1]);
     }
     for (const img of text.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)/g)) urls.body.add(decodeURI(img[1]));
