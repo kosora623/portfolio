@@ -14,4 +14,4 @@ thumbnailUrl: /works-images/omiya-fes-30th/oomiyafes30th.png
 
 Astroで構築し、スタイルはTailwind CSSで整えています。来場者が企画を探しやすいよう、カテゴリでの絞り込みと、企画一覧に連動して教室が光るマップを用意しました。
 
-https://oomiya-fes-sit.net/30th/
+[→サイトはこちらから](https://oomiya-fes-sit.net/30th/)
