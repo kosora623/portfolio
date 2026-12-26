@@ -11,18 +11,21 @@
  * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
  *   （Shiki の data-language）を出し、記事ページの JS が右にコピーボタンを足す
  * - a: 外部リンク（http/https）は新しいタブで開く（見た目は CSS の .prose a）
+ * - 画像の次の行（空行を挟まない）に書いた文は、<figure class="content-figure"> の <figcaption> にする
  * - p: 空白（全角スペースを含む）だけの段落は出力しない。画像だけの段落は <p> を外す。先頭がリンクの段落で、リンク先が動画なら埋め込みに置き換える。
  *   動画以外の URL だけの段落は、ビルド時にリンク先の OGP を取得してリンクカード（<a class="link-card">）にする（取得できなければリンクのまま）
  *   「[!big] 文」で始まる段落は大きな字（<p class="content-big">）にする
  * - blockquote: 「> [!fold] タイトル」で始まる引用は折りたたみ（<details class="content-fold">）にする。
  *   タイトルを書かずに「> [!fold]」の次の行を見出しにすると、その見出しで開閉する
  * - 生の HTML（raw ノード）は出力しない（react-markdown は rehype-raw なしでは HTML を描画しなかったため）
+ * - 段落の中の改行は、前後が日本語なら消す（cjk-line-breaks.ts）
  * - h2〜h4: 見出しの文字から id を付け、見出しへのリンク（#）を末尾に置く（見出し単位で URL を共有できるように）
  */
 import type { Element, ElementContent, Root, RootContent } from 'hast';
 import { resolveEmbed, type EmbedTarget } from '../embed';
 import { fetchOgp, type Ogp } from '../ogp';
 import { optimizedImage } from '../thumbnail';
+import { joinCjkLineBreaks } from './cjk-line-breaks';
 
 type Parent = Root | Element;
 type Child = RootContent;
@@ -246,6 +249,23 @@ function splitUrlLines(p: Element, cards: Map<string, Ogp>): Element[] {
 }
 
 /** 段落を置き換える要素の配列を返す（変更しない場合は null） */
+/** 「画像 + 改行 + 文」だけの段落なら、画像とキャプションの中身を返す（該当しなければ null） */
+function imageCaption(p: Element): { img: Element; text: ElementContent[] } | null {
+  const [first, second, ...rest] = p.children;
+  if (!isElement(first, 'img') || !second) return null;
+  let head: ElementContent[];
+  if (second.type === 'text' && /^[ \t]*\n/.test(second.value)) {
+    const value = second.value.replace(/^[ \t]*\n[ \t]*/, '');
+    head = value ? [{ ...second, value }] : [];
+  } else if (isElement(second, 'br')) {
+    head = [];
+  } else return null;
+  const text = [...head, ...rest];
+  if (text.some(c => isElement(c as Child, 'img'))) return null;
+  if (!text.some(c => c.type !== 'text' || /[^\s　]/.test(c.value))) return null;
+  return { img: first, text };
+}
+
 function transformParagraph(p: Element, cards: Map<string, Ogp>): Child[] | null {
   if (isBlankParagraph(p)) return [];
   const [first] = p.children;
@@ -263,6 +283,9 @@ function transformParagraph(p: Element, cards: Map<string, Ogp>): Child[] | null
     if (imgs.length <= 3) return [el('div', { className: ['content-row'] }, imgs)]; // 各画像は walk で content-image に包まれる
     return [el('div', { className: ['content-gallery'], tabIndex: 0, role: 'region', ariaLabel: '画像ギャラリー（横にスクロール）' }, imgs)];
   }
+  // 画像のすぐ次の行（空行を挟まない）に書いた文は、その画像のキャプションにする
+  const caption = imageCaption(p);
+  if (caption) return [el('figure', { className: ['content-figure'] }, [caption.img, el('figcaption', {}, caption.text)])];
   // 埋め込みにするのは、URL をそのまま 1 行に書いた段落だけ。
   // 「[動画はこちらから](URL)」のように文字を付けたリンクはリンクのまま残す
   if (isBareUrlParagraph(p) && isElement(first, 'a') && typeof first.properties.href === 'string') {
@@ -423,5 +446,6 @@ export default function rehypeContent() {
       }),
     );
     walk(tree, new Map(), cards);
+    joinCjkLineBreaks(tree);
   };
 }

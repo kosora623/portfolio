@@ -44,8 +44,8 @@
   "/blog-images/atproto/login.png": {
     "src": "/opt/blog-images/atproto/login.webp",
     "avif": "/opt/blog-images/atproto/login.avif",
-    "width": 628,
-    "height": 391
+    "width": 576,
+    "height": 300
   },
   "/blog-images/atproto/test.png": {
     "src": "/opt/blog-images/atproto/test.webp",

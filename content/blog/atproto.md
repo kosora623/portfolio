@@ -14,8 +14,8 @@ works:
 デジクリは芝浦工業大学の創作サークルです。
 デジクリについて、詳しくは[こちらのサイト](https://digicre.net/)をご覧ください。
 
-同日21日目の記事Part1は、22nd / 五月病さんより「[なんか書きます]()」です。
-また、20日目の記事は、23rd / ひもろぎさんの「[\~2026良かった音楽集~](https://note.com/himorogi_2r96/n/n99fd207ee7db?app_launch=false)」と21st / ロペさんの「[WiiリモコンでUnityを触る](https://note.com/ropera_88/n/n6f4d0446cb00)」です。
+同日21日目の記事Part1は、22nd / 五月病さんより「なんか書きます」です。
+また、20日目の記事は、23rd / ひもろぎさんの「[\~2026良かった音楽集~](https://note.com/himorogi_2r96/n/n99fd207ee7db)」と21st / ロペさんの「[WiiリモコンでUnityを触る](https://note.com/ropera_88/n/n6f4d0446cb00)」です。
 
 ## はじめに
 
@@ -31,10 +31,10 @@ https://note.com/shiva_sun48/n/n5ce4ed60544f
 
 ハッカソンで作ったのはPikklesというアプリです。撮った写真や描いた絵をステッカーにして、会った人と交換できるというものです。シール帳としても使えます。
 
-![](/works-images/pikkles/s3.png)
-![](/works-images/pikkles/s4.png)
-![](/works-images/pikkles/s5.png)
-![](/works-images/pikkles/s6.png)
+![Pikklesの紹介画像1](/works-images/pikkles/s3.png)
+![Pikklesの紹介画像2](/works-images/pikkles/s4.png)
+![Pikklesの紹介画像3](/works-images/pikkles/s5.png)
+![Pikklesの紹介画像4](/works-images/pikkles/s6.png)
 
 PikklesはAT Protocolを使って作りました。この記事では、作りながら知ったことを書いていきます。
 
@@ -108,7 +108,7 @@ Pikklesで作ったステッカーも、Blueskyの投稿と同じ場所に入る
 ![公開の確認で、field.member のDNSが見つからず失敗している画面](/blog-images/atproto/error.png)
 公開の確認で、field.member のDNSが見つからず失敗している画面
 
-Lexiconの名前は、最後の部分を取ったものがそのままDNSの名前になります（`com.kosora623.pikkles.field.member` なら `_lexicon.field.pikkles.kosora623.com`）。しかも親のドメインの設定までは見に行ってくれないので、`field.member` や `binder.page` のように途中にもう1段あるものは、それぞれ別にTXTレコードを用意しないといけませんでした。設定を3つに分けて登録したところ、すべて解決しました。ちゃんちゃん。
+Lexiconの名前は、最後の部分を取って逆順にしたものがDNSの名前になります（`com.kosora623.pikkles.field.member` なら `_lexicon.field.pikkles.kosora623.com`）。しかも親のドメインの設定までは見に行ってくれないので、`field.member` や `binder.page` のように途中にもう1段あるものは、それぞれ別にTXTレコードを用意しないといけませんでした。設定を3つに分けて登録したところ、すべて解決しました。ちゃんちゃん。
 
 ![LexiconとDNSの設定](/blog-images/atproto/fig3-dns.png)
 
@@ -123,7 +123,7 @@ Lexicon Gardenに並んだPikklesのLexicon
 
 ## 3. 使ってみて思ったこと
 
-Pikklesはハッカソンで作ったアプリなので、いつまで動くか分かりません(ずっと続いてほしいけどね！)。もしサービスを止めても、みんなのステッカーは各自のPDSに残り続けます。同じ形式を読めるアプリさえあれば、そのまま続けることができます！これはAT Protocolならではだなと思いました。
+Pikklesはハッカソンで作ったアプリなので、いつまで動くか分かりません（ずっと続いてほしいけどね！）。もしサービスを止めても、みんなのステッカーは各自のPDSに残り続けます。同じ形式を読めるアプリさえあれば、そのまま続けることができます！これはAT Protocolならではだなと思いました。
 
 その代わり、交換みたいに2人が関わる処理は、普通のアプリより考えることが多かったです。大変でしたがそのぶん考えるのは楽しかったです！
 
@@ -136,6 +136,10 @@ Pikklesはハッカソンで作ったアプリなので、いつまで動くか�
 そこにPikklesのステッカーが並んだら、私はとてもうれしいです。よかったら触ってみてね~
 
 https://pikkles.kosora623.com
+
+明日の記事は、22nd / つくもさんの「[]()」、「[なんとなく分かった気になれるLeptos入門 〜ブログの話を添えて〜](https://blog.tsukumo.f5.si/post/2026-advent-2.md)」の2本です！
+
+お楽しみに！
 
 ### 追記
 しばしばんへ。
@@ -151,7 +155,3 @@ https://pikkles.kosora623.com
 > - bluesky-social/atproto（GitHub）: https://github.com/bluesky-social/atproto
 > - Lexicon Garden: https://lexicon.garden/
 > - PDSls: https://pdsls.dev/
-
-明日の記事は、22nd / つくもさんの「[]()」、「[なんとなく分かった気になれるLeptos入門 〜ブログの話を添えて〜](https://blog.tsukumo.f5.si/post/2026-advent-2.md)」の2本です！
-
-お楽しみに！
