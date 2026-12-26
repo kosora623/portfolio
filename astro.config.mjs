@@ -6,6 +6,9 @@ import { unified } from '@astrojs/markdown-remark';
 import rehypeContent from './src/lib/markdown/rehype-content.ts';
 import remarkSkipMissingImages from './src/lib/markdown/remark-skip-missing-images.ts';
 import { isLinkNotePath } from './src/lib/link-notes.ts';
+import { readNoindexWorkPaths } from './src/lib/noindex-works.ts';
+
+const noindexWorkPaths = readNoindexWorkPaths('./content/works');
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,7 +22,15 @@ export default defineConfig({
   trailingSlash: 'never',
   // sitemap-index.xml / sitemap-0.xml を出力する（site が未設定のときは何もしない）
   // 共有用の別 URL（/blog/<記事>/<キー>。src/lib/link-notes.ts）は載せない
-  integrations: [sitemap({ filter: page => !isLinkNotePath(new URL(page).pathname) })],
+  // noindex: true の作品も載せない（src/lib/noindex-works.ts）
+  integrations: [
+    sitemap({
+      filter: page => {
+        const path = decodeURI(new URL(page).pathname);
+        return !isLinkNotePath(path) && !noindexWorkPaths.has(path);
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

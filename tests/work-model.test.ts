@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { adjacentWorks, formatYearMonth, groupByYear, normalizeWork, sortWorks, type WorkFromMd } from '../src/lib/work-model.ts';
+import { adjacentWorks, formatYearMonth, groupByYear, normalizeWork, sortWorks, workListTitle, type WorkFromMd } from '../src/lib/work-model.ts';
 
 const w = (slug: string, year: number, month?: number): WorkFromMd => ({ slug, title: slug, year, month, tags: [], summary: '' });
 
@@ -44,4 +44,14 @@ test('adjacentWorks: 前後の作品。端と存在しない slug', () => {
 test('normalizeWork: draft は true のときだけ true', () => {
   assert.equal(normalizeWork({ title: 'A', year: 2025, draft: true }, '', 'a').draft, true);
   assert.equal(normalizeWork({ title: 'A', year: 2025 }, '', 'a').draft, false);
+});
+
+test('normalizeWork: noindex は true のときだけ true', () => {
+  assert.equal(normalizeWork({ title: 'A', year: 2025, noindex: true }, '', 'a').noindex, true);
+  assert.equal(normalizeWork({ title: 'A', year: 2025 }, '', 'a').noindex, false);
+});
+
+test('workListTitle: listTitle があればそれを、なければ title を使う', () => {
+  assert.equal(workListTitle(normalizeWork({ title: 'A', year: 2025, listTitle: 'B' }, '', 'a')), 'B');
+  assert.equal(workListTitle(normalizeWork({ title: 'A', year: 2025 }, '', 'a')), 'A');
 });

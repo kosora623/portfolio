@@ -22,6 +22,11 @@ const works = defineCollection({
     tags: z.array(z.enum(tagKeys)).default([]),
     summary: z.string().default(''),
     thumbnailUrl: z.string().optional(),
+    // true の作品は詳細ページを検索エンジンに載せない（robots noindex。サイトマップにも載せない）
+    noindex: z.boolean().default(false),
+    // 作品一覧・前後の作品・記事からのリンクなど、詳細ページ以外で使う題名（省略時は title）。
+    // それらのページは検索に載るので、noindex の作品で検索に出したくない言葉が title にあるときに書く
+    listTitle: z.string().trim().min(1).optional(),
     // true の作品は npm run build に含めない（npm run dev では確認用に表示する）
     draft: z.boolean().default(false),
   }),

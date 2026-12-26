@@ -3,6 +3,7 @@
 import type { BlogPost } from '@/lib/blog-model';
 import type { WorkFromMd } from '@/lib/work-model';
 import type { TocItem } from '@/lib/markdown/toc';
+import { workListTitle } from '@/lib/work-model';
 import type { NoteSegment } from '@/lib/link-notes';
 import PostMeta from './PostMeta.astro';
 import Icon from '../icons/Icon.astro';
@@ -90,7 +91,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
             <li>
               <a href={`/works/${work.slug}`}>
                 <span class="mono">作品</span>
-                <b>{work.title}</b>
+                <b>{workListTitle(work)}</b>
               </a>
             </li>
           ))}
