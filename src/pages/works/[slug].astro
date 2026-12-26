@@ -23,6 +23,7 @@ const html = await renderEntryBody(entry);
 ---
 
 <BaseLayout
+  robots={work.noindex ? 'noindex' : undefined}
   meta={{ title: work.title, description: work.summary || undefined, image: work.thumbnailUrl, type: 'article' }}
 >
   <WorkDetail work={work} posts={posts} newer={newer} older={older}>

@@ -13,6 +13,8 @@ export interface WorkFromMd {
   tags: string[];
   summary: string;
   thumbnailUrl?: string;
+  /** 詳細ページを検索エンジンに載せない */
+  noindex?: boolean;
   /** 下書き（開発サーバーでだけ表示される） */
   draft?: boolean;
   content?: string;
@@ -32,6 +34,7 @@ export function normalizeWork(
     tags: (data.tags as string[] | undefined) ?? [],
     summary: (data.summary as string | undefined) ?? '',
     thumbnailUrl: (data.thumbnailUrl as string | undefined) ?? undefined,
+    noindex: data.noindex === true,
     draft: data.draft === true,
     content: content ?? '',
   } as WorkFromMd;
@@ -70,9 +73,13 @@ export function groupByYear(works: WorkFromMd[]): { year: number; works: WorkFro
   return groups;
 }
 
-/** 前後の作品（newer は一覧で 1 つ上 = 新しいほう） */
+/**
+ * 前後の作品（newer は一覧で 1 つ上 = 新しいほう）。
+ * noindex の作品は飛ばす（題名が、検索に載るほかの作品のページに出ないように）
+ */
 export function adjacentWorks(works: WorkFromMd[], slug: string): { newer?: WorkFromMd; older?: WorkFromMd } {
-  const i = works.findIndex(w => w.slug === slug);
+  const list = works.filter(w => !w.noindex || w.slug === slug);
+  const i = list.findIndex(w => w.slug === slug);
   if (i < 0) return {};
-  return { newer: works[i - 1], older: works[i + 1] };
+  return { newer: list[i - 1], older: list[i + 1] };
 }

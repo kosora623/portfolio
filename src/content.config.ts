@@ -22,6 +22,9 @@ const works = defineCollection({
     tags: z.array(z.enum(tagKeys)).default([]),
     summary: z.string().default(''),
     thumbnailUrl: z.string().optional(),
+    // true の作品は詳細ページを検索エンジンに載せない（robots noindex。サイトマップにも載せない）。
+    // 公開中の作品に 1 件でもあれば、題名が並ぶ作品一覧（/works）も載せない
+    noindex: z.boolean().default(false),
     // true の作品は npm run build に含めない（npm run dev では確認用に表示する）
     draft: z.boolean().default(false),
   }),

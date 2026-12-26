@@ -5,8 +5,10 @@ import { getAllWorks } from '@/lib/works';
 import { pageDescriptions } from '@/data/site';
 
 const works = await getAllWorks();
+// 一覧には題名が並ぶので、検索に載せない作品があるときは一覧も載せない（サイトマップは src/lib/noindex-works.ts）
+const robots = works.some(w => w.noindex) ? 'noindex' : undefined;
 ---
 
-<BaseLayout meta={{ title: 'Works', description: pageDescriptions.works }}>
+<BaseLayout robots={robots} meta={{ title: 'Works', description: pageDescriptions.works }}>
   <WorksList works={works} />
 </BaseLayout>
