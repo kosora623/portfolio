@@ -175,6 +175,14 @@
     "large": "/opt/large/works-images/bookmark-sorter/bookmark-sorter-masked.webp",
     "largeAvif": "/opt/large/works-images/bookmark-sorter/bookmark-sorter-masked.avif"
   },
+  "/works-images/bookmark-sorter/bookmark.png": {
+    "src": "/opt/works-images/bookmark-sorter/bookmark.webp",
+    "avif": "/opt/works-images/bookmark-sorter/bookmark.avif",
+    "width": 1200,
+    "height": 585,
+    "large": "/opt/large/works-images/bookmark-sorter/bookmark.webp",
+    "largeAvif": "/opt/large/works-images/bookmark-sorter/bookmark.avif"
+  },
   "/works-images/celestime-memories/thumbnail.jpg": {
     "src": "/opt/works-images/celestime-memories/thumbnail.webp",
     "avif": "/opt/works-images/celestime-memories/thumbnail.avif",

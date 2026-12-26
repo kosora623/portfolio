@@ -6,7 +6,7 @@ month: 9
 tags:
   - code
 summary: シェル診断ツール
-thumbnailUrl: /works-images/preparation.jpg
+thumbnailUrl: /works-images/shell-doctor/sd.png
 draft: true
 ---
 
