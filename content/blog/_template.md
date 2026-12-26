@@ -17,7 +17,7 @@ draft: true # true の間は npm run build に含まれません（npm run dev �
 
 本文は Markdown で書きます。作品ページと同じく、
 
-- 画像: `![説明](/works-images/<slug>/xx.png)`（<slug> は content/works/<slug>.md のファイル名）
+- 画像: `![説明](/works-images/<slug>/xx.png)`（<slug> は content/works/<slug>.md のファイル名）。画像を足したら `npm run images` を実行して、できたファイルもコミットします（元の画像は入りません）
 - URL だけの段落（YouTube / ニコニコ動画 / bilibili）は埋め込みプレーヤーになります
 - それ以外の URL だけの行は、リンク先の OGP からリンクカードになります（ビルド時に取得。取れなければ普通のリンク）
 - 表: `| 見出し | 見出し |` の下に `| --- | --- |`（`:---:` で中央、`---:` で右寄せ）

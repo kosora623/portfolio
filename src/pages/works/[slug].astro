@@ -7,6 +7,7 @@ import { renderEntryBody } from '@/lib/markdown/render';
 import { adjacentWorks } from '@/lib/work-model';
 import { getPostEntries } from '@/lib/blog';
 import { postsAboutWork } from '@/lib/blog-model';
+import { shareImage } from '@/lib/thumbnail';
 
 export const getStaticPaths = (async () => {
   const entries = await getAllWorkEntries();
@@ -24,7 +25,7 @@ const html = await renderEntryBody(entry);
 
 <BaseLayout
   robots={work.noindex ? 'noindex' : undefined}
-  meta={{ title: work.title, description: work.summary || undefined, image: work.thumbnailUrl, type: 'article' }}
+  meta={{ title: work.title, description: work.summary || undefined, image: work.thumbnailUrl && shareImage(work.thumbnailUrl), type: 'article' }}
 >
   <WorkDetail work={work} posts={posts} newer={newer} older={older}>
     <Fragment set:html={html} />
