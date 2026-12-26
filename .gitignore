@@ -40,6 +40,27 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# 元の画像（手元だけに置く）。サイトは npm run images が作る public/opt/ と thumbs/ を使う
+/public/blog-images/**/*.[pP][nN][gG]
+/public/blog-images/**/*.[jJ][pP][gG]
+/public/blog-images/**/*.[jJ][pP][eE][gG]
+/public/blog-images/**/*.[wW][eE][bB][pP]
+/public/blog-images/**/*.[aA][vV][iI][fF]
+/public/blog-images/**/*.[gG][iI][fF]
+/public/blog-images/**/*.[tT][iI][fF]
+/public/blog-images/**/*.[tT][iI][fF][fF]
+/public/blog-images/**/*.[hH][eE][iI][cC]
+/public/works-images/**/*.[pP][nN][gG]
+/public/works-images/**/*.[jJ][pP][gG]
+/public/works-images/**/*.[jJ][pP][eE][gG]
+/public/works-images/**/*.[wW][eE][bB][pP]
+/public/works-images/**/*.[aA][vV][iI][fF]
+/public/works-images/**/*.[gG][iI][fF]
+/public/works-images/**/*.[tT][iI][fF]
+/public/works-images/**/*.[tT][iI][fF][fF]
+/public/works-images/**/*.[hH][eE][iI][cC]
+!/public/works-images/thumbs/**
+
 # astro
 /dist/
 /.astro/

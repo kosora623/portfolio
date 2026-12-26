@@ -1,6 +1,6 @@
 ---
 // 本文の画像をタップしたとき、別ページに移らずその場で大きく見せる。
-// JS がない環境では、これまでどおり元画像へのリンクとして動く。
+// JS がない環境では、大きい画像（WebP）へのリンクとして動く。
 ---
 
 <dialog class="lightbox" aria-label="画像の拡大表示">
@@ -24,12 +24,13 @@
         if (!thumb) return;
         e.preventDefault();
         const id = ++token;
-        // まず表示中の画像を出し、元画像が読み込めたら差し替える
+        // まず表示中の画像を出し、大きい画像が読み込めたら差し替える
         big.src = thumb.currentSrc || thumb.src;
         big.alt = thumb.alt;
         const full = new Image();
         full.onload = () => { if (id === token) big.src = full.src; };
-        full.src = link.href;
+        // 本文で AVIF が使われていれば、大きい方も AVIF を使う
+        full.src = link.dataset.avif && thumb.currentSrc.endsWith('.avif') ? link.dataset.avif : link.href;
         box.showModal();
       });
     });

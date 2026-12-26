@@ -5,7 +5,7 @@
  * - img: <span class="content-image"> で包み、遅延読み込みの属性を付ける。
  *   軽量版（npm run images で生成）があればそれに差し替え、実際の縦横の大きさを width / height にする。
  *   AVIF 版もあれば <picture> に入れ、AVIF を先、WebP を後に置く（対応しているブラウザは AVIF を使う）。
- *   リンクの中にない画像は、元の画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
+ *   リンクの中にない画像は、拡大表示用の大きい画像へのリンクにする（スマホで小さい文字のスクリーンショットを拡大して見られるように）
  * - 空行を挟まずに並べた画像は、2〜3 枚なら <div class="content-row"> で高さをそろえて横に並べ（列の幅いっぱい）、
  *   4 枚以上なら <div class="content-gallery"> にまとめて横にスライドして見られるようにする
  * - pre: <div class="code-block"> で包み、上に見出しのバー <div class="code-head"> を置く。バーの左に言語名
@@ -51,7 +51,8 @@ function imageWrapper(img: Element, inLink: boolean): Element {
       src: opt?.src ?? src ?? '',
     });
   const picture = opt?.avif ? el('picture', {}, [el('source', { srcSet: opt.avif, type: 'image/avif' }), image]) : image;
-  const body = !inLink && typeof src === 'string' && src ? el('a', { href: src, className: ['content-image-link'] }, [picture]) : picture;
+  const link = { href: opt?.large ?? String(src), className: ['content-image-link'], ...(opt?.largeAvif ? { dataAvif: opt.largeAvif } : {}) };
+  const body = !inLink && typeof src === 'string' && src ? el('a', link, [picture]) : picture;
   // 縦横の大きさが分かっている画像だけ、横に並べるときの幅の配分（fitRow）に使う
   return el('span', { className: ['content-image'], ...(opt ? { dataRatio: (opt.width / opt.height).toFixed(4) } : {}) }, [body]);
 }

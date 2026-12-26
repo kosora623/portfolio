@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs/promises';
 import { createMarkdownProcessor, parseFrontmatter, type MarkdownRenderer } from '@astrojs/markdown-remark';
+import { assertGenerated } from '../thumbnail';
 import rehypeContent from './rehype-content';
 import type { Heading } from './toc';
 
@@ -42,6 +43,8 @@ export async function renderMarkdown(markdown: string): Promise<string> {
 /** HTML と見出しの一覧（目次用）を返す */
 export async function renderMarkdownWithHeadings(markdown: string): Promise<{ html: string; headings: Heading[] }> {
   const { code, metadata } = await (await getProcessor()).render(markdown);
+  // 下書きも通る rehype-content.ts ではなく、公開するページだけを描画するここで確かめる
+  for (const [, url] of code.matchAll(/ (?:src|href)="(\/[^"]+)"/g)) assertGenerated(decodeURI(url));
   return { html: code, headings: metadata.headings };
 }
 

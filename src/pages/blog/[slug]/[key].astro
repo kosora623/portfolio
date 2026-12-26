@@ -3,6 +3,7 @@
  * 共有用の別 URL（/blog/<記事>/<キー>）。元の記事と同じ内容に、本文の前後の一文を足す。
  * 文は環境変数 LINK_NOTE_… から読む（src/lib/link-notes.ts）。noindex・canonical は元の記事。
  */
+import { shareImage } from '@/lib/thumbnail';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogPostView from '@/components/blog/BlogPostView.astro';
@@ -37,7 +38,7 @@ export const getStaticPaths = (async () => {
 const { entry, post, works, newer, older, top, bottom } = Astro.props;
 const { html, headings } = await renderEntryWithHeadings(entry);
 const toc = buildToc(headings);
-const image = post.image ?? `/og/blog/${post.slug}.png`;
+const image = post.image ? shareImage(post.image) : `/og/blog/${post.slug}.png`;
 ---
 
 <BaseLayout

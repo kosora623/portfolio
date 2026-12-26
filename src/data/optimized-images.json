@@ -3,192 +3,256 @@
     "src": "/opt/blog-images/atproto/IMG_4252.webp",
     "avif": "/opt/blog-images/atproto/IMG_4252.avif",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "large": "/opt/large/blog-images/atproto/IMG_4252.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/IMG_4252.avif"
   },
   "/blog-images/atproto/error.png": {
     "src": "/opt/blog-images/atproto/error.webp",
     "avif": "/opt/blog-images/atproto/error.avif",
     "width": 1200,
-    "height": 451
+    "height": 451,
+    "large": "/opt/large/blog-images/atproto/error.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/error.avif"
   },
   "/blog-images/atproto/fig1-pds.png": {
     "src": "/opt/blog-images/atproto/fig1-pds.webp",
     "avif": "/opt/blog-images/atproto/fig1-pds.avif",
     "width": 1200,
-    "height": 430
+    "height": 430,
+    "large": "/opt/large/blog-images/atproto/fig1-pds.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/fig1-pds.avif"
   },
   "/blog-images/atproto/fig2-exchange.png": {
     "src": "/opt/blog-images/atproto/fig2-exchange.webp",
     "avif": "/opt/blog-images/atproto/fig2-exchange.avif",
     "width": 1200,
-    "height": 330
+    "height": 330,
+    "large": "/opt/large/blog-images/atproto/fig2-exchange.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/fig2-exchange.avif"
   },
   "/blog-images/atproto/fig3-dns.png": {
     "src": "/opt/blog-images/atproto/fig3-dns.webp",
     "avif": "/opt/blog-images/atproto/fig3-dns.avif",
     "width": 1200,
-    "height": 500
+    "height": 500,
+    "large": "/opt/large/blog-images/atproto/fig3-dns.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/fig3-dns.avif"
   },
   "/blog-images/atproto/hack.JPG": {
     "src": "/opt/blog-images/atproto/hack.webp",
     "avif": "/opt/blog-images/atproto/hack.avif",
     "width": 1200,
-    "height": 1600
+    "height": 1600,
+    "large": "/opt/large/blog-images/atproto/hack.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/hack.avif"
   },
   "/blog-images/atproto/lexicon.png": {
     "src": "/opt/blog-images/atproto/lexicon.webp",
     "avif": "/opt/blog-images/atproto/lexicon.avif",
     "width": 1200,
-    "height": 2601
+    "height": 2601,
+    "large": "/opt/large/blog-images/atproto/lexicon.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/lexicon.avif"
   },
   "/blog-images/atproto/login.png": {
     "src": "/opt/blog-images/atproto/login.webp",
     "avif": "/opt/blog-images/atproto/login.avif",
     "width": 576,
-    "height": 300
+    "height": 300,
+    "large": "/opt/large/blog-images/atproto/login.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/login.avif"
   },
   "/blog-images/atproto/test.png": {
     "src": "/opt/blog-images/atproto/test.webp",
     "avif": "/opt/blog-images/atproto/test.avif",
     "width": 1200,
-    "height": 2027
+    "height": 2027,
+    "large": "/opt/large/blog-images/atproto/test.webp",
+    "largeAvif": "/opt/large/blog-images/atproto/test.avif"
   },
   "/blog-images/windows-dev-environment/dotfiles.png": {
     "src": "/opt/blog-images/windows-dev-environment/dotfiles.webp",
     "avif": "/opt/blog-images/windows-dev-environment/dotfiles.avif",
     "width": 822,
-    "height": 759
+    "height": 759,
+    "large": "/opt/large/blog-images/windows-dev-environment/dotfiles.webp",
+    "largeAvif": "/opt/large/blog-images/windows-dev-environment/dotfiles.avif"
   },
   "/blog-images/windows-dev-environment/launch.png": {
     "src": "/opt/blog-images/windows-dev-environment/launch.webp",
     "avif": "/opt/blog-images/windows-dev-environment/launch.avif",
     "width": 1200,
-    "height": 747
+    "height": 747,
+    "large": "/opt/large/blog-images/windows-dev-environment/launch.webp",
+    "largeAvif": "/opt/large/blog-images/windows-dev-environment/launch.avif"
   },
   "/blog-images/windows-dev-environment/memory-idle.png": {
     "src": "/opt/blog-images/windows-dev-environment/memory-idle.webp",
     "avif": "/opt/blog-images/windows-dev-environment/memory-idle.avif",
     "width": 1200,
-    "height": 750
+    "height": 750,
+    "large": "/opt/large/blog-images/windows-dev-environment/memory-idle.webp",
+    "largeAvif": "/opt/large/blog-images/windows-dev-environment/memory-idle.avif"
   },
   "/blog-images/windows-dev-environment/overview.png": {
     "src": "/opt/blog-images/windows-dev-environment/overview.webp",
     "avif": "/opt/blog-images/windows-dev-environment/overview.avif",
     "width": 1200,
-    "height": 750
+    "height": 750,
+    "large": "/opt/large/blog-images/windows-dev-environment/overview.webp",
+    "largeAvif": "/opt/large/blog-images/windows-dev-environment/overview.avif"
   },
   "/blog-images/yamaokaml/IMG_5038.PNG": {
     "src": "/opt/blog-images/yamaokaml/IMG_5038.webp",
     "avif": "/opt/blog-images/yamaokaml/IMG_5038.avif",
     "width": 1200,
-    "height": 2601
+    "height": 2601,
+    "large": "/opt/large/blog-images/yamaokaml/IMG_5038.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/IMG_5038.avif"
   },
   "/blog-images/yamaokaml/Zannen.png": {
     "src": "/opt/blog-images/yamaokaml/Zannen.webp",
     "avif": "/opt/blog-images/yamaokaml/Zannen.avif",
     "width": 1200,
-    "height": 2601
+    "height": 2601,
+    "large": "/opt/large/blog-images/yamaokaml/Zannen.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/Zannen.avif"
   },
   "/blog-images/yamaokaml/gradcam_grid_yamaokaya.png": {
     "src": "/opt/blog-images/yamaokaml/gradcam_grid_yamaokaya.webp",
     "avif": "/opt/blog-images/yamaokaml/gradcam_grid_yamaokaya.avif",
     "width": 1200,
-    "height": 1276
+    "height": 1276,
+    "large": "/opt/large/blog-images/yamaokaml/gradcam_grid_yamaokaya.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/gradcam_grid_yamaokaya.avif"
   },
   "/blog-images/yamaokaml/hard_case_20260608.jpg": {
     "src": "/opt/blog-images/yamaokaml/hard_case_20260608.webp",
     "avif": "/opt/blog-images/yamaokaml/hard_case_20260608.avif",
     "width": 1200,
-    "height": 900
+    "height": 900,
+    "large": "/opt/large/blog-images/yamaokaml/hard_case_20260608.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/hard_case_20260608.avif"
   },
   "/blog-images/yamaokaml/logo_hide_3858.png": {
     "src": "/opt/blog-images/yamaokaml/logo_hide_3858.webp",
     "avif": "/opt/blog-images/yamaokaml/logo_hide_3858.avif",
     "width": 1200,
-    "height": 338
+    "height": 338,
+    "large": "/opt/large/blog-images/yamaokaml/logo_hide_3858.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/logo_hide_3858.avif"
   },
   "/blog-images/yamaokaml/nori_donor.png": {
     "src": "/opt/blog-images/yamaokaml/nori_donor.webp",
     "avif": "/opt/blog-images/yamaokaml/nori_donor.avif",
     "width": 1064,
-    "height": 607
+    "height": 607,
+    "large": "/opt/large/blog-images/yamaokaml/nori_donor.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/nori_donor.avif"
   },
   "/blog-images/yamaokaml/occlusion_3845.png": {
     "src": "/opt/blog-images/yamaokaml/occlusion_3845.webp",
     "avif": "/opt/blog-images/yamaokaml/occlusion_3845.avif",
     "width": 1200,
-    "height": 450
+    "height": 450,
+    "large": "/opt/large/blog-images/yamaokaml/occlusion_3845.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/occlusion_3845.avif"
   },
   "/blog-images/yamaokaml/transplant_spaghetti.png": {
     "src": "/opt/blog-images/yamaokaml/transplant_spaghetti.webp",
     "avif": "/opt/blog-images/yamaokaml/transplant_spaghetti.avif",
     "width": 1200,
-    "height": 450
+    "height": 450,
+    "large": "/opt/large/blog-images/yamaokaml/transplant_spaghetti.webp",
+    "largeAvif": "/opt/large/blog-images/yamaokaml/transplant_spaghetti.avif"
   },
   "/works-images/bookmark-sorter/bookmark-sorter-masked.png": {
     "src": "/opt/works-images/bookmark-sorter/bookmark-sorter-masked.webp",
     "avif": "/opt/works-images/bookmark-sorter/bookmark-sorter-masked.avif",
     "width": 1200,
-    "height": 666
+    "height": 666,
+    "large": "/opt/large/works-images/bookmark-sorter/bookmark-sorter-masked.webp",
+    "largeAvif": "/opt/large/works-images/bookmark-sorter/bookmark-sorter-masked.avif"
   },
   "/works-images/celestime-memories/thumbnail.jpg": {
     "src": "/opt/works-images/celestime-memories/thumbnail.webp",
     "avif": "/opt/works-images/celestime-memories/thumbnail.avif",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "large": "/opt/large/works-images/celestime-memories/thumbnail.webp",
+    "largeAvif": "/opt/large/works-images/celestime-memories/thumbnail.avif"
   },
   "/works-images/japaneseculturevideo/SNSphoto.jpg": {
     "src": "/opt/works-images/japaneseculturevideo/SNSphoto.webp",
     "avif": "/opt/works-images/japaneseculturevideo/SNSphoto.avif",
     "width": 1200,
-    "height": 2403
+    "height": 2403,
+    "large": "/opt/large/works-images/japaneseculturevideo/SNSphoto.webp",
+    "largeAvif": "/opt/large/works-images/japaneseculturevideo/SNSphoto.avif"
   },
   "/works-images/joya-game-vst/demoplay.png": {
     "src": "/opt/works-images/joya-game-vst/demoplay.webp",
     "avif": "/opt/works-images/joya-game-vst/demoplay.avif",
     "width": 1200,
-    "height": 699
+    "height": 699,
+    "large": "/opt/large/works-images/joya-game-vst/demoplay.webp",
+    "largeAvif": "/opt/large/works-images/joya-game-vst/demoplay.avif"
   },
   "/works-images/joya-game-vst/gameover.png": {
     "src": "/opt/works-images/joya-game-vst/gameover.webp",
     "avif": "/opt/works-images/joya-game-vst/gameover.avif",
     "width": 1137,
-    "height": 700
+    "height": 700,
+    "large": "/opt/large/works-images/joya-game-vst/gameover.webp",
+    "largeAvif": "/opt/large/works-images/joya-game-vst/gameover.avif"
   },
   "/works-images/oneday-op/onedayOP.png": {
     "src": "/opt/works-images/oneday-op/onedayOP.webp",
     "avif": "/opt/works-images/oneday-op/onedayOP.avif",
     "width": 679,
-    "height": 415
+    "height": 415,
+    "large": "/opt/large/works-images/oneday-op/onedayOP.webp",
+    "largeAvif": "/opt/large/works-images/oneday-op/onedayOP.avif"
   },
   "/works-images/pikkles/s3.png": {
     "src": "/opt/works-images/pikkles/s3.webp",
     "avif": "/opt/works-images/pikkles/s3.avif",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "large": "/opt/large/works-images/pikkles/s3.webp",
+    "largeAvif": "/opt/large/works-images/pikkles/s3.avif"
   },
   "/works-images/pikkles/s4.png": {
     "src": "/opt/works-images/pikkles/s4.webp",
     "avif": "/opt/works-images/pikkles/s4.avif",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "large": "/opt/large/works-images/pikkles/s4.webp",
+    "largeAvif": "/opt/large/works-images/pikkles/s4.avif"
   },
   "/works-images/pikkles/s5.png": {
     "src": "/opt/works-images/pikkles/s5.webp",
     "avif": "/opt/works-images/pikkles/s5.avif",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "large": "/opt/large/works-images/pikkles/s5.webp",
+    "largeAvif": "/opt/large/works-images/pikkles/s5.avif"
   },
   "/works-images/pikkles/s6.png": {
     "src": "/opt/works-images/pikkles/s6.webp",
     "avif": "/opt/works-images/pikkles/s6.avif",
     "width": 1200,
-    "height": 675
+    "height": 675,
+    "large": "/opt/large/works-images/pikkles/s6.webp",
+    "largeAvif": "/opt/large/works-images/pikkles/s6.avif"
   },
   "/works-images/portfolio-site/thumbnail.png": {
     "src": "/opt/works-images/portfolio-site/thumbnail.webp",
     "avif": "/opt/works-images/portfolio-site/thumbnail.avif",
     "width": 1200,
-    "height": 539
+    "height": 539,
+    "large": "/opt/large/works-images/portfolio-site/thumbnail.webp",
+    "largeAvif": "/opt/large/works-images/portfolio-site/thumbnail.avif"
   }
 }
