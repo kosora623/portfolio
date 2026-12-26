@@ -7,7 +7,6 @@ tags:
   - code
 summary: 大量のブックマークを取り込んで、フォルダ分けして整理できるChrome拡張
 thumbnailUrl: /works-images/bookmark-sorter/bookmark.png
-draft: true
 ---
 
 ![ツイートを仕分ける場面](/works-images/bookmark-sorter/bookmark.png)

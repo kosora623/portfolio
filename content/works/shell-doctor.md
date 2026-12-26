@@ -7,7 +7,6 @@ tags:
   - code
 summary: シェル診断ツール
 thumbnailUrl: /works-images/shell-doctor/sd.png
-draft: true
 ---
 
 シェルの起動が遅い原因とPATHの問題を見つけるためのコマンドラインツール。Zsh・Bash・Fish・PowerShell に対応しています。
