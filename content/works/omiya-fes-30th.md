@@ -7,7 +7,6 @@ tags:
   - code
 summary: 第30回大宮祭「SPARK」の公式サイトを制作しました。
 noindex: true
-listTitle: 学園祭の公式サイト
 thumbnailUrl: /works-images/preparation.jpg
 draft: true
 ---

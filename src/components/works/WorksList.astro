@@ -7,7 +7,7 @@
 import type { WorkFromMd } from '@/lib/work-model';
 import { tagInfo } from '@/data/tags';
 import LineIcon from '@/components/icons/LineIcon.astro';
-import { groupByYear, workListTitle } from '@/lib/work-model';
+import { groupByYear } from '@/lib/work-model';
 import { listThumbnail } from '@/lib/thumbnail';
 
 interface Props {
@@ -58,7 +58,7 @@ const filters = [
                   );
                 })()}
               </span>
-              <b>{workListTitle(work)}</b>
+              <b>{work.title}</b>
               <span class="meta">
                 {work.tags.map(t => tagInfo[t] && (
                   <span class="tag">

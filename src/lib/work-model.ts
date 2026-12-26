@@ -15,8 +15,6 @@ export interface WorkFromMd {
   thumbnailUrl?: string;
   /** 詳細ページを検索エンジンに載せない */
   noindex?: boolean;
-  /** 詳細ページ以外で使う題名（省略時は title）。表示には workListTitle を使う */
-  listTitle?: string;
   /** 下書き（開発サーバーでだけ表示される） */
   draft?: boolean;
   content?: string;
@@ -37,15 +35,9 @@ export function normalizeWork(
     summary: (data.summary as string | undefined) ?? '',
     thumbnailUrl: (data.thumbnailUrl as string | undefined) ?? undefined,
     noindex: data.noindex === true,
-    listTitle: (data.listTitle as string | undefined) ?? undefined,
     draft: data.draft === true,
     content: content ?? '',
   } as WorkFromMd;
-}
-
-/** 詳細ページ以外（一覧・前後の作品・記事からのリンク）で使う題名 */
-export function workListTitle(work: Pick<WorkFromMd, 'title' | 'listTitle'>): string {
-  return work.listTitle ?? work.title;
 }
 
 /** 新しい順: year 降順 → month 降順（未指定は 0 扱い）→ slug 昇順 */

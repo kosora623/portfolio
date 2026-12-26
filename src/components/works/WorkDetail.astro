@@ -1,7 +1,7 @@
 ---
 /** 作品の詳細ページ。ブログ記事と同じ組み方（中央の 1 列、題名の下に 1 行のメタ情報） */
 import type { WorkFromMd } from '@/lib/work-model';
-import { formatYearMonth, workListTitle } from '@/lib/work-model';
+import { formatYearMonth } from '@/lib/work-model';
 import { tagInfo } from '@/data/tags';
 import LineIcon from '@/components/icons/LineIcon.astro';
 import ImageLightbox from '@/components/ImageLightbox.astro';
@@ -63,13 +63,13 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
           {older && (
             <a href={`/works/${older.slug}`} class="older">
               <span class="mono">← Prev</span>
-              <b>{workListTitle(older)}</b>
+              <b>{older.title}</b>
             </a>
           )}
           {newer && (
             <a href={`/works/${newer.slug}`} class="newer">
               <span class="mono">Next →</span>
-              <b>{workListTitle(newer)}</b>
+              <b>{newer.title}</b>
             </a>
           )}
         </nav>
