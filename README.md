@@ -35,7 +35,7 @@ PUBLIC_MAINTENANCE_MODE=true npm run build   # 改修中ページでビルドす
 ## コンテンツ
 
 - 作品: `content/works/*.md`（スキーマは `src/content.config.ts`）。ファイル名が URL（`/works/<ファイル名>`）になります
-  - `noindex: true`: 詳細ページを検索エンジンに載せない（サイトマップにも載せない）
+  - `noindex: true`: 詳細ページを検索エンジンに載せない（サイトマップにも載せない）。公開中の作品に 1 件でもあると、作品一覧も載せない
 - ブログ: `content/blog/*.md`（`/blog/<ファイル名>`）。見本は `content/blog/_template.md`。`draft: true` の記事は `npm run build` に含まれません（`npm run dev` では表示されます）
 - プロフィール・リンクなど: `src/data/`
 

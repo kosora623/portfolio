@@ -50,3 +50,9 @@ test('normalizeWork: noindex は true のときだけ true', () => {
   assert.equal(normalizeWork({ title: 'A', year: 2025, noindex: true }, '', 'a').noindex, true);
   assert.equal(normalizeWork({ title: 'A', year: 2025 }, '', 'a').noindex, false);
 });
+
+test('adjacentWorks: noindex の作品は飛ばすが、その作品自身のページでは前後を出す', () => {
+  const list = [w('a', 2025), { ...w('b', 2024), noindex: true }, w('c', 2023)];
+  assert.deepEqual(adjacentWorks(list, 'a'), { newer: undefined, older: list[2] });
+  assert.deepEqual(adjacentWorks(list, 'b'), { newer: list[0], older: list[2] });
+});

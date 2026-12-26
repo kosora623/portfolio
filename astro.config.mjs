@@ -22,7 +22,7 @@ export default defineConfig({
   trailingSlash: 'never',
   // sitemap-index.xml / sitemap-0.xml を出力する（site が未設定のときは何もしない）
   // 共有用の別 URL（/blog/<記事>/<キー>。src/lib/link-notes.ts）は載せない
-  // noindex: true の作品も載せない（src/lib/noindex-works.ts）
+  // noindex: true の作品と、それがあるときの作品一覧も載せない（src/lib/noindex-works.ts）
   integrations: [
     sitemap({
       filter: page => {
