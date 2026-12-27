@@ -18,7 +18,7 @@ thumbnailUrl: /works-images/pikkles/pikkles.png
 ![](/works-images/pikkles/s5.png)
 ![](/works-images/pikkles/s6.png)
 
-[→アプリはこちらから](https://pikkles.kosora623.com)
+https://pikkles.kosora623.com
 
 - 言語: TypeScript、Python
 - 使用技術: React、FastAPI、WebSocket、AT Protocol、ONNX Runtime

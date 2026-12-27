@@ -13,4 +13,4 @@ thumbnailUrl: /works-images/seat/seat.png
 
 SEAT は「図を直接いじらなくても作図できること」を大切にしており、表を作るだけでアローダイアグラムやガントチャートなどの図が生成されます。A型図解やユースケース図、QFD、AHP、WBS、線形計画法、待ち行列など、多くのツールが使用できます。
 
-[→SEATはこちらから](https://seat-beryl-ten.vercel.app/)
+https://seat-beryl-ten.vercel.app/

@@ -48,6 +48,9 @@ export function avifPathFor(webpPath: string): string {
   return webpPath.replace(/\.webp$/, '.avif');
 }
 
+/** サムネイルがまだない作品に使う「準備中」の画像。作品ページの先頭には出さない */
+export const PLACEHOLDER_THUMBNAIL = '/works-images/preparation.jpg';
+
 export interface ListThumbnail {
   src: string;
   /** AVIF 版（生成していなければ undefined） */

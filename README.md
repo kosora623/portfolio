@@ -40,6 +40,7 @@ PUBLIC_MAINTENANCE_MODE=true npm run build   # 改修中ページでビルドす
 - ブログ: `content/blog/*.md`（`/blog/<ファイル名>`）。見本は `content/blog/_template.md`。`draft: true` の記事は `npm run build` に含まれません（`npm run dev` では表示されます）
 - 画像: 元の画像（PNG / JPG など）は `public/blog-images/` と `public/works-images/` に置きます。`.gitignore` に入っていて、リポジトリには入りません（手元で保管してください）
   - 画像を追加・差し替えたら `npm run images` を実行し、`public/opt/`・`public/works-images/thumbs/`・`src/data/*.json` にできたファイルをコミットします
+  - 作品の `thumbnailUrl` の画像は、作品ページの先頭にも出ます（本文に同じ画像を書く必要はありません）
   - 変わっていない画像は作り直しません。元の画像が手元にない画像は、生成済みのファイルをそのまま使います
   - 実行し忘れた画像が公開中の記事・作品にあると、`npm run build` がエラーになります
 - プロフィール・リンクなど: `src/data/`
