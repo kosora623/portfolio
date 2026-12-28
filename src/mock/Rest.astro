@@ -1,0 +1,56 @@
+---
+import LineIcon from '@/components/icons/LineIcon.astro';
+import SocialIcon from '@/components/icons/SocialIcon.astro';
+import { socialLinks } from '@/data/site';
+import { stack, interests, hobbies } from '@/data/profile';
+import { getPostEntries } from '@/lib/blog';
+import { formatDate } from '@/lib/blog-model';
+const posts = (await getPostEntries()).slice(0, 3).map(p => p.post);
+---
+<section class="sec" id="blog">
+  <div class="sh"><h2>Blog</h2><a class="go" href="/blog">記事一覧へ →</a></div>
+  <ul class="po">{posts.map(p => <li><a href={`/blog/${p.slug}`}><time class="mono">{formatDate(p.date).replaceAll('-', '.')}</time><span>{p.title}</span></a></li>)}</ul>
+</section>
+<section class="sec" id="profile">
+  <div class="sh"><h2>Profile</h2></div>
+  <div class="pf">
+    <div><h3>使っているもの</h3><dl>{stack.map(g => <div><dt><LineIcon name={g.icon} />{g.label}</dt><dd>{g.items.join('、')}</dd></div>)}</dl></div>
+    <div><h3>興味のあること</h3><ul>{interests.map(i => <li><LineIcon name={i.icon} />{i.title}</li>)}</ul></div>
+    <div><h3>趣味</h3><ul class="hb">{hobbies.map(i => <li><LineIcon name={i.icon} /><span>{i.title}<small>{i.description}</small></span></li>)}</ul></div>
+  </div>
+</section>
+<section class="sec" id="contact">
+  <div class="sh"><h2>Contact</h2></div>
+  <ul class="ct">{socialLinks.map(l => <li><a href={l.href}><SocialIcon name={l.icon} /><b>{l.name}</b><span>{l.handle}</span></a></li>)}</ul>
+</section>
+<style is:global>
+  .sec { margin-top: 88px; }
+  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .sh h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+  .go { font-size: 15px; font-weight: 600; border-bottom: 1.5px solid currentColor; line-height: 1.7; }
+  .go:hover { color: var(--color-link); }
+  .po a { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px 20px; padding-block: 14px; border-top: 1px solid var(--color-line); font-size: 1.08rem; line-height: 1.7; }
+  .po li:last-child a { border-bottom: 1px solid var(--color-line); }
+  .po time { color: var(--color-muted); font-size: 14px; line-height: 2.1; }
+  .po a:hover span { color: var(--color-link); }
+  .pf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 40px; font-size: 15.5px; line-height: 1.75; }
+  .pf h3 { font-weight: 600; margin-bottom: 8px; }
+  .pf dl > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 8px; padding-block: 3px; }
+  .pf dt, .pf li { display: flex; gap: .55em; }
+  .pf dt { color: var(--color-muted); }
+  .pf .line-icon { margin-top: .32em; }
+  .pf li { padding-block: 3px; }
+  .pf small { display: block; font-size: 13.5px; color: var(--color-muted); }
+  .ct { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 4px 40px; }
+  .ct a { display: flex; align-items: center; gap: 10px; padding-block: 6px; }
+  .ct b { font-weight: 600; min-width: 5em; }
+  .ct span { color: var(--color-muted); font-size: 14.5px; }
+  .ct a:hover b { color: var(--color-link); }
+  @media (max-width: 560px) { .sec { margin-top: 64px; } .po a { grid-template-columns: 1fr; gap: 0; } }
+  /* 空の上に置く文字の色 */
+  :root { --on: #16202e; --on-inv: #fff; }
+  :root[data-sky='night'] { --on: #fff; --on-inv: #18233f; }
+  :root[data-theme='dark'] { --on: #fff; --on-inv: #18233f; --hero-dim: brightness(.55); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --on: #fff; --on-inv: #18233f; --hero-dim: brightness(.55); } }
+  :root[data-sky='night'] { --hero-dim: none !important; }
+</style>

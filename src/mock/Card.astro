@@ -1,0 +1,20 @@
+---
+import { tagInfo } from '@/data/tags';
+const { w, class: c } = Astro.props;
+---
+<a class:list={['wk', `wk-${w.slug}`, c]} href={`/works/${w.slug}`}>
+  <span class="im"><img src={w.img} alt="" /></span>
+  <span class="cap"><b>{w.title}</b><span>{w.tags.map((t: string) => tagInfo[t].name).join('・')}</span></span>
+</a>
+<style is:global>
+  .wk { display: block; line-height: 1.5; }
+  .wk .im { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; }
+  .wk img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .wk-tsumiki .im img { object-position: top; }
+  .wk:hover img { transform: scale(1.03); }
+  .wk .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-top: 10px; }
+  .wk .cap b { font-weight: 600; font-size: 1rem; }
+  .wk .cap span { color: var(--color-muted); font-size: 13.5px; }
+  .wk:hover .cap b { color: var(--color-link); }
+  @media (prefers-reduced-motion: reduce) { .wk img { transition: none; } }
+</style>

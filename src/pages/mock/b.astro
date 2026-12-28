@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { picks } from '@/mock/data';
+const w = await picks();
+---
+<BaseLayout title="B">
+  <div class="air">
+    <h1>kosora</h1>
+    {w.map((x, i) => <a class={`f f${i}`} href={`/works/${x.slug}`}><img src={x.img} alt="" class={x.slug} /><span>{x.title}</span></a>)}
+  </div>
+  <div class="intro">
+    <p>{about.intro}</p>
+    <p class="nv"><a class="pri" href="/works">作品をぜんぶ見る</a><a href="/blog">ブログを読む</a></p>
+  </div>
+  <Rest />
+</BaseLayout>
+<style is:global>
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 2; color: var(--on); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; }
+  .logo-mark, body .site-header .logo { visibility: hidden; }
+  .air { position: relative; margin-inline: calc(50% - 50vw); margin-top: -90px; height: clamp(620px, 58vw, 860px); overflow: clip; color: var(--on); isolation: isolate; }
+  .air::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--sky-top), var(--sky-bottom)); filter: var(--hero-dim, none); }
+  .air h1 { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -54%; text-align: center; font-size: clamp(5rem, 15vw, 13rem); font-weight: 700; letter-spacing: -.06em; line-height: 1; pointer-events: none; }
+  .f { position: absolute; left: var(--x); top: var(--y); width: var(--w); }
+  .f img { display: block; width: 100%; aspect-ratio: var(--r, 16 / 9); object-fit: cover; background: #fff; box-shadow: 0 10px 30px rgb(20 35 70 / .16); transition: translate .3s; }
+  .f:hover img { translate: 0 -6px; }
+  .f .celestime-memories { object-fit: cover; aspect-ratio: 2 / 1; clip-path: none; object-position: center; }
+  .f span { display: block; margin-top: 7px; font-size: 13px; line-height: 1.5; }
+  .f0 { --x: 5%; --y: 10%; --w: 24%; }
+  .f1 { --x: 63%; --y: 13%; --w: 21%; }
+  .f2 { --x: 70%; --y: 62%; --w: 24%; }
+  .f3 { --x: 38%; --y: 7%; --w: 15%; }
+  .f4 { --x: 11%; --y: 62%; --w: 13%; --r: 4 / 5; }
+  .f5 { --x: 31%; --y: 70%; --w: 17%; }
+  .f6 { --x: 53%; --y: 73%; --w: 12%; }
+  .f7 { --x: 88%; --y: 32%; --w: 15%; }
+  .f7 span { display: none; }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 48px; padding-top: 44px; }
+  .intro > p:first-child { flex: 1 1 22em; max-width: 34em; font-size: 1.1rem; }
+  .nv { display: flex; gap: 22px; align-items: center; font-weight: 600; }
+  .nv a { border-bottom: 1.5px solid currentColor; line-height: 1.7; }
+  .nv .pri { border: 0; background: var(--color-ink); color: var(--color-paper); padding: 9px 22px; }
+  @media (max-width: 760px) {
+    .air { height: 700px; }
+    .f0 { --x: 5%; --y: 12%; --w: 52%; } .f1 { --x: 62%; --y: 22%; --w: 46%; } .f1 span, .f6 span { display: none; }
+    .f3 { display: none; } .f7 { display: none; }
+    .f2 { --x: 44%; --y: 60%; --w: 51%; } .f4 { --x: 7%; --y: 59%; --w: 29%; } .f4 span { display: none; }
+    .f5 { --x: 16%; --y: 86%; --w: 36%; } .f6 { --x: 62%; --y: 84%; --w: 30%; }
+    .f5 span { display: none; }
+    .air h1 { top: 46%; }
+  }
+</style>

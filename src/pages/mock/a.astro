@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/mock/Card.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { picks } from '@/mock/data';
+const w = await picks();
+---
+<BaseLayout title="A">
+  <div class="hero">
+    <h1>kosora</h1>
+    <div class="side">
+      <p>{about.intro}</p>
+      <p class="nv"><a class="pri" href="/works">作品を見る</a><a href="/blog">ブログを読む</a></p>
+    </div>
+  </div>
+  <section class="works">
+    <div class="g2">{w.slice(0, 2).map(x => <Card w={x} />)}</div>
+    <div class="g3">{w.slice(2, 8).map(x => <Card w={x} />)}</div>
+    <a class="all" href="/works">すべての作品を見る →</a>
+  </section>
+  <Rest />
+</BaseLayout>
+<style is:global>
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 2; color: var(--on); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; }
+  body .logo-mark { display: none; }
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25em); gap: 24px 48px; align-items: end; padding-block: clamp(56px, 11vw, 150px) 40px; color: var(--on); }
+  .hero::before { content: ''; position: absolute; z-index: -1; inset: -90px calc(50% - 50vw) -170px; background: linear-gradient(var(--sky-top), var(--sky-bottom)); filter: var(--hero-dim, none); }
+  .hero h1 { font-size: clamp(4.6rem, 15vw, 11.5rem); font-weight: 700; line-height: .8; letter-spacing: -.06em; margin-left: -.05em; padding-bottom: .06em; }
+  .hero p { line-height: 1.85; }
+  .nv { display: flex; gap: 22px; align-items: center; margin-top: 16px; font-weight: 600; }
+  .nv a { border-bottom: 1.5px solid currentColor; line-height: 1.7; }
+  .nv .pri { border: 0; background: var(--on); color: var(--on-inv); padding: 9px 22px; }
+  .works { position: relative; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  .g3 { margin-top: 40px; }
+  .all { display: block; margin-top: 40px; padding: 14px; text-align: center; font-weight: 600; border: 1.5px solid var(--color-ink); }
+  .all:hover { background: var(--color-ink); color: var(--color-paper); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 64px; }
+    .g2 { grid-template-columns: 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+    .g3 .cap b { font-size: 14.5px; }
+  }
+</style>

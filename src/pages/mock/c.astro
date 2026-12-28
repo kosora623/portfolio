@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/mock/Card.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { picks } from '@/mock/data';
+const w = await picks();
+---
+<BaseLayout title="C">
+  <div class="panel">
+    <h1>kosora</h1>
+    <p>{about.intro}</p>
+  </div>
+  <section class="works" id="works">
+    <div class="sh"><h2>Works</h2><a class="go" href="/works">すべての作品へ →</a></div>
+    <div class="st">{[[0, 1, 2, 6], [3, 4, 5]].map(c => <div>{c.map(i => <Card w={w[i]} />)}</div>)}</div>
+  </section>
+  <Rest />
+</BaseLayout>
+<style is:global>
+  body .site-header { z-index: 2; color: var(--on); }
+  body .site-header .logo { display: none; }
+  body .site-header nav { margin-left: 0; }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; }
+  .panel { color: var(--on); }
+  .panel h1 { font-weight: 700; letter-spacing: -.05em; line-height: 1; font-size: 4.6rem; margin-left: -.04em; }
+  .panel p { margin-top: 20px; line-height: 1.9; }
+  .panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--sky-top), var(--sky-bottom)); filter: var(--hero-dim, none); }
+  .st { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .pf { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important; gap: 32px 28px !important; }
+  .st .wk { padding-bottom: 34px; }
+  .st .im { aspect-ratio: auto; }
+  .st img { height: auto; }
+  .st .wk-celestime-memories .im, .st .wk-japaneseculturevideo .im { aspect-ratio: 16 / 9; } .st .wk-japaneseculturevideo .im { aspect-ratio: 1; }
+  .st .wk-celestime-memories img, .st .wk-japaneseculturevideo img { height: 100%; }
+  @media (min-width: 900px) {
+    body.layout { padding-left: 340px; }
+    .page { max-width: 1040px; padding-inline: 48px; }
+    main { padding-top: 40px; }
+    body .site-header { position: fixed; left: 0; bottom: 0; width: 340px; padding: 32px; }
+    body .site-header nav ul { flex-direction: column; gap: 6px; }
+    body .site-header nav a { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 600; line-height: 1.5; }
+    body .site-header .theme-toggle { align-self: end; }
+    .panel { position: fixed; left: 0; top: 0; bottom: 0; width: 340px; padding: 40px 32px; isolation: isolate; }
+  }
+  @media (max-width: 899px) {
+    body { overflow-x: clip; }
+    body .site-header { position: relative; }
+    .panel { position: relative; margin-inline: calc(50% - 50vw); margin-top: -72px; padding: 120px 16px 32px; isolation: isolate; }
+    .works { margin-top: 40px; }
+    .st { gap: 14px; }
+    .st .cap b { font-size: 14.5px; }
+  }
+</style>
