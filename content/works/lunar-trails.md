@@ -7,7 +7,6 @@ tags:
   - code
   - music
 summary: マウスと6キーで遊ぶ音楽ゲームを Unity で開発しています。
-thumbnailUrl: /works-images/preparation.jpg
 draft: true
 ---
 

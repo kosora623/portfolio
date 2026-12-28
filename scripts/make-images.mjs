@@ -30,7 +30,6 @@ import {
   largePathFor,
   sharePathFor,
   avifPathFor,
-  PLACEHOLDER_THUMBNAIL,
   OPTIMIZED_MANIFEST,
 } from '../src/lib/thumbnail.ts';
 
@@ -89,7 +88,7 @@ for (const dir of ['content/works', 'content/blog']) {
       if (dir === 'content/works') {
         urls.thumb.add(m[1]);
         // 作品ページの先頭にも、本文の画像と同じ大きさで出す（src/lib/work-thumbnail.ts）
-        if (m[1] !== PLACEHOLDER_THUMBNAIL) urls.body.add(m[1]);
+        urls.body.add(m[1]);
       }
       urls.share.add(m[1]);
     }

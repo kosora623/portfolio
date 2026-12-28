@@ -7,7 +7,6 @@ tags:
   - music
   - video
 summary: "2025M3秋で作成した曲"
-thumbnailUrl: /works-images/preparation.jpg
 ---
 
 アルバム「ĐëmølisheR」に1曲書きました。ジャンルはGothic Hardcoreよ。
