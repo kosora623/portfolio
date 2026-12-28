@@ -265,7 +265,7 @@ Astro 移行（[MIGRATION_PLAN.md](./MIGRATION_PLAN.md) Phase 3）と同時に U
 | | 小見出し（`about` など） | 13px、`font-mono`、`muted` |
 | | 名前（トップ） | `clamp(2.6rem, 8vw, 5rem)`、`font-mono`、字間 -0.04em |
 | | ページ見出し | `clamp(1.8rem, 5vw, 2.9rem)` |
-| 余白 | 本文の最大幅 | 36em |
+| 余白 | 本文の最大幅 | 48em（ブログ記事 D-78・作品 D-84） |
 | | ページの最大幅 | 1040px、左右 16px 以上 |
 | | セクション間 | 30〜56px（`--spacing` の倍数で揃える） |
 | 角丸 | | 使わない（0）。ボタンは 1px の枠線 |

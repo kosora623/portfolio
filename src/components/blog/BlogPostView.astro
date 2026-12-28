@@ -212,7 +212,7 @@ const bskyHref = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${s
   /*
    * 本文の列をページの中央に置く。広い画面で右だけが空かないように。
    * ブログ記事の本文は 48em（1 行約 48 文字。D-78）。PC では本文と右の目次を合わせた幅がヘッダーの幅とほぼ揃う。
-   * Works の本文（.prose の 36em）はそのまま
+   * 作品ページ（WorkDetail.astro）も同じ幅
    */
   article {
     --post-width: 48em;
