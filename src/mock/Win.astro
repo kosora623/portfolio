@@ -1,0 +1,7 @@
+---
+const { name, x, y, w, z = 1, class: c } = Astro.props;
+---
+<section class:list={['win', c]} aria-label={name} style={`--x:${x}%;--y:${y}%;--w:${w}px;--n:${w};z-index:${z}`}>
+  <div class="bar"><span>{name}</span><button type="button" class="x" aria-label={`${name} を閉じる`}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button></div>
+  <div class="in"><slot /></div>
+</section>
