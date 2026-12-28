@@ -1,0 +1,82 @@
+---
+/**
+ * 案 K: 索引。作品と記事を 1 つの表に並べ、カーソルを乗せた行の画像を左に大きく出す。
+ * 使う色は地と字の 2 色だけで、時間帯で組み合わせが変わる。
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { tagInfo } from '@/data/tags';
+import { getPostEntries } from '@/lib/blog';
+import { formatDate } from '@/lib/blog-model';
+import { everything } from '@/mock/data';
+const works = (await everything()).map(w => ({ href: `/works/${w.slug}`, date: `${w.year}.${String(w.month ?? 0).padStart(2, '0')}`, tags: w.tags, kind: w.tags.map(t => tagInfo[t].name).join('・'), title: w.title, img: w.img }));
+const posts = (await getPostEntries()).map(({ post: p }) => ({ href: `/blog/${p.slug}`, date: formatDate(p.date).slice(0, 7).replace('-', '.'), tags: ['blog'], kind: 'ブログ', title: p.title, img: undefined as string | undefined }));
+const rows = [...works, ...posts].sort((a, b) => b.date.localeCompare(a.date));
+const first = rows.findIndex(r => r.href.endsWith('pikkles'));
+const f = [['all', 'すべて'], ['code', 'コード'], ['music', '音楽'], ['video', '映像'], ['blog', 'ブログ']];
+---
+<BaseLayout title="K">
+  <div class="ix">
+    <div class="lf"><div class="stk">
+      <h1>kosora</h1>
+      <div class="pv" aria-hidden="true"><img src={rows[first].img} alt="" /><p>{rows[first].title}</p></div>
+      <p class="ab">{about.intro}</p>
+    </div></div>
+    <div class="rt">
+      <fieldset class="fl"><legend class="sr-only-focusable">種類で絞り込む</legend>{f.map(([k, n], i) => <label><input type="radio" name="kind" value={k} checked={!i} /><span>{n}</span></label>)}</fieldset>
+      <ul>
+        {rows.map((r, i) => (
+          <li data-t={r.tags.join(' ')}><a href={r.href} data-img={r.img} class:list={{ on: i === first }}>
+            <span class="d mono">{r.date}</span><span class="k">{r.kind}</span><b>{r.title}</b>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <Rest />
+</BaseLayout>
+<script>
+  const box = document.querySelector<HTMLElement>('.pv')!, img = box.querySelector('img')!, tx = box.querySelector('p')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.rt li a')];
+  const show = (a: HTMLAnchorElement) => {
+    links.forEach(x => x.classList.toggle('on', x === a));
+    img.hidden = !a.dataset.img;
+    if (a.dataset.img) img.src = a.dataset.img;
+    tx.textContent = a.querySelector('b')!.textContent;
+  };
+  links.forEach(a => { a.addEventListener('pointerenter', () => show(a)); a.addEventListener('focus', () => show(a)); });
+  document.querySelector('.fl')!.addEventListener('change', e => {
+    const k = (e.target as HTMLInputElement).value;
+    links.forEach(a => { a.parentElement!.hidden = k !== 'all' && !a.parentElement!.dataset.t!.split(' ').includes(k); });
+    const a = links.find(x => !x.parentElement!.hidden);
+    if (a) show(a);
+  });
+</script>
+<style is:global>
+  :root { --g: #b4daf6; --i: #14299c; }
+  :root[data-sky='morning'] { --g: #ffd8c6; --i: #7d1242; }
+  :root[data-sky='evening'] { --g: #ff9d6b; --i: #2b1259; }
+  :root[data-sky='night'] { --g: #141d3f; --i: #ffe08a; }
+  :root[data-theme='dark'] { --g: #141d3f; --i: #ffe08a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --g: #141d3f; --i: #ffe08a; } }
+  body.layout { overflow-x: clip; background: var(--g); color: var(--i); --color-paper: var(--g); --color-ink: var(--i); --color-muted: var(--i); --color-line: var(--i); --color-link: var(--i); }
+  body .site-header { max-width: none; padding-block: 14px; border-bottom: 1.5px solid var(--i); align-items: center; } body .site-header .logo { visibility: hidden; } body .site-header nav a { font-size: 15px; }
+  .ix { margin-inline: calc(50% - 50vw); display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); border-bottom: 1.5px solid var(--i); }
+  .lf { border-right: 1.5px solid var(--i); } .stk { position: sticky; top: 0; height: min(100svh, 860px); display: flex; flex-direction: column; }
+  .ix h1 { font-size: 13.6vw; font-weight: 800; letter-spacing: -.07em; line-height: .74; padding: .14em .06em .13em .02em; white-space: nowrap; border-bottom: 1.5px solid var(--i); overflow: clip; }
+  .pv { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--i); color: var(--g); } .pv img { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 0; object-fit: cover; background: #fff; } .pv img[hidden] { display: none; }
+  .pv p { flex: 1; display: grid; align-content: center; padding: 16px 22px; font-weight: 800; font-size: clamp(1.3rem, 2.3vw, 2.2rem); line-height: 1.35; } .pv img[hidden] + p { font-size: clamp(1.6rem, 3.3vw, 3rem); }
+  .ab { padding: 18px 22px 22px; border-top: 1.5px solid var(--i); font-weight: 500; line-height: 1.8; }
+  .fl { display: flex; border: 0; border-bottom: 1.5px solid var(--i); padding: 0; margin: 0; position: sticky; top: 0; z-index: 2; background: var(--g); } .fl legend { position: absolute; }
+  .fl label { flex: 1; cursor: pointer; border-left: 1.5px solid var(--i); } .fl label:first-of-type { border-left: 0; } .fl input { position: absolute; opacity: 0; } .fl span { display: block; padding: 10px 4px; text-align: center; font-weight: 700; line-height: 1.6; font-size: 15px; }
+  .fl legend + label { border-left: 0; } .fl input:checked + span { background: var(--i); color: var(--g); } .fl label:hover span { text-decoration: underline; text-underline-offset: 4px; } .fl input:focus-visible + span { outline: 3px solid var(--i); outline-offset: -7px; }
+  .rt li a { display: grid; grid-template-columns: 5.2em 6.6em minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 11px 20px; border-bottom: 1.5px solid var(--i); line-height: 1.6; } .rt li:last-child a { border-bottom: 0; } .rt li[hidden] { display: none; }
+  .rt .d { font-size: 14.5px; } .rt .k { font-size: 14.5px; } .rt b { font-size: 1.12rem; font-weight: 700; }
+  .rt li a.on { background: var(--i); color: var(--g); } .rt li a:focus-visible { outline-offset: -4px; outline-color: var(--g); }
+  main > #blog { display: none; }
+  @media (max-width: 899px) {
+    .ix { grid-template-columns: minmax(0, 1fr); } .lf { border-right: 0; } .stk { position: static; height: auto; } .ix h1 { font-size: 31vw; } .pv { flex: none; }  .pv p { padding-block: 10px; font-size: 1.1rem; } .ab { border-bottom: 1.5px solid var(--i); }
+    .rt li a { grid-template-columns: 5.2em minmax(0, 1fr); gap: 2px 10px; padding: 11px 16px; } .rt b { grid-column: 1 / -1; } .fl span { font-size: 14px; padding: 11px 0; }
+  }
+</style>
