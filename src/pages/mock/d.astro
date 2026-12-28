@@ -1,0 +1,106 @@
+---
+/**
+ * 案 D: 選んだ作品の色で、画面全体の色が変わる。
+ * JS がなければ 1 つ目の作品が出たままになり、ほかの作品は下の一覧から開ける。
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/mock/Card.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { tagInfo } from '@/data/tags';
+import { picks } from '@/mock/data';
+// 背景・文字の色と、画像の傾き
+const look: Record<string, [string, string, number]> = {
+  pikkles: ['#f2b338', '#17300f', -4],
+  'celestime-memories': ['#1546c4', '#ffffff', 3],
+  'oneday-op': ['#d3121f', '#ffffff', -2.5],
+  japaneseculturevideo: ['#ff8b2b', '#2a0f00', 5],
+  tsumiki: ['#eeead9', '#1b2a49', -3],
+  'joya-game-vst': ['#17171a', '#f5b417', 4],
+  seat: ['#9fd0f5', '#142f5c', -3],
+};
+const all = await picks();
+const w = Object.keys(look).map(s => ({ ...all.find(x => x.slug === s)!, c: look[s] }));
+const first = w[0];
+const tags = (x: typeof first) => x.tags.map(t => tagInfo[t].name).join('・');
+---
+<BaseLayout title="D">
+  <div class="stage">
+    <h1>kosora</h1>
+    <a class="big" href={`/works/${first.slug}`} tabindex="-1" aria-hidden="true"><img src={first.img} alt="" /></a>
+    <div class="now">
+      <div aria-live="polite"><p class="tg">{tags(first)}</p><p class="tt">{first.title}</p></div>
+      <a class="pri" href={`/works/${first.slug}`}>この作品を見る</a>
+    </div>
+    <ul class="pick" aria-label="表示する作品を選ぶ">
+      {w.map((x, i) => (
+        <li><button type="button" aria-pressed={String(i === 0)} aria-label={x.title} data-href={`/works/${x.slug}`} data-img={x.img} data-title={x.title} data-tags={tags(x)} data-bg={x.c[0]} data-fg={x.c[1]} data-r={x.c[2]}>
+          <img src={x.img} alt="" />
+        </button></li>
+      ))}
+    </ul>
+  </div>
+  <div class="intro">
+    <p>{about.intro}</p>
+    <p class="nv"><a class="p2" href="/works">すべての作品を見る</a><a href="/blog">ブログを読む</a></p>
+  </div>
+  <section class="g3" aria-label="作品">{all.slice(0, 6).map(x => <Card w={x} />)}</section>
+  <Rest />
+</BaseLayout>
+<script>
+  const root = document.documentElement;
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const buttons = [...stage.querySelectorAll<HTMLButtonElement>('.pick button')];
+  const big = stage.querySelector<HTMLAnchorElement>('.big')!;
+  const img = big.querySelector('img')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const d = b.dataset;
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    root.style.setProperty('--bg', d.bg!);
+    root.style.setProperty('--fg', d.fg!);
+    root.style.setProperty('--r', d.r + 'deg');
+    img.src = d.img!;
+    big.href = stage.querySelector<HTMLAnchorElement>('.pri')!.href = d.href!;
+    stage.querySelector('.tt')!.textContent = d.title!;
+    stage.querySelector('.tg')!.textContent = d.tags!;
+    if (!calm.matches) big.animate([{ transform: `translateY(60px) rotate(${-Number(d.r) * 2}deg)`, opacity: 0 }, { transform: `rotate(${d.r}deg)`, opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+  }));
+</script>
+<style is:global>
+  :root { --bg: #f2b338; --fg: #17300f; --r: -4deg; }
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 3; color: var(--fg); transition: color .35s; }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; }
+  body .site-header .logo { visibility: hidden; }
+  .stage { position: relative; isolation: isolate; color: var(--fg); min-height: max(620px, calc(100svh - 76px)); transition: color .35s; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr auto; column-gap: 40px; padding-bottom: 32px; }
+  .stage::before { content: ''; position: absolute; z-index: -2; inset: -90px calc(50% - 50vw) 0; background: var(--bg); transition: background-color .35s; }
+  .stage h1 { grid-column: 1 / -1; z-index: -1; margin-inline: calc(50% - 50vw); text-align: center; font-size: 31vw; font-weight: 800; letter-spacing: -.07em; line-height: .74; padding: .02em .07em .06em 0; white-space: nowrap; }
+  .big { grid-column: 2; grid-row: 2 / 4; align-self: center; margin-top: -9vw; transform: rotate(var(--r)); }
+  .big img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; box-shadow: 0 18px 44px rgb(0 0 0 / .28); }
+  .now { grid-column: 1; grid-row: 2; align-self: center; padding-block: 28px 20px; }
+  .tg { font-size: 15px; font-weight: 600; line-height: 1.6; }
+  .tt { font-size: clamp(1.45rem, 2.7vw, 2.3rem); font-weight: 800; line-height: 1.35; min-height: 2.7em; }
+  .pri { display: inline-block; margin-top: 14px; padding: 9px 24px; font-weight: 700; background: var(--fg); color: var(--bg); transition: background-color .35s, color .35s; }
+  .pick { grid-column: 1; grid-row: 3; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .pick button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; outline-offset: 3px; transition: translate .2s; }
+  .pick button:hover { translate: 0 -4px; }
+  .pick button[aria-pressed='true'] { outline: 3px solid var(--fg); }
+  .pick button:focus-visible { outline: 3px dashed var(--fg); }
+  .pick img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; }
+  :root:not([data-js]) .pick { display: none; }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 48px; padding-block: 48px; }
+  .intro > p:first-child { flex: 1 1 22em; max-width: 34em; font-size: 1.1rem; }
+  .nv { display: flex; gap: 22px; align-items: center; font-weight: 600; }
+  .nv a { border-bottom: 1.5px solid currentColor; line-height: 1.7; }
+  .nv .p2 { border: 0; background: var(--color-ink); color: var(--color-paper); padding: 9px 22px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  @media (max-width: 760px) {
+    .stage { display: block; min-height: 0; padding-bottom: 28px; }
+    .stage h1 { padding-top: .12em; }
+    .big { display: block; margin: -5vw 4px 0; }
+    .now { padding-block: 34px 18px; } .tt { min-height: 0; }
+    .g3 { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .g3 .cap b { font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stage, .stage *, .stage::before, body .site-header { transition: none !important; } }
+</style>
