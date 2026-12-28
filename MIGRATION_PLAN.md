@@ -218,7 +218,7 @@ UI リニューアルの提案は別ファイル [UI_PROPOSAL.md](./UI_PROPOSAL.
 | D-3 | 既存の不具合（§1.5 の B-1〜B-9）は修正しなかった | どれも見た目や挙動が変わるため。指示どおり計画と提案に記録するだけにした |
 | D-4 | 未使用の依存（`rehype-raw`、`isomorphic-dompurify`、`jsdom`）と未使用ファイル（`PageTransition.tsx`、`src/types/jsdom.d.ts`）は**削除しなかった** | 削除自体は安全と考えられるが、`package-lock.json` が大きく変わり「依存パッケージの大幅な削除」に当たりうるため。Phase 2 でまとめて削除する |
 | D-5 | `next/dynamic` は `React.lazy` などに置き換えなかった | `ssr:false` の挙動（HTML に中身を出さない）が変わり、出力が変わるため。Astro 化で廃止される箇所 |
-| D-6 | `NEXT_PUBLIC_MAINTENANCE_MODE` の名前は変えなかった | 本番環境の設定と結びついていて、変更すると挙動が変わる危険があるため。Astro 移行時に `PUBLIC_` に名前を変える |
+| D-6 | `NEXT_PUBLIC_MAINTENANCE_MODE` の名前は変えなかった | 本番環境の設定と結びついていて、変更すると挙動が変わる危険があるため。Astro 移行時に `PUBLIC_` に名前を変える（2026-12-28 追記: 旧名の読み取りはやめ、`PUBLIC_MAINTENANCE_MODE` だけを読む） |
 | D-7 | Link/Image は「中身は再エクスポートだけの窓口ファイル」にとどめ、`<a>` / `<img>` への置き換えはしなかった | `next/link` のプリフェッチや `next/image` の出力属性（`data-nimg`、`loading="lazy"` など）が変わってしまうため |
 | D-8 | アニメーションの variants（framer-motion）は UI 側に残した | UI リニューアルで作り直す前提で、見た目に関わる部分には触れないという指示に従った |
 | D-9 | `src/app/` はルーティング専用にし、クライアントコンポーネントを `src/components/works/` に移した | Astro の `src/pages`（ルーティング）と `src/components`（UI）の分け方に合わせておくと、移行時の対応が分かりやすい。ファイルの移動だけで出力は同一 |
@@ -475,7 +475,7 @@ JS の転送量（gzip、HTML 内のインラインスクリプトを含む）:
 
 - Cloudflare Pages: ビルドコマンド `npm run build`、出力ディレクトリ `out` は**そのままでよい**
 - **Node 22.23.4 以上**でビルドされること（`.node-version` を追加。効かない場合は環境変数 `NODE_VERSION`）
-- 改修中モード: 未設定なら通常のサイト（2026-11-15 に既定値を変更）。改修中ページにするときは `PUBLIC_MAINTENANCE_MODE=true`（旧名 `NEXT_PUBLIC_MAINTENANCE_MODE=true` でも可）
+- 改修中モード: 未設定なら通常のサイト（2026-11-15 に既定値を変更）。改修中ページにするときは `PUBLIC_MAINTENANCE_MODE=true`
 - プレビューデプロイで、`/works/ATMclicker` などが 200 になり、末尾スラッシュ付きにリダイレクトされないこと
 
 ### 6.6 残タスク

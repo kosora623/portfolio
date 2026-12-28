@@ -13,11 +13,8 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
-
 # production
+/out/
 /build
 
 # misc
@@ -33,12 +30,8 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 # 元の画像（手元だけに置く）。サイトは npm run images が作る public/opt/ と thumbs/ を使う
 /public/blog-images/**/*.[pP][nN][gG]
