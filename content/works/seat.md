@@ -7,6 +7,8 @@ tags:
   - code
 summary: システム工学で使う図表の作成と分析を支援するWebツール
 thumbnailUrl: /works-images/seat/seat.png
+tools:
+  - Astro
 links:
   - label: サイト
     url: https://seat-beryl-ten.vercel.app/

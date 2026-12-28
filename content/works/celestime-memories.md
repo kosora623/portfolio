@@ -8,6 +8,9 @@ tags:
   - music
 summary: ボカコレ2025冬ルーキー参加曲
 thumbnailUrl: /works-images/celestime-memories/thumbnail.jpg
+tools:
+  - Cubase
+  - Aviutl
 links:
   - label: YouTube
     url: https://youtu.be/yC73phm9VSs

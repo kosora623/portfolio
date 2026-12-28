@@ -5,11 +5,9 @@ year: 2026
 month: 12
 tags:
   - code
-summary: 日本語をQWERTY配列でなぞって入力できる、Windows向けのRustツール
-draft: true
+summary: 日本語をQWERTY配列でなぞって入力できる、Windows向けのツール
 tools:
   - Rust
-  - Mozc の辞書データ
 ---
 
 iPhoneのなぞり入力をPCでも使いたいと思い、ThinkPadのTrackPointでQWERTY配列を一筆でなぞって日本語を入力するWindows向けのツール「hitofude」を開発中！

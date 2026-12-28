@@ -7,6 +7,8 @@ tags:
   - video
 summary: "エストニアで開催された「One day in Japanese School」のオープニング映像を制作しました。"
 thumbnailUrl: /works-images/oneday-op/onedayOP.png
+tools:
+  - Aviutl
 links:
   - label: Instagram
     url: https://www.instagram.com/reel/C7erh39s0cu/
