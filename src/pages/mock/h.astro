@@ -1,0 +1,93 @@
+---
+/** 案 H: 映像・音楽・コードの 3 トラックのタイムライン。作品がクリップになって、古い順に並ぶ。 */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { tagInfo } from '@/data/tags';
+import { everything } from '@/mock/data';
+const all = (await everything()).reverse();
+const track = ['video', 'music', 'code'];
+const pos = (w: (typeof all)[0]) => { const r = w.tags.map(t => track.indexOf(t) + 1); return [Math.min(...r), Math.max(...r) + 1]; };
+const short = (t: string) => t.match(/「(.+?)」/)?.[1] ?? t.replace(/\(.*/, '');
+const cur = all.findIndex(w => w.slug === 'pikkles');
+const c = all[cur];
+---
+<BaseLayout title="H">
+  <div class="st">
+    <div class="me"><h1>kosora</h1><p>{about.intro}</p><p class="nv"><a class="pri" href="/works">作品を見る</a><a href="/blog">ブログを読む</a></p></div>
+    <a class="mon" href={`/works/${c.slug}`}><span class="scr"><img src={c.img} alt="" /><i></i></span><b>{c.title}</b></a>
+  </div>
+  <div class="tl">
+    <div class="ctl"><button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M3 1l11 7-11 7z" /><path class="s" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /></svg><span>再生</span></button><p>これまで作ったもの</p></div>
+    <div class="scroll" tabindex="0" role="group" aria-label="作品のタイムライン（古い順）">
+      <div class="gr" style={`--c:${all.length};--at:${cur}`}>
+        {all.map((w, i) => (i === 0 || all[i - 1].year !== w.year) && <span class="yr mono" style={`grid-column:${i + 2}`}>{w.year}</span>)}
+        {track.map((t, i) => <span class={`tr ${t}`} style={`grid-row:${i + 2}`}>{tagInfo[t].name}</span>)}
+        {track.map((t, i) => <span class="ln" style={`grid-row:${i + 2}`}></span>)}
+        {all.map((w, i) => { const [a, b] = pos(w); return (
+          <button type="button" class={`cp ${w.tags[0]}`} aria-pressed={String(i === cur)} style={`grid-column:${i + 2};grid-row:${a + 1}/${b + 1}`} data-i={i} data-slug={w.slug} data-title={w.title} data-img={w.img}><span>{short(w.title)}</span></button>
+        ); })}
+        <span class="hd" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <Rest />
+</BaseLayout>
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const cps = [...document.querySelectorAll<HTMLButtonElement>('.cp')];
+  const mon = $<HTMLAnchorElement>('.mon'), img = $<HTMLImageElement>('.mon img'), gr = $('.gr'), sc = $('.scroll'), play = $('.play');
+  let at = cps.findIndex(c => c.ariaPressed === 'true'), timer = 0;
+  const show = (i: number) => {
+    at = i;
+    const c = cps[i], d = c.dataset;
+    cps.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    gr.style.setProperty('--at', String(i));
+    img.hidden = !d.img;
+    if (d.img) img.src = d.img;
+    $('.mon i').textContent = d.img ? '' : c.textContent;
+    $('.mon b').textContent = d.title!;
+    mon.href = `/works/${d.slug}`;
+    // クリップが隠れていたら、タイムラインの中だけを横に動かす（ページは動かさない）
+    const l = c.offsetLeft - 90, r = c.offsetLeft + c.offsetWidth + 20;
+    if (l < sc.scrollLeft) sc.scrollLeft = l; else if (r > sc.scrollLeft + sc.clientWidth) sc.scrollLeft = r - sc.clientWidth;
+  };
+  const stop = () => { clearInterval(timer); timer = 0; play.setAttribute('aria-pressed', 'false'); play.querySelector('span')!.textContent = '再生'; };
+  cps.forEach((c, i) => c.addEventListener('click', () => { stop(); show(i); }));
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    play.setAttribute('aria-pressed', 'true'); play.querySelector('span')!.textContent = '停止';
+    show(at === cps.length - 1 ? 0 : at + 1);
+    timer = window.setInterval(() => { if (at === cps.length - 1) stop(); else show(at + 1); }, 1300);
+  });
+  show(at);
+</script>
+<style is:global>
+  :root { --v: #ff6b57; --m: #ffc93c; --c0: #37b6ff; }
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 3; color: var(--on); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; } body .site-header .logo { visibility: hidden; }
+  .st { position: relative; isolation: isolate; color: var(--on); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 56px; align-items: center; padding-block: 8px 32px; }
+  .st::before { content: ''; position: absolute; z-index: -1; inset: -90px calc(50% - 50vw) 0; background: linear-gradient(var(--sky-top), var(--sky-bottom)); filter: var(--hero-dim, none); }
+  .me { line-height: 1.9; } .me h1 { font-size: clamp(4rem, 8.4vw, 6.8rem); font-weight: 800; letter-spacing: -.06em; line-height: 1; margin: 0 0 18px -.05em; }
+  .nv { display: flex; gap: 22px; align-items: center; margin-top: 18px; font-weight: 700; } .nv a { border-bottom: 1.5px solid currentColor; line-height: 1.7; } .nv .pri { border: 0; background: var(--on); color: var(--on-inv); padding: 9px 24px; }
+  .scr { display: grid; place-items: center; aspect-ratio: 16 / 9; max-height: 46svh; margin-inline: auto; background: #101318; overflow: hidden; box-shadow: 0 14px 34px rgb(15 30 60 / .25); }
+  .scr img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; background: #fff; } .scr img[hidden] { display: none; } .scr i { grid-area: 1 / 1; padding: 16px; font-style: normal; font-weight: 800; font-size: clamp(1.4rem, 3.4vw, 2.6rem); line-height: 1.3; text-align: center; color: #fff; } .scr i:empty { display: none; }
+  .mon b { display: block; padding-top: 10px; font-weight: 700; line-height: 1.6; min-height: 2.2em; } .mon:hover b { text-decoration: underline; }
+  .tl { margin-inline: calc(50% - 50vw); background: #14181f; color: #eef2f6; padding: 14px max(16px, calc(50vw - 504px)) 26px; }
+  .ctl { display: flex; align-items: center; gap: 18px; font-size: 14.5px; }
+  .play { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: #eef2f6; color: #14181f; font: inherit; font-weight: 700; cursor: pointer; } .play svg { width: 13px; } .play[aria-pressed='false'] .s, .play[aria-pressed='true'] .p { display: none; }
+  :root:not([data-js]) .play { display: none; }
+  .scroll { overflow-x: auto; margin-top: 8px; padding-bottom: 6px; }
+  .scroll:focus-visible, .cp:focus-visible, .play:focus-visible { outline-color: #fff; }
+  .gr { --cw: max(78px, calc((min(100vw - 32px, 1008px) - 64px) / var(--c))); position: relative; display: grid; grid-template-columns: 64px repeat(var(--c), var(--cw)); grid-template-rows: 28px repeat(3, 46px); row-gap: 5px; width: max-content; }
+  .yr { grid-row: 1; font-size: 13px; line-height: 28px; padding-left: 6px; border-left: 1px solid #66707e; }
+  .tr { grid-column: 1; position: sticky; left: 0; z-index: 4; display: flex; align-items: center; background: #14181f; font-size: 13.5px; font-weight: 700; } .tr.video { color: var(--v); } .tr.music { color: var(--m); } .tr.code { color: var(--c0); }
+  .ln { grid-column: 2 / -1; background: #20262f; }
+  .cp { z-index: 1; margin: 0 2px; padding: 4px 7px; border: 0; border-radius: 4px; color: #10141a; font: 700 12.5px/1.35 var(--font-sans); text-align: left; cursor: pointer; overflow: hidden; overflow-wrap: anywhere; }
+  .cp span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .cp.video { background: var(--v); } .cp.music { background: var(--m); } .cp.code { background: var(--c0); } .cp:hover { filter: brightness(1.12); } .cp[aria-pressed='true'] { background: #fff; }
+  .hd { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(64px + var(--cw) * (var(--at) + .5)); width: 2px; background: #fff; pointer-events: none; transition: left .25s; } .hd::before { content: ''; position: absolute; left: -6px; top: 6px; border: 7px solid transparent; border-top-color: #fff; }
+  @media (max-width: 760px) { .st { grid-template-columns: 1fr; padding-top: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .hd { transition: none; } }
+</style>

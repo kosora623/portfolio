@@ -1,0 +1,62 @@
+---
+/** 案 G: 白黒の画面に「小空」の字が窓になって、今の空の色が見える。作品は大きな字の一覧。 */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { tagInfo } from '@/data/tags';
+import { everything } from '@/mock/data';
+const all = await everything();
+---
+<BaseLayout title="G">
+  <div class="top">
+    <p class="ko" aria-hidden="true"><span>小</span><span>空</span></p>
+    <div class="me"><h1>kosora</h1><p>{about.intro}</p><p class="nv"><a class="pri" href="/works">作品を見る</a><a href="/blog">ブログを読む</a></p></div>
+  </div>
+  <section class="ls" aria-label="作品">
+    <ul>
+      {all.slice(0, 9).map((w, i) => (
+        <li><a href={`/works/${w.slug}`} style={`--i:${i}`}>
+          <span class="t">{w.title}</span><span class="g">{w.tags.map(t => tagInfo[t].name).join('・')}</span><span class="y mono">{w.year}</span>
+          {w.img && <img src={w.img} alt="" />}
+        </a></li>
+      ))}
+    </ul>
+    <a class="all" href="/works">すべての作品を見る →</a>
+  </section>
+  <Rest />
+</BaseLayout>
+<style is:global>
+  :root { --k1: #0b0b0c; --k2: #f4f4f2; }
+  html { background: var(--k1); }
+  body { overflow-x: clip; --color-paper: #0b0b0c; --color-ink: #f4f4f2; --color-muted: #a3a3a0; --color-line: #3a3a3a; --color-link: #8ec1ea; --color-thumb: #1a1a1b; }
+  :root:not([data-theme='dark']) body { --color-paper: #f4f4f2; --color-ink: #0b0b0c; --color-muted: #5c5c5a; --color-line: #bdbdb8; --color-link: #1f5a97; --color-thumb: #e2e2de; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) body { --color-paper: #0b0b0c; --color-ink: #f4f4f2; --color-muted: #a3a3a0; --color-line: #3a3a3a; --color-link: #8ec1ea; --color-thumb: #1a1a1b; } }
+  body .site-header { position: relative; z-index: 3; color: var(--k2); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; } body .site-header .logo { visibility: hidden; }
+  .top { position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); margin-top: -90px; height: max(640px, 100svh); overflow: clip; background: var(--k1); color: var(--k2); }
+  .ko { position: absolute; inset: 0; z-index: -1; font-weight: 900; line-height: 1; font-size: min(54vw, 90svh); }
+  .ko span { position: absolute; background: linear-gradient(var(--sky-top), var(--sky-bottom)); background-clip: text; -webkit-background-clip: text; color: transparent; padding-inline: .06em; }
+  :root[data-sky='night'] .ko span { background-image: linear-gradient(#3d57a8, #97a9e6); }
+  .ko span:nth-child(1) { left: -.13em; top: -.1em; } .ko span:nth-child(2) { right: -.13em; bottom: -.03em; }
+  .me { position: absolute; left: max(16px, calc(50vw - 504px)); bottom: 44px; width: min(27em, 88vw); padding: 22px 26px 26px; background: var(--k1); line-height: 1.85; }
+  .me h1 { font-size: 3.4rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-bottom: 12px; }
+  .nv { display: flex; gap: 22px; align-items: center; margin-top: 14px; font-weight: 700; } .nv a { border-bottom: 1.5px solid currentColor; line-height: 1.7; }
+  .nv .pri { border: 0; background: var(--k2); color: var(--k1); padding: 9px 24px; }
+  .ls { margin-top: 72px; }
+  .ls li { border-top: 1.5px solid var(--color-ink); } .ls li:last-child { border-bottom: 1.5px solid var(--color-ink); }
+  .ls li a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 8em 3em; gap: 4px 20px; align-items: baseline; padding: 18px 4px; }
+  .ls .t { font-size: clamp(1.15rem, 2.5vw, 1.9rem); font-weight: 800; line-height: 1.4; } .ls .g, .ls .y { font-size: 14px; }
+  .ls img { position: absolute; z-index: 2; right: 0; top: 50%; width: 280px; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; translate: 0 -50%; rotate: -3deg; opacity: 0; pointer-events: none; transition: opacity .15s, rotate .25s; }
+  @media (hover: hover) and (min-width: 900px) {
+    .ls a:hover, .ls a:focus-visible { background: var(--color-ink); color: var(--color-paper); padding-left: 20px; }
+    .ls a:hover img, .ls a:focus-visible img { opacity: 1; rotate: 2deg; }
+  }
+  .all { display: inline-block; margin-top: 26px; font-weight: 700; border-bottom: 2px solid currentColor; }
+  @media (max-width: 899px), (hover: none) {
+    .ls li a { grid-template-columns: 116px minmax(0, 1fr); padding-block: 12px; align-items: center; } .ls .t { grid-column: 2; } .ls .g { grid-column: 2; } .ls .y { display: none; }
+    .ls img { position: static; grid-column: 1; grid-row: 1 / 3; width: 100%; opacity: 1; translate: none; rotate: none; }
+    .ko { font-size: 72vw; } .ko span:nth-child(1) { left: -.12em; top: 44px; } .ko span:nth-child(2) { right: -.08em; top: calc(44px + 54vw); bottom: auto; }
+    .top { height: calc(130vw + 300px); } .me { left: 16px; bottom: 24px; width: calc(100vw - 32px); padding: 0; background: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ls img { transition: none; } }
+</style>

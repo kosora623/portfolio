@@ -1,0 +1,84 @@
+---
+/** 案 F: シール帳。作品がシールになって貼ってある（PC では動かせる）。 */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/mock/Card.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { picks } from '@/mock/data';
+const all = await picks();
+const g = (s: string) => all.find(w => w.slug === s)!;
+// x, y（%）, 幅（1280px のとき）, 傾き, 形
+const st: [string, number, number, number, number, string][] = [
+  ['pikkles', 3, 47, 330, -7, 'r'],
+  ['celestime-memories', 73, 15, 315, 6, 'r'],
+  ['japaneseculturevideo', 51, 63, 185, -5, 'c'],
+  ['oneday-op', 69, 56, 300, -4, 'r'],
+  ['joya-game-vst', 31, 64, 180, 8, 'c'],
+  ['seat', 4, 13, 210, 5, 'r'],
+];
+const letters: [string, string, number][] = [['k', '#ff4f8b', -8], ['o', '#ffc52e', 5], ['s', '#2f7df6', -4], ['o', '#16b88a', 7], ['r', '#ff7a2f', -5], ['a', '#8a5cf0', 6]];
+---
+<BaseLayout title="F">
+  <div class="book">
+    <h1 aria-label="kosora">{letters.map(([l, c, r]) => <span aria-hidden="true" style={`color:${c};rotate:${r}deg`}>{l}</span>)}</h1>
+    <div class="me"><p>{about.intro}</p><p class="nv"><a class="pri" href="/works">作品を見る</a><a href="/blog">ブログを読む</a></p></div>
+    {st.map(([s, x, y, w, r, k]) => (
+      <a class:list={['sk', k, s]} href={`/works/${s}`} draggable="false" style={`--x:${x}%;--y:${y}%;--n:${w};--r:${r}deg`}>
+        <span class="im"><img src={g(s).img} alt="" draggable="false" /></span><b>{g(s).title}</b>
+      </a>
+    ))}
+  </div>
+  <section class="sec"><div class="sh"><h2>Works</h2><a class="go" href="/works">すべての作品へ →</a></div><div class="g3">{all.slice(0, 6).map(x => <Card w={x} />)}</div></section>
+  <Rest />
+</BaseLayout>
+<script>
+  // シールをつかんで貼り直せる（少しでも動かしたら、リンクは開かない）
+  const book = document.querySelector<HTMLElement>('.book')!;
+  let top = 10;
+  book.querySelectorAll<HTMLElement>('.sk').forEach(el => el.addEventListener('pointerdown', e => {
+    if (!matchMedia('(min-width: 900px)').matches || e.button !== 0) return;
+    const x = e.clientX, y = e.clientY, l = el.offsetLeft, t = el.offsetTop;
+    let moved = false;
+    const move = (m: PointerEvent) => {
+      if (!moved && Math.hypot(m.clientX - x, m.clientY - y) < 5) return;
+      if (!moved) { moved = true; el.setPointerCapture(e.pointerId); el.classList.add('up'); el.style.zIndex = String(++top); }
+      el.style.left = Math.max(-40, Math.min(book.clientWidth - 80, l + m.clientX - x)) + 'px';
+      el.style.top = Math.max(60, Math.min(book.clientHeight - 80, t + m.clientY - y)) + 'px';
+    };
+    const end = () => { removeEventListener('pointermove', move); el.classList.remove('up'); if (moved) el.addEventListener('click', c => { c.preventDefault(); c.stopPropagation(); }, { capture: true, once: true }); setTimeout(() => { moved = false; }, 0); };
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', end, { once: true });
+  }));
+</script>
+<style is:global>
+  :root { --pg: #ffd3e2; --gl: #ffffff99; --pk: #1c2128; }
+  :root[data-theme='dark'] { --pg: #4b2f4f; --gl: #ffffff14; --pk: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --pg: #4b2f4f; --gl: #ffffff14; --pk: #fff; } }
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 60; color: var(--pk); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; }
+  body .site-header .logo { visibility: hidden; }
+  .book { --k: max(1px, min(.078vw, .1385svh)); position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); margin-top: -90px; height: max(690px, 100svh); overflow: clip; color: var(--pk); background: linear-gradient(var(--gl) 2px, transparent 2px) 0 0 / 40px 40px, linear-gradient(90deg, var(--gl) 2px, transparent 2px) 0 0 / 40px 40px, var(--pg); }
+  .book h1 { position: absolute; left: 50%; top: 13%; translate: -50% 0; display: flex; font-size: calc(var(--k) * 170); font-weight: 900; line-height: 1; letter-spacing: -.03em; filter: drop-shadow(0 3px 5px rgb(60 20 50 / .3)); }
+  .book h1 span { display: block; -webkit-text-stroke: .13em #fff; paint-order: stroke fill; margin-inline: -.01em; }
+  .me { position: absolute; left: 50%; top: 38%; translate: -50% 0; width: 29em; max-width: 36vw; z-index: 5; font-weight: 500; line-height: 1.8; }
+  .nv { display: flex; justify-content: center; gap: 22px; align-items: center; margin-top: 12px; font-weight: 700; }
+  .nv a { border-bottom: 2px solid currentColor; line-height: 1.7; } .nv .pri { border: 0; border-radius: 99px; background: var(--pk); color: var(--pg); padding: 9px 24px; }
+  .sk { position: absolute; left: var(--x); top: var(--y); width: calc(var(--n) * var(--k)); rotate: var(--r); touch-action: pan-y; user-select: none; transition: scale .18s, rotate .18s, filter .18s; filter: drop-shadow(0 2px 3px rgb(60 20 50 / .32)); }
+  .sk:hover, .sk:focus-visible, .sk.up { scale: 1.05; rotate: 0deg; filter: drop-shadow(0 14px 14px rgb(60 20 50 / .3)); }
+  .sk .im { display: block; border: 9px solid #fff; border-radius: 18px; overflow: hidden; background: #fff; }
+  .sk img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; -webkit-user-drag: none; }
+  .sk.c .im { border-radius: 50%; } .sk.c img { aspect-ratio: 1; }
+  .sk.japaneseculturevideo img { object-position: 20% 45%; }
+  .sk.seat img { object-position: 0 0; aspect-ratio: 1.05; }
+  .sk b { display: table; max-width: 100%; margin: -12px auto 0; position: relative; padding: 3px 12px; border-radius: 4px; background: #fff; color: #1c2128; font-size: 13.5px; line-height: 1.5; text-align: center; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  @media (max-width: 899px) {
+    .book { height: auto; padding: 96px 16px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; align-items: center; }
+    .book h1, .me { position: static; translate: none; grid-column: 1 / -1; width: auto; max-width: none; justify-self: center; } .book h1 { font-size: 25vw; }
+    .nv { justify-content: flex-start; }
+    .sk { position: static; width: 100%; } .sk.c { justify-self: center; width: 88%; } .sk.pikkles, .sk.oneday-op { grid-column: 1 / -1; width: 86%; justify-self: center; } .sk.celestime-memories { grid-column: 1 / -1; width: 86%; justify-self: end; }
+    .g3 { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .g3 .cap b { font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sk { transition: none; } }
+</style>
