@@ -7,6 +7,9 @@ tags:
   - code
 summary: システム工学で使う図表の作成と分析を支援するWebツール
 thumbnailUrl: /works-images/seat/seat.png
+links:
+  - label: サイト
+    url: https://seat-beryl-ten.vercel.app/
 ---
 
 システム工学で使う図表の作成と分析を支援するWebツールです。[Kazu](https://github.com/Kazu-BP25122)、[水烏](https://github.com/Mizugarasu)の3人で開発を進めています。

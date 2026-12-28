@@ -5,6 +5,11 @@
  * Astro 移行時は Content Collections のスキーマ定義・並び替えにそのまま流用できる。
  */
 
+export interface WorkLink {
+  label: string;
+  url: string;
+}
+
 export interface WorkFromMd {
   slug: string;
   title: string;
@@ -13,6 +18,9 @@ export interface WorkFromMd {
   tags: string[];
   summary: string;
   thumbnailUrl?: string;
+  /** 使ったもの（言語・技術・ソフト） */
+  tools: string[];
+  links: WorkLink[];
   /** 詳細ページを検索エンジンに載せない */
   noindex?: boolean;
   /** 下書き（開発サーバーでだけ表示される） */
@@ -34,6 +42,8 @@ export function normalizeWork(
     tags: (data.tags as string[] | undefined) ?? [],
     summary: (data.summary as string | undefined) ?? '',
     thumbnailUrl: (data.thumbnailUrl as string | undefined) ?? undefined,
+    tools: (data.tools as string[] | undefined) ?? [],
+    links: (data.links as WorkLink[] | undefined) ?? [],
     noindex: data.noindex === true,
     draft: data.draft === true,
     content: content ?? '',

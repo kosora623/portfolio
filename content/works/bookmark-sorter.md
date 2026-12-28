@@ -7,6 +7,12 @@ tags:
   - code
 summary: 大量のブックマークを取り込んで、フォルダ分けして整理できるChrome拡張
 thumbnailUrl: /works-images/bookmark-sorter/bookmark.png
+tools:
+  - TypeScript
+  - Vite
+links:
+  - label: GitHub
+    url: https://github.com/kosora623/Bookmark-Sorter
 ---
 
 ![ツイートを仕分ける場面](/works-images/bookmark-sorter/bookmark.png)
@@ -16,9 +22,3 @@ thumbnailUrl: /works-images/bookmark-sorter/bookmark.png
 ブックマーク画面からツイートを取り込んでダッシュボードで1件ずつ表示します。
 
 ![ツイートを仕分けた後の場面](/works-images/bookmark-sorter/bookmark-sorter-masked.png)
-
-
-- ビルドツール: Vite
-- 言語: TypeScript
-- ライセンス: MIT
-- ソースコード・ダウンロード: [GitHub](https://github.com/kosora623/Bookmark-Sorter)

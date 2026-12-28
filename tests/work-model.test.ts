@@ -2,13 +2,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { adjacentWorks, formatYearMonth, groupByYear, normalizeWork, sortWorks, type WorkFromMd } from '../src/lib/work-model.ts';
 
-const w = (slug: string, year: number, month?: number): WorkFromMd => ({ slug, title: slug, year, month, tags: [], summary: '' });
+const w = (slug: string, year: number, month?: number): WorkFromMd => ({ slug, title: slug, year, month, tags: [], tools: [], links: [], summary: '' });
 
 test('normalizeWork: 省略された値を既定値で埋め、文字列の月を数値にする', () => {
   const work = normalizeWork({ title: 'A', year: 2025, month: '6' }, undefined, 'a');
   assert.equal(work.slug, 'a');
   assert.equal(work.month, 6);
   assert.deepEqual(work.tags, []);
+  assert.deepEqual(work.tools, []);
+  assert.deepEqual(work.links, []);
   assert.equal(work.summary, '');
   assert.equal(work.content, '');
 });

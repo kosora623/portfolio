@@ -8,7 +8,6 @@
 import fs from 'node:fs/promises';
 import { createMarkdownProcessor, parseFrontmatter, type MarkdownRenderer } from '@astrojs/markdown-remark';
 import { assertGenerated } from '../thumbnail';
-import { parseWorkInfo, splitWorkInfo, type WorkInfoItem } from '../work-info';
 import { withThumbnail } from '../work-thumbnail';
 import rehypeContent from './rehype-content';
 import type { Heading } from './toc';
@@ -50,19 +49,16 @@ export async function renderMarkdownWithHeadings(markdown: string): Promise<{ ht
   return { html: code, headings: metadata.headings };
 }
 
-/** 作品の本文を、元ファイルから読み直して描画する。先頭にサムネイルを足し（work-thumbnail.ts）、最後の作品情報は分けて返す（work-info.ts） */
+/** 作品の本文を、元ファイルから読み直して描画する。先頭にサムネイルを足す（work-thumbnail.ts） */
 export async function renderWorkBody(
   entry: { filePath?: string; body?: string },
   work: { title: string; thumbnailUrl?: string },
-): Promise<{ html: string; info: WorkInfoItem[] }> {
-  const { body, list } = splitWorkInfo(await readBody(entry));
+): Promise<string> {
+  const body = await readBody(entry);
   const markdown = withThumbnail(body, work);
   const html = await renderMarkdown(markdown);
   // 先頭の画像は開いてすぐ見えるので、遅延読み込みにしない
-  return {
-    html: markdown === body ? html : html.replace('loading="lazy"', 'loading="eager"'),
-    info: list ? parseWorkInfo(await renderMarkdown(list)) : [],
-  };
+  return markdown === body ? html : html.replace('loading="lazy"', 'loading="eager"');
 }
 
 /** コンテンツコレクションのエントリの本文を、元ファイルから読み直して描画し、見出しの一覧も返す（ブログ記事の目次用） */

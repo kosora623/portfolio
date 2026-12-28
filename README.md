@@ -36,7 +36,7 @@ PUBLIC_MAINTENANCE_MODE=true npm run build   # 改修中ページでビルドす
 ## コンテンツ
 
 - 作品: `content/works/*.md`（スキーマは `src/content.config.ts`）。ファイル名が URL（`/works/<ファイル名>`）になります
-  - 本文の最後に「- 言語: Rust」のような「- 項目名: 値」だけの箇条書きを書くと、作品情報として本文の下に出ます
+  - `tools`（使ったもの）と `links`（リンクの `label` と `url`）は、PC では本文の右、スマホでは本文の下に出ます。リンクがない作品は「なし」と出ます
   - `noindex: true`: 詳細ページを検索エンジンに載せない（サイトマップにも載せない）。公開中の作品に 1 件でもあると、作品一覧も載せない
 - ブログ: `content/blog/*.md`（`/blog/<ファイル名>`）。見本は `content/blog/_template.md`。`draft: true` の記事は `npm run build` に含まれません（`npm run dev` では表示されます）
 - 画像: 元の画像（PNG / JPG など）は `public/blog-images/` と `public/works-images/` に置きます。`.gitignore` に入っていて、リポジトリには入りません（手元で保管してください）

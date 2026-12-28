@@ -8,6 +8,13 @@ tags:
   - music
 summary: ジョークVSTプラグイン
 thumbnailUrl: /works-images/joya-game-vst/demoplay.png
+tools:
+  - C++
+  - JUCE
+  - VST3
+links:
+  - label: GitHub
+    url: https://github.com/kosora623/JoyaGameVST
 ---
 
 ![プレイ画面](/works-images/joya-game-vst/demoplay.png)
@@ -15,8 +22,3 @@ thumbnailUrl: /works-images/joya-game-vst/demoplay.png
 DAW上で除夜の鐘をタイミングよく鳴らして遊べるジョークVSTプラグインです。大晦日にぴったりなプラグインとなっております。
 
 ![ゲームオーバー](/works-images/joya-game-vst/gameover.png)
-
-- フレームワーク: JUCE
-- 言語: C++
-- フォーマット: VST3
-- ソースコード・ダウンロード: [GitHub](https://github.com/kosora623/JoyaGameVST)
