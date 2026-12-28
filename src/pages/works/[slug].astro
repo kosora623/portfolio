@@ -20,14 +20,14 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { entry, work, posts, newer, older } = Astro.props;
-const html = await renderWorkBody(entry, work);
+const { html, info } = await renderWorkBody(entry, work);
 ---
 
 <BaseLayout
   robots={work.noindex ? 'noindex' : undefined}
   meta={{ title: work.title, description: work.summary || undefined, image: work.thumbnailUrl && shareImage(work.thumbnailUrl), type: 'article' }}
 >
-  <WorkDetail work={work} posts={posts} newer={newer} older={older}>
+  <WorkDetail work={work} info={info} posts={posts} newer={newer} older={older}>
     <Fragment set:html={html} />
   </WorkDetail>
 </BaseLayout>
