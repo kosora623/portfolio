@@ -30,6 +30,9 @@ const works = defineCollection({
     noindex: z.boolean().default(false),
     // true の作品は npm run build に含めない（npm run dev では確認用に表示する）
     draft: z.boolean().default(false),
+  }).refine(work => work.draft || work.tools.length > 0, {
+    path: ['tools'],
+    message: '公開する作品には tools（使ったもの）を 1 つ以上書いてください',
   }),
 });
 

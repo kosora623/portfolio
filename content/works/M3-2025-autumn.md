@@ -9,7 +9,7 @@ tags:
 summary: "2025M3秋で作成した曲"
 tools:
   - Cubase
-  - Aviutl
+  - AviUtl
 links:
   - label: YouTube
     url: https://youtu.be/HIg6V9uSZZI

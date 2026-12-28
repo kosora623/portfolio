@@ -8,7 +8,7 @@ tags:
 summary: 上海日本総領事館様のSNS向けに日本文化を紹介する動画を作成しました。
 thumbnailUrl: /works-images/japaneseculturevideo/thumbnail.jpg
 tools:
-  - Aviutl
+  - AviUtl
 links:
   - label: WeChat
     url: https://mp.weixin.qq.com/s/m0jgPwbRIuuYPOOBOaTh-Q?from=singlemessage&isappinstalled=0&scene=1&clicktime=1760026327&enterid=1760026327&poc_token=HKz56GijRodcs1jYaGzKTWPWwLNMWOOYVBiFbn1g
