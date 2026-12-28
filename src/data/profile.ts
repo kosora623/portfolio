@@ -10,7 +10,7 @@ export const hero = {
 } as const;
 
 export const about = {
-  intro: '',
+  intro: '小空(kosora)です。いろんなものを作ります。最近はWebアプリやツールの開発が中心で、音楽や映像も作っています。',
 } as const;
 
 export interface StackGroup {
