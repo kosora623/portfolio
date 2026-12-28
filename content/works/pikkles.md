@@ -7,6 +7,21 @@ tags:
   - code
 summary: JPHACKS2026制作物
 thumbnailUrl: /works-images/pikkles/pikkles.png
+tools:
+  - TypeScript
+  - Python
+  - React
+  - FastAPI
+  - WebSocket
+  - AT Protocol
+  - ONNX Runtime
+  - Vercel
+  - Render
+links:
+  - label: サイト
+    url: https://pikkles.kosora623.com
+  - label: GitHub
+    url: https://github.com/jphacks/tkb_2621
 ---
 
 学生ハッカソン[JPHACKS2026](https://jphacks.com/)に私、[Kazu](https://github.com/Kazu-BP25122)、[水烏](https://github.com/Mizugarasu)、[しばしばん](https://github.com/shiva3-commits)の4人で出場し、ステッカーメインのSNS「Pikkles」を開発しました。
@@ -19,8 +34,3 @@ thumbnailUrl: /works-images/pikkles/pikkles.png
 ![](/works-images/pikkles/s6.png)
 
 https://pikkles.kosora623.com
-
-- 言語: TypeScript、Python
-- 使用技術: React、FastAPI、WebSocket、AT Protocol、ONNX Runtime
-- ホスティング: Vercel、Render
-- ソースコード: [GitHub](https://github.com/jphacks/tkb_2621)

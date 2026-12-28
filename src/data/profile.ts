@@ -21,7 +21,7 @@ export interface StackGroup {
 
 /** 使っている技術・ツール（分野ごと） */
 export const stack: StackGroup[] = [
-  { label: '映像', icon: 'video', items: ['Adobe After Effects', 'Blender'] },
+  { label: '映像', icon: 'video', items: ['AviUtl', 'Adobe After Effects', 'Blender'] },
   { label: '音楽', icon: 'music', items: ['Cubase'] },
   { label: 'コード', icon: 'code', items: ['TypeScript', 'Python', 'Java', 'Astro'] },
   { label: '勉強中', icon: 'book', items: ['C++', 'Rust', 'Elixir'] },

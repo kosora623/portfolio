@@ -5,8 +5,14 @@ year: 2026
 month: 11
 tags:
   - code
+tools:
+  - Vite
+  - Firebase
 summary: 積んだままの記事や動画を空き時間に読めるように提案するWebアプリ
 thumbnailUrl: /works-images/tsumiki/tsumiki_demo.png
+links:
+  - label: サイト
+    url: https://tsumiki-47d95.web.app/
 ---
 
 積んだままの技術記事などを空き時間に合う形にして提案する自習アプリです。名前は「積み記事」と「積み木」から来ています。

@@ -1,10 +1,9 @@
 ---
 /**
  * 作品の詳細ページ。ブログ記事と同じ組み方（題名の下に 1 行のメタ情報、本文は 48em）。
- * 作品情報（言語・ソースコードなど）がある作品は、広い画面では本文の右、狭い画面では本文の下に出す
+ * どの作品も同じ形にするため、「使ったもの」と「リンク」を必ず出す（広い画面では本文の右、狭い画面では本文の下）
  */
 import type { WorkFromMd } from '@/lib/work-model';
-import type { WorkInfoItem } from '@/lib/work-info';
 import { formatYearMonth } from '@/lib/work-model';
 import { tagInfo } from '@/data/tags';
 import LineIcon from '@/components/icons/LineIcon.astro';
@@ -14,8 +13,6 @@ import type { BlogPost } from '@/lib/blog-model';
 
 interface Props {
   work: WorkFromMd;
-  /** 作品情報。本文の最後の「- 項目名: 値」の箇条書きから取り出したもの */
-  info?: WorkInfoItem[];
   /** この作品について書いた記事（新しい順）。記事の frontmatter の works で指定する */
   posts?: BlogPost[];
   /** 1 つ新しい作品（ない場合は undefined） */
@@ -24,11 +21,11 @@ interface Props {
   older?: WorkFromMd;
 }
 
-const { work, info = [], posts = [], newer, older } = Astro.props;
+const { work, posts = [], newer, older } = Astro.props;
 const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0')}` : String(work.year);
 ---
 
-<article class:list={{ 'has-info': info.length > 0 }}>
+<article>
   <p class="crumb mono"><a href="/works" class="link">works</a></p>
   <h1>{work.title}</h1>
   <p class="meta mono">
@@ -48,20 +45,17 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     <div class="prose body">
       <slot />
     </div>
-    {
-      info.length > 0 && (
-        <aside class="info" aria-label="作品情報">
-          <dl>
-            {info.map(item => (
-              <div>
-                <dt>{item.label}</dt>
-                <dd set:html={item.html} />
-              </div>
-            ))}
-          </dl>
-        </aside>
-      )
-    }
+    <dl class="info" aria-label="作品情報">
+      <div>
+        <dt>使ったもの</dt>
+        <dd>{work.tools.join('、') || '—'}</dd>
+      </div>
+      <div>
+        <dt>リンク</dt>
+        {work.links.map(({ label, url }) => <dd><a href={url} class="link">{label}</a></dd>)}
+        {work.links.length === 0 && <dd>なし</dd>}
+      </div>
+    </dl>
   </div>
 
   <footer class="work-end">
@@ -107,8 +101,7 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
 <style>
   /* 本文の列をページの中央に置く。幅はブログ記事と同じ 48em（D-78） */
   article {
-    --work-width: 48em;
-    max-width: var(--work-width);
+    max-width: 48em;
     margin-inline: auto;
   }
   .crumb {
@@ -162,24 +155,23 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     overflow-wrap: anywhere;
   }
   .info div + div {
-    margin-top: 14px;
+    margin-top: 16px;
   }
   .info dt {
     color: var(--color-muted);
     font-size: 12.5px;
   }
-  .info dd :global(a) {
-    color: var(--color-link);
-    border-bottom: 1px solid currentColor;
+  .info dd + dd {
+    margin-top: 4px;
   }
-  /* 広い画面では作品情報を本文の右に置き、スクロールしても見えるようにする。列の幅はブログの右の目次と同じ */
+  /* 広い画面では本文の右に置き、スクロールしても見えるようにする。列の幅はブログの右の目次と同じ */
   @media (min-width: 1000px) {
-    article.has-info {
-      max-width: calc(var(--work-width) + 276px);
+    article {
+      max-width: calc(48em + 276px);
     }
-    .has-info .work-grid {
+    .work-grid {
       display: grid;
-      grid-template-columns: minmax(0, var(--work-width)) 220px;
+      grid-template-columns: minmax(0, 48em) 220px;
       gap: 56px;
       align-items: start;
     }

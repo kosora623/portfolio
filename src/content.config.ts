@@ -22,11 +22,17 @@ const works = defineCollection({
     tags: z.array(z.enum(tagKeys)).default([]),
     summary: z.string().default(''),
     thumbnailUrl: z.string().optional(),
+    // 使ったもの（言語・技術・ソフト）とリンク。どの作品でも詳細ページの右の列（スマホでは本文の下）に同じ順で出す
+    tools: z.array(z.string()).default([]),
+    links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     // true の作品は詳細ページを検索エンジンに載せない（robots noindex。サイトマップにも載せない）。
     // 公開中の作品に 1 件でもあれば、題名が並ぶ作品一覧（/works）も載せない
     noindex: z.boolean().default(false),
     // true の作品は npm run build に含めない（npm run dev では確認用に表示する）
     draft: z.boolean().default(false),
+  }).refine(work => work.draft || work.tools.length > 0, {
+    path: ['tools'],
+    message: '公開する作品には tools（使ったもの）を 1 つ以上書いてください',
   }),
 });
 
