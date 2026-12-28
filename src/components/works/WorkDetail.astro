@@ -1,8 +1,7 @@
 ---
 /**
  * 作品の詳細ページ。ブログ記事と同じ組み方（題名の下に 1 行のメタ情報、本文は 48em）。
- * 広い画面では、どの作品も本文の右に作品情報の列（時期・分野と、あれば言語・ソースコードなど）を出す。
- * 狭い画面では、時期・分野は題名の下、残りは本文の下に出す
+ * 作品情報（言語・ソースコードなど）があれば本文の下に出す。ページの形はどの作品も同じ 1 列
  */
 import type { WorkFromMd } from '@/lib/work-model';
 import type { WorkInfoItem } from '@/lib/work-info';
@@ -45,35 +44,22 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     {work.draft && <span class="draft">下書き</span>}
   </p>
 
-  <div class="work-grid">
-    <div class="prose body">
-      <slot />
-    </div>
-    <aside class:list={['info', { 'basic-only': info.length === 0 }]} aria-label="作品情報">
-      <dl>
-        <div class="basic">
-          <dt>時期</dt>
-          <dd><time datetime={published}>{formatYearMonth(work)}</time></dd>
-        </div>
-        {
-          work.tags.length > 0 && (
-            <div class="basic">
-              <dt>分野</dt>
-              <dd>{work.tags.map(t => tagInfo[t]?.name ?? t).join('、')}</dd>
-            </div>
-          )
-        }
-        {
-          info.map(item => (
-            <div>
-              <dt>{item.label}</dt>
-              <dd set:html={item.html} />
-            </div>
-          ))
-        }
-      </dl>
-    </aside>
+  <div class="prose body">
+    <slot />
   </div>
+
+  {
+    info.length > 0 && (
+      <dl class="info" aria-label="作品情報">
+        {info.map(item => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd set:html={item.html} />
+          </div>
+        ))}
+      </dl>
+    )
+  }
 
   <footer class="work-end">
     {
@@ -118,8 +104,7 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
 <style>
   /* 本文の列をページの中央に置く。幅はブログ記事と同じ 48em（D-78） */
   article {
-    --work-width: 48em;
-    max-width: var(--work-width);
+    max-width: 48em;
     margin-inline: auto;
   }
   .crumb {
@@ -156,13 +141,11 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     border: 1px solid currentColor;
     padding: 0 6px;
   }
-  .work-grid {
+  .body {
+    max-width: none;
     border-top: 1px solid var(--color-line);
     margin-top: 24px;
     padding-top: 36px;
-  }
-  .body {
-    max-width: none;
   }
   .info {
     margin-top: 40px;
@@ -172,13 +155,8 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     line-height: 1.7;
     overflow-wrap: anywhere;
   }
-  .info div:not(:last-child) {
-    margin-bottom: 14px;
-  }
-  /* 狭い画面では、時期と分野は題名の下の行（.meta）に出す */
-  .basic,
-  .basic-only {
-    display: none;
+  .info div + div {
+    margin-top: 12px;
   }
   .info dt {
     color: var(--color-muted);
@@ -188,31 +166,15 @@ const published = work.month ? `${work.year}-${String(work.month).padStart(2, '0
     color: var(--color-link);
     border-bottom: 1px solid currentColor;
   }
-  /* 広い画面では作品情報を本文の右に置き、スクロールしても見えるようにする。列の幅はブログの右の目次と同じ */
-  @media (min-width: 1000px) {
-    article {
-      max-width: calc(var(--work-width) + 276px);
-    }
-    .work-grid {
+  /* 広い画面では項目名と値を横に並べる。項目名の列は「ソースコード・ダウンロード」が 1 行に収まる幅 */
+  @media (min-width: 640px) {
+    .info div {
       display: grid;
-      grid-template-columns: minmax(0, var(--work-width)) 220px;
-      gap: 56px;
-      align-items: start;
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: baseline;
     }
-    .info {
-      position: sticky;
-      top: 32px;
-      margin-top: 0;
-      padding-top: 0;
-      border-top: 0;
-    }
-    .basic,
-    .basic-only {
-      display: block;
-    }
-    /* 時期と分野は右の列に出すので、題名の下には下書きのラベルだけを残す */
-    .meta > :not(.draft) {
-      display: none;
+    .info div + div {
+      margin-top: 8px;
     }
   }
   .work-end {
