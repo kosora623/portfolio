@@ -12,25 +12,12 @@ export function getYouTubeEmbedUrl(url: string): string | null {
   return id ? `https://www.youtube.com/embed/${id}` : null;
 }
 
-export function isTwitterUrl(url: string) {
-  return /(?:https?:\/\/)?(?:www\.)?twitter\.com\//i.test(url) || /(?:https?:\/\/)?(?:www\.)?x\.com\//i.test(url);
-}
-
 export function isNicoUrl(url: string) {
   return /(?:https?:\/\/)?(?:www\.)?nicovideo\.jp\/watch\//i.test(url) || /(?:https?:\/\/)?(?:www\.)?embed\.nicovideo\.jp\//i.test(url);
 }
 
 export function isBiliUrl(url: string) {
   return /(?:https?:\/\/)?(?:www\.)?(?:bilibili\.com|b23\.tv)\//i.test(url);
-}
-
-export function isInstagramUrl(url: string) {
-  return /(?:https?:\/\/)?(?:www\.)?instagram\.com\//i.test(url) || /(?:https?:\/\/)?(?:www\.)?instagr\.am\//i.test(url);
-}
-
-/** Next.js 版で実行時 oEmbed（EmbedFetcher）に渡していた URL か */
-export function isOEmbedTarget(url: string) {
-  return isTwitterUrl(url) || isNicoUrl(url) || isBiliUrl(url) || isInstagramUrl(url);
 }
 
 /** ニコニコ動画のプレーヤー URL（動画 ID が取れない場合は null） */

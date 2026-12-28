@@ -5,11 +5,7 @@
  *   - "true"  : 常に改修中ページを表示
  *   - "false" : 常に通常のサイトを表示
  *   - 未設定  : 通常サイト
- *
- * Next.js 時代の NEXT_PUBLIC_MAINTENANCE_MODE も、移行期間の互換のために読み取る
- * （PUBLIC_MAINTENANCE_MODE が設定されていればそちらを優先）。
  */
-const flag: string | undefined =
-  import.meta.env.PUBLIC_MAINTENANCE_MODE ?? process.env.NEXT_PUBLIC_MAINTENANCE_MODE;
+const flag: string | undefined = import.meta.env.PUBLIC_MAINTENANCE_MODE;
 
 export const MAINTENANCE_MODE = flag === 'true';

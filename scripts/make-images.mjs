@@ -1,5 +1,5 @@
 /**
- * 画像の軽量版を作る（npm run images。npm run thumbs も同じ）。
+ * 画像の軽量版を作る（npm run images）。
  *
  * content/works/*.md と content/blog/*.md から、public/ の画像（/ で始まるパス）を集めて書き出す。
  *

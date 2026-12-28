@@ -8,7 +8,6 @@ export const lineIcons = {
   code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
   motion: '<circle cx="7" cy="12" r="3"/><path d="M13 12h8M14 8h5M14 16h5"/>',
   cursor: '<path d="M6 4l12 7-5 1.5L11 18z"/>',
-  web: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/>',
   image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 15l-5-4.5L7 19"/>',
   wave: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/>',
   pin: '<path d="M12 21s6-5.5 6-10.5a6 6 0 10-12 0C6 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/>',

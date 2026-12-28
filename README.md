@@ -21,7 +21,7 @@ npm test         # ユニットテスト（Node.js 標準の node:test。tests/*
 
 ## 改修中モード
 
-`PUBLIC_MAINTENANCE_MODE` で切り替えます（旧名 `NEXT_PUBLIC_MAINTENANCE_MODE` も読みます）。
+`PUBLIC_MAINTENANCE_MODE` で切り替えます。
 
 | 値 | 動作 |
 |---|---|
@@ -53,7 +53,6 @@ PUBLIC_MAINTENANCE_MODE=true npm run build   # 改修中ページでビルドす
 | `src/pages/` | ルーティング |
 | `src/layouts/` | 共通レイアウト（`<head>`、OGP、改修中モード） |
 | `src/components/` | UI（すべて `.astro`） |
-| `src/scripts/` | クライアントで動く JS（パーティクル、スクロール時の出現） |
 | `src/lib/` | データの読み込み・Markdown の描画など |
 | `src/data/` | サイトの設定・プロフィール |
 
