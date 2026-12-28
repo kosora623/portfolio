@@ -310,5 +310,21 @@
     "height": 1081,
     "large": "/opt/large/works-images/shell-doctor/sd.webp",
     "largeAvif": "/opt/large/works-images/shell-doctor/sd.avif"
+  },
+  "/works-images/tsumiki/tsumiki_demo.png": {
+    "src": "/opt/works-images/tsumiki/tsumiki_demo.webp",
+    "avif": "/opt/works-images/tsumiki/tsumiki_demo.avif",
+    "width": 1200,
+    "height": 766,
+    "large": "/opt/large/works-images/tsumiki/tsumiki_demo.webp",
+    "largeAvif": "/opt/large/works-images/tsumiki/tsumiki_demo.avif"
+  },
+  "/works-images/tsumiki/tsumiki_map.png": {
+    "src": "/opt/works-images/tsumiki/tsumiki_map.webp",
+    "avif": "/opt/works-images/tsumiki/tsumiki_map.avif",
+    "width": 1200,
+    "height": 772,
+    "large": "/opt/large/works-images/tsumiki/tsumiki_map.webp",
+    "largeAvif": "/opt/large/works-images/tsumiki/tsumiki_map.avif"
   }
 }
