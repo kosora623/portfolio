@@ -6,7 +6,6 @@ month: 11
 tags:
   - code
 summary: 積んだままの記事や動画を空き時間に読めるように提案するWebアプリ
-thumbnailUrl: /works-images/preparation.jpg
 draft: true
 ---
 

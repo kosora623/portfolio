@@ -20,7 +20,6 @@ test('キャプション付きや横並びの画像は、本文のままにす�
   }
 });
 
-test('サムネイルがない・「準備中」の作品には足さない', () => {
+test('サムネイルがない作品には足さない', () => {
   assert.equal(withThumbnail('本文', { title: 'A' }), '本文');
-  assert.equal(withThumbnail('本文', { title: 'A', thumbnailUrl: '/works-images/preparation.jpg' }), '本文');
 });

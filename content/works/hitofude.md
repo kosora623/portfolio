@@ -6,7 +6,6 @@ month: 12
 tags:
   - code
 summary: 日本語をQWERTY配列でなぞって入力できる、Windows向けのRustツール
-thumbnailUrl: /works-images/preparation.jpg
 draft: true
 ---
 

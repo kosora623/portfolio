@@ -48,7 +48,12 @@ const filters = [
           <li data-tags={work.tags.join(' ')}>
             <a href={`/works/${work.slug}`} class="card">
               <span class="thumb">
-                {work.thumbnailUrl && (() => {
+                {(() => {
+                  // 画像のない作品（ジャケットのない曲など）は、最初のタグのアイコンを出す
+                  if (!work.thumbnailUrl) {
+                    const icon = tagInfo[work.tags[0]]?.icon;
+                    return icon && <LineIcon name={icon} class="no-image" />;
+                  }
                   const t = listThumbnail(work.thumbnailUrl);
                   return (
                     <picture>
@@ -172,6 +177,15 @@ const filters = [
     max-width: 100%;
     background: var(--color-thumb);
     overflow: hidden;
+  }
+  .thumb :global(.no-image) {
+    display: block;
+    width: 44px;
+    height: 100%;
+    margin-inline: auto;
+    color: var(--color-muted);
+    stroke-width: 1.2;
+    opacity: 0.75;
   }
   /* <picture> は箱を作らず、img が枠いっぱいに広がるようにする */
   .thumb picture {

@@ -12,7 +12,7 @@ test('生成物のパス', () => {
 
 test('リポジトリに入れない元の画像の判定', () => {
   assert.equal(isOriginalImage('/blog-images/a/b.PNG'), true);
-  assert.equal(isOriginalImage('/works-images/preparation.jpg'), true);
+  assert.equal(isOriginalImage('/works-images/a.jpg'), true);
   assert.equal(isOriginalImage('/works-images/thumbs/a/b.webp'), false);
   assert.equal(isOriginalImage('/opt/large/blog-images/a/b.webp'), false);
   assert.equal(isOriginalImage('/og.png'), false);
