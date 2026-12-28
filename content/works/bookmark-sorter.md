@@ -13,7 +13,7 @@ thumbnailUrl: /works-images/bookmark-sorter/bookmark.png
 
 溜まりすぎたTwitter(現:X)のブックマークを整理するために作ったChrome拡張。
 
-ブックマーク画面からポストを自動スクロールで取り込み、ダッシュボードで1件ずつ表示します。全てローカルで完結するので安心安全！
+ブックマーク画面からツイートを取り込んでダッシュボードで1件ずつ表示します。
 
 ![ツイートを仕分けた後の場面](/works-images/bookmark-sorter/bookmark-sorter-masked.png)
 

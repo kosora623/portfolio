@@ -1,6 +1,6 @@
 ---
 slug: japaneseculturevideo
-title: レシピ動画-「吉卜力美食-锅烧乌冬面」
+title: 動画「吉卜力美食-锅烧乌冬面」
 year: 2022
 month: 11
 tags:
