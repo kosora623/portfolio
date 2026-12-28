@@ -1,0 +1,140 @@
+---
+/**
+ * 案 J: 案 E の落ち着いた版。背景は無地で、今の空は 1 枚のウィンドウの中に入る。
+ * ウィンドウは普通の HTML の並び。移動・閉じるは JS が動くときだけのおまけで、下に普通の一覧もある。
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/mock/Card.astro';
+import Rest from '@/mock/Rest.astro';
+import Win from '@/mock/Win.astro';
+import SocialIcon from '@/components/icons/SocialIcon.astro';
+import { footerSocialLinks } from '@/data/site';
+import { about } from '@/data/profile';
+import { getPostEntries } from '@/lib/blog';
+import { picks } from '@/mock/data';
+const all = await picks();
+const g = (s: string) => all.find(w => w.slug === s)!;
+const posts = (await getPostEntries()).slice(0, 3).map(p => p.post);
+const icons = [['Works', '/works'], ['Blog', '/blog'], ['Profile', '#profile'], ['Contact', '#contact']];
+const shown = [
+  { w: g('pikkles'), f: 'pikkles.png', x: 49, y: 13, s: 330 },
+  { w: g('celestime-memories'), f: 'celeste.mp3', x: 65, y: 53, s: 300 },
+  { w: g('oneday-op'), f: 'opening.mp4', x: 41, y: 60, s: 250 },
+];
+---
+<BaseLayout title="J">
+  <div class="desk">
+    <ul class="ic" aria-label="メニュー">
+      {icons.map(([n, h]) => <li><a href={h}><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M2 36V4h16l4 6h24v26z" /><path d="M2 15h44" /></svg>{n}</a></li>)}
+    </ul>
+    <Win name="はじめに.txt" x={13} y={15} w={400} z={5} class="me">
+      <h1>kosora</h1>
+      <p>{about.intro}</p>
+      <p class="nv"><a class="pri" href="/works">作品を見る</a><a href="/blog">ブログを読む</a></p>
+    </Win>
+    {shown.map(({ w, f, x, y, s }, i) => (
+      <Win name={f} x={x} y={y} w={s} z={i + 1} class="pic"><a href={`/works/${w.slug}`} draggable="false"><img src={w.img} alt="" draggable="false" /><b>{w.title}</b></a></Win>
+    ))}
+    <Win name="いまの空" x={79} y={13} w={210} z={2} class="now"><div role="img" aria-label="いまの時間帯の空の色"></div></Win>
+    <Win name="新しい記事" x={13} y={68} w={330} z={6} class="blog">
+      <ul>{posts.slice(0, 2).map(p => <li><a href={`/blog/${p.slug}`}>{p.title}</a></li>)}</ul>
+    </Win>
+    <div class="task">
+      <span class="rm">小空の部屋</span>
+      <button type="button" class="back" hidden>ウィンドウを戻す</button>
+      <ul>{footerSocialLinks.map(l => <li><a href={l.href} aria-label={l.name}><SocialIcon name={l.icon} /></a></li>)}</ul>
+      <span class="clk mono"></span>
+    </div>
+  </div>
+  <section class="sec"><div class="sh"><h2>Works</h2><a class="go" href="/works">すべての作品へ →</a></div><div class="g3">{all.slice(0, 6).map(x => <Card w={x} />)}</div></section>
+  <Rest />
+</BaseLayout>
+<script>
+  const desk = document.querySelector<HTMLElement>('.desk')!;
+  const wins = [...desk.querySelectorAll<HTMLElement>('.win')];
+  const back = desk.querySelector<HTMLButtonElement>('.back')!;
+  const wide = matchMedia('(min-width: 900px)');
+  let top = 10;
+  const clock = () => { const d = new Date(); desk.querySelector('.clk')!.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  clock(); setInterval(clock, 10000);
+  wins.forEach(win => {
+    const front = () => { win.style.zIndex = String(++top); };
+    win.addEventListener('pointerdown', front);
+    win.addEventListener('focusin', front);
+    win.querySelector('.x')!.addEventListener('click', () => { win.hidden = true; back.hidden = false; back.focus({ preventScroll: true }); });
+    const bar = win.querySelector<HTMLElement>('.bar')!;
+    bar.addEventListener('pointerdown', e => {
+      if (!wide.matches || e.button !== 0 || (e.target as HTMLElement).closest('button')) return;
+      const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const move = (m: PointerEvent) => {
+        // タイトルバーが画面の外に出て戻せなくならないようにする
+        win.style.left = Math.max(80 - win.offsetWidth, Math.min(desk.clientWidth - 80, m.clientX - sx)) + 'px';
+        win.style.top = Math.max(60, Math.min(desk.clientHeight - 90, m.clientY - sy)) + 'px';
+      };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('lostpointercapture', () => bar.removeEventListener('pointermove', move), { once: true });
+    });
+  });
+  back.addEventListener('click', () => { wins.forEach(w => { w.hidden = false; w.style.left = w.style.top = ''; }); back.hidden = true; });
+</script>
+<style is:global>
+  :root { --edge: #16202e; --win: #fff; --wt: #16202e; }
+  :root[data-theme='dark'] { --edge: #0a0f18; --win: #1b2334; --wt: #dde3ea; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --edge: #0a0f18; --win: #1b2334; --wt: #dde3ea; } }
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 60; color: var(--on); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; }
+  body .site-header .logo-mark { display: none; }
+  .desk { position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); margin-top: -90px; height: max(690px, 100svh); overflow: clip; color: var(--wt); }
+  .desk::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(var(--sky-top), var(--sky-bottom)); filter: var(--hero-dim, none); }
+  .sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .cl { fill: #fff; opacity: .55; } .st { fill: #fff; opacity: 0; }
+  :root[data-sky='night'] .cl { opacity: .09; } :root[data-sky='night'] .st { opacity: .8; }
+  :root[data-theme='dark'] .cl { opacity: .12; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .cl { opacity: .12; } }
+  .ic { position: absolute; left: 28px; top: 100px; display: grid; gap: 14px; }
+  .ic a { display: block; width: 84px; padding: 6px; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.5; color: var(--on); }
+  .ic svg { display: block; width: 52px; margin: 0 auto 3px; fill: #ffd257; stroke: var(--edge); stroke-width: 2.5; stroke-linejoin: round; transition: translate .15s; }
+  .ic a:hover svg { translate: 0 -4px; }
+  .win { position: absolute; left: var(--x); top: var(--y); width: max(calc(var(--n) * min(.078vw, .1385svh)), min(var(--w), 46vw)); background: var(--win); border: 2px solid var(--edge); border-radius: 8px; overflow: hidden; box-shadow: 0 12px 30px rgb(15 30 60 / .24); }
+  .win[hidden] { display: none; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-left: 12px; height: 34px; border-bottom: 2px solid var(--edge); font-family: var(--font-mono); font-size: 13.5px; }
+  :root:not([data-js]) .x { display: none; }
+  .x { width: 40px; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .x:hover { background: #e5484d; color: #fff; }
+  .x svg { width: 12px; margin: auto; display: block; stroke: currentColor; stroke-width: 1.8; }
+  .me .in { padding: 20px 22px 24px; line-height: 1.85; }
+  .me h1 { font-size: 3.7rem; font-weight: 800; letter-spacing: -.055em; line-height: 1; margin: 0 0 14px -.04em; }
+  .nv { display: flex; gap: 20px; align-items: center; margin-top: 16px; font-weight: 600; }
+  .nv a { border-bottom: 1.5px solid currentColor; line-height: 1.7; }
+  .nv .pri { border: 0; border-radius: 5px; background: var(--color-link); color: var(--color-paper); padding: 8px 20px; }
+  .pic a { display: block; } .pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; -webkit-user-drag: none; }
+  .pic b { display: block; padding: 7px 12px; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .pic a:hover b, .blog a:hover { color: var(--color-link); }
+  .blog ul { padding: 8px 14px 10px; } .blog li a { display: block; padding-block: 4px; font-size: 14.5px; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task { position: absolute; z-index: 9999; inset: auto 0 0; height: 46px; display: flex; align-items: center; gap: 18px; padding-inline: 20px; background: var(--win); border-top: 2px solid var(--edge); font-size: 14px; }
+  .rm { font-weight: 700; } .task ul { display: flex; gap: 6px; margin-left: auto; } .task ul a { display: grid; place-items: center; width: 36px; height: 36px; }
+  .back { height: 32px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: 5px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .back[hidden] { display: none; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  @media (min-width: 900px) { .bar { cursor: grab; touch-action: none; user-select: none; } .bar:active { cursor: grabbing; } }
+  @media (max-width: 899px) {
+    .desk { height: auto; padding: 84px 16px 74px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .ic { position: static; grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 14px; } .ic a { width: auto; padding: 4px 0; }
+    .win { position: relative; left: 0; top: 0; width: auto; grid-column: 1 / -1; }
+    .pic { margin-top: 14px; grid-column: 3 / -1; } .pic:nth-of-type(odd) { grid-column: 1 / 11; }
+    .blog { margin-top: 16px; }
+    .g3 { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .g3 .cap b { font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ic svg { transition: none; } }
+  /* 落ち着いた版 */
+  :root { --bgc: #e9ecef; --edge: #8a94a1; --on: #1c2128 !important; } :root[data-theme='dark'] { --bgc: #10151f; --edge: #45506a; --on: #dde3ea !important; --win: #171e2c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --bgc: #10151f; --edge: #45506a; --on: #dde3ea !important; --win: #171e2c; } }
+  .desk::before { background: var(--bgc); filter: none; }
+  .desk .win { border-width: 1px; border-radius: 3px; box-shadow: 0 2px 10px rgb(20 30 50 / .07); } .desk .bar { height: 32px; border-bottom: 1px solid var(--color-line); color: var(--color-muted); font-size: 12.5px; } .desk .task { border-top: 1px solid var(--edge); height: 44px; }
+  .desk .me h1 { font-family: var(--font-mono); font-weight: 400; font-size: 3.2rem; letter-spacing: -.06em; } .desk .nv { font-weight: 500; } .desk .nv .pri { border-radius: 2px; background: var(--color-ink); }
+  .desk .ic svg { fill: var(--win); stroke: var(--color-muted); stroke-width: 1.8; } .desk .ic a { font-family: var(--font-mono); font-weight: 400; font-size: 13.5px; }
+  .pic b { font-weight: 500; } .now .in div { height: calc(var(--n) * max(.62px, min(.05vw, .09svh))); background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
+  @media (max-width: 899px) { .now { margin-top: 14px; } .now .in div { height: 120px; } }
+</style>

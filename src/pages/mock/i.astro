@@ -1,0 +1,126 @@
+---
+/**
+ * 案 I: 小空の部屋。窓の外は今の空で、昼は明るくポップ、夜は明かりがついて落ち着いた色になる。
+ * PC では 1440×810 の部屋の中に家具を置き、スマホでは同じ家具を上から順に並べる。
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Card from '@/mock/Card.astro';
+import Rest from '@/mock/Rest.astro';
+import { about } from '@/data/profile';
+import { getPostEntries } from '@/lib/blog';
+import { picks } from '@/mock/data';
+const all = await picks();
+const g = (s: string) => all.find(w => w.slug === s)!;
+const posts = (await getPostEntries()).slice(0, 3).map(p => p.post);
+const cloud = 'M8 24h64v-8h-8V8H48V0H28v8H16v8H8z';
+const keys = ['ド', 'レ', 'ミ', 'ファ', 'ソ', 'ラ', 'シ', 'ド'];
+const at = (x: number, y: number, w: number, h?: number) => `--x:${x};--y:${y};--w:${w};${h ? `--h:${h}` : ''}`;
+---
+<BaseLayout title="I">
+  <div class="room">
+    <div class="in">
+      <div class="me o" style={at(96, 118, 410)}><h1>kosora</h1><p>{about.intro}</p><p class="nv"><a class="pri" href="/works">作品を見る</a><a href="/blog">ブログを読む</a></p></div>
+
+      <div class="wn o" style={at(548, 112, 330, 330)} aria-hidden="true">
+        <div class="gl"><svg viewBox="0 0 330 330"><g class="cl"><svg x="24" y="196" width="150" height="45" viewBox="0 0 80 24"><path d={cloud} /></svg><svg x="186" y="70" width="110" height="33" viewBox="0 0 80 24"><path d={cloud} /></svg></g><g class="sr">{[[40, 40], [92, 96], [140, 30], [205, 130], [262, 48], [292, 170], [60, 170], [230, 230], [120, 250]].map(([x, y], i) => <rect x={x} y={y} width={i % 3 ? 4 : 6} height={i % 3 ? 4 : 6} />)}<circle cx="246" cy="92" r="22" /></g></svg></div>
+        <i class="cu l"></i><i class="cu r"></i><i class="rod"></i>
+      </div>
+
+      <button type="button" class="lamp o" style={at(942, 0, 90, 118)} aria-pressed="false" aria-label="部屋の明かりをつける"><svg viewBox="0 0 90 118" aria-hidden="true"><path class="co" d="M45 0v62" /><path class="sh" d="M12 98c0-24 14-38 33-38s33 14 33 38z" /><path class="bu" d="M32 98a13 13 0 0 0 26 0z" /></svg></button>
+
+      <a class="po o" style={at(1056, 118, 164) + ';--r:-3deg'} href="/works/celestime-memories"><img src={g('celestime-memories').img} alt="" /><b>セレスタイム・メモリーズ</b></a>
+      <a class="po o" style={at(1228, 134, 150) + ';--r:2.5deg'} href="/works/oneday-op"><img src={g('oneday-op').img} alt="" /><b>One day in Japanese School</b></a>
+
+      <div class="dk o" style={at(950, 318, 430, 372)}>
+        <svg class="fu" viewBox="0 0 430 372" aria-hidden="true">
+          <rect class="d1" x="196" y="176" width="38" height="30" /><rect class="d1" x="162" y="200" width="106" height="8" />
+          <rect class="sp" x="16" y="112" width="54" height="96" rx="5" /><circle class="s2" cx="43" cy="174" r="17" /><circle class="s2" cx="43" cy="134" r="8" />
+          <rect class="sp" x="360" y="112" width="54" height="96" rx="5" /><circle class="s2" cx="387" cy="174" r="17" /><circle class="s2" cx="387" cy="134" r="8" />
+          <rect class="d2" x="0" y="208" width="430" height="16" /><rect class="d2" x="18" y="224" width="14" height="148" /><rect class="d2" x="398" y="224" width="14" height="148" />
+          <rect class="d3" x="262" y="224" width="122" height="96" /><rect class="d2" x="308" y="242" width="30" height="7" rx="3" /><path class="ln" d="M262 272h122" /><rect class="d2" x="308" y="288" width="30" height="7" rx="3" />
+        </svg>
+        <a class="mo" href="/works/pikkles"><img src={g('pikkles').img} alt="" /><b>スクラップブック型SNS「Pikkles」</b></a>
+      </div>
+
+      <div class="sy o" style={at(560, 540, 310, 150)}>
+        <svg class="fu" viewBox="0 0 310 150" aria-hidden="true"><path class="lg" d="M60 50l190 100M250 50L60 150" /><rect class="bd" width="310" height="62" rx="7" /><circle class="kn" cx="24" cy="11" r="4" /><circle class="kn" cx="40" cy="11" r="4" /><rect class="kn" x="246" y="8" width="46" height="6" rx="3" /></svg>
+        <div class="ks" role="group" aria-label="鍵盤（音が鳴ります。左右キーで移動）">{keys.map((k, i) => <button type="button" aria-label={k} tabindex={i ? -1 : 0}></button>)}</div>
+      </div>
+
+      <div class="bk o" style={at(96, 478, 410, 212)}>
+        <svg class="pl" viewBox="0 0 70 92" aria-hidden="true"><path class="lf" d="M35 58C8 52 4 30 8 14c18 4 28 20 27 44zM35 58c27-6 31-26 28-42-18 3-29 18-28 42zM35 58C24 38 27 14 36 0c10 14 11 38-1 58z" /><path class="pt" d="M16 56h38l-6 36H22z" /></svg>
+        <ul aria-label="新しい記事">{posts.map(p => <li><a href={`/blog/${p.slug}`}>{p.title}</a></li>)}</ul>
+        <a class="dr" href="/blog">記事をぜんぶ見る</a>
+      </div>
+      <i class="glow" aria-hidden="true"></i>
+    </div>
+  </div>
+  <section class="sec"><div class="sh"><h2>Works</h2><a class="go" href="/works">すべての作品へ →</a></div><div class="g3">{all.slice(0, 6).map(x => <Card w={x} />)}</div></section>
+  <Rest />
+</BaseLayout>
+<script>
+  const room = document.querySelector<HTMLElement>('.room')!, root = document.documentElement;
+  const lamp = room.querySelector<HTMLButtonElement>('.lamp')!;
+  const set = (on: boolean) => { root.toggleAttribute('data-lit', on); lamp.setAttribute('aria-pressed', String(on)); };
+  set(root.dataset.sky === 'night' || (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches));
+  lamp.addEventListener('click', () => set(!root.hasAttribute('data-lit')));
+  // 鍵盤: 押したときだけ音を鳴らす（音声ファイルは使わない）
+  let ac: AudioContext | undefined;
+  const ks = [...room.querySelectorAll<HTMLButtonElement>('.ks button')];
+  ks.forEach((k, i) => {
+    k.addEventListener('click', () => {
+      ac ??= new AudioContext();
+      const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime;
+      o.type = 'triangle'; o.frequency.value = 261.63 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12][i] / 12);
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.16, t + .01); v.gain.exponentialRampToValueAtTime(.001, t + .7);
+      o.connect(v).connect(ac.destination); o.start(); o.stop(t + .7);
+    });
+    k.addEventListener('keydown', e => {
+      const n = ks[i + (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0)];
+      if (n && n !== k) { e.preventDefault(); ks.forEach(x => { x.tabIndex = x === n ? 0 : -1; }); n.focus(); }
+    });
+  });
+</script>
+<style is:global>
+  :root { --wall: #ffd76e; --wall2: #f7c74e; --fl: #d98e5b; --fl2: #c67a49; --cur: #ff7461; --cur2: #ea5b49; --fr: #fff; --sf: #2f6bd8; --sf2: #2356b4; --ds: #fff; --ds2: #e3ebf4; --eq: #27324a; --eq2: #56658a; --tx: #1c2740; --bt: #1c2740; --btx: #fff; --leaf: #1f9d6b; --pot: #ff7461; --b1: #ff7461; --b2: #fff; --b3: #ffd76e; }
+  :root[data-lit] { --wall: #2c3557; --wall2: #252d4b; --fl: #1d233b; --fl2: #171c30; --cur: #5a4a78; --cur2: #4b3d67; --fr: #8c97b8; --sf: #1b2440; --sf2: #141b31; --ds: #4a5680; --ds2: #3b4669; --eq: #11172a; --eq2: #3a4568; --tx: #eef1fa; --bt: #ffd98a; --btx: #1c2740; --leaf: #3f7c6b; --pot: #a3596a; --b1: #d98a90; --b2: #cfd6e8; --b3: #d9b25e; }
+  :root[data-lit]:not([data-sky='night']) { --sky-top: #24315a; --sky-bottom: #5a6699; }
+  body { overflow-x: clip; }
+  body .site-header { position: relative; z-index: 60; color: var(--tx); }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; } body .site-header .logo { visibility: hidden; }
+  .room { --u: max(.8px, min(100vw / 1440, 100svh / 810)); position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); margin-top: -90px; height: max(calc(var(--u) * 810), 100svh); overflow: clip; color: var(--tx); background: linear-gradient(var(--fl2) calc(var(--u) * 6), transparent 0) 0 100% / 100% calc(var(--u) * 122) no-repeat, linear-gradient(transparent calc(100% - var(--u) * 122), var(--fl) 0), repeating-linear-gradient(90deg, var(--wall) 0 calc(var(--u) * 60), var(--wall2) 0 calc(var(--u) * 63)); transition: background-color .3s; }
+  .in { position: absolute; bottom: 0; left: 50%; translate: -50% 0; width: calc(var(--u) * 1440); height: calc(var(--u) * 810); }
+  .o { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+  .fu { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .me { height: auto; font-size: max(15px, calc(var(--u) * 17)); font-weight: 500; line-height: 1.8; } .me h1 { font-size: calc(var(--u) * 104); font-weight: 900; letter-spacing: -.06em; line-height: 1; margin: 0 0 calc(var(--u) * 14) -.05em; }
+  .nv { display: flex; gap: 22px; align-items: center; margin-top: calc(var(--u) * 14); font-weight: 700; } .nv a { border-bottom: 2px solid currentColor; line-height: 1.7; } .nv .pri { border: 0; border-radius: 6px; background: var(--bt); color: var(--btx); padding: 8px 22px; }
+  .gl { position: absolute; inset: 0; border: calc(var(--u) * 13) solid var(--fr); background: linear-gradient(90deg, transparent calc(50% - var(--u) * 4), var(--fr) 0 calc(50% + var(--u) * 4), transparent 0), linear-gradient(transparent calc(50% - var(--u) * 4), var(--fr) 0 calc(50% + var(--u) * 4), transparent 0), linear-gradient(var(--sky-top), var(--sky-bottom)); }
+  .gl::after { content: ''; position: absolute; inset: auto calc(var(--u) * -30) calc(var(--u) * -30); height: calc(var(--u) * 17); background: var(--fr); }
+  .gl svg { display: block; width: 100%; } .cl { fill: #fff; opacity: .8; } .sr { fill: #fff6d5; opacity: 0; } :root[data-lit] .cl { opacity: .14; } :root[data-lit] .sr { opacity: 1; }
+  .cu { position: absolute; z-index: 1; top: calc(var(--u) * -18); height: calc(100% + var(--u) * 48); width: calc(var(--u) * 58); background: repeating-linear-gradient(90deg, var(--cur) 0 calc(var(--u) * 12), var(--cur2) 0 calc(var(--u) * 19)); } .cu.l { left: calc(var(--u) * -34); } .cu.r { right: calc(var(--u) * -34); }
+  .rod { position: absolute; z-index: 2; left: calc(var(--u) * -52); right: calc(var(--u) * -52); top: calc(var(--u) * -26); height: calc(var(--u) * 9); border-radius: 9px; background: var(--eq); }
+  .lamp { z-index: 6; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 0; transition: rotate .3s; } .lamp:hover { rotate: 4deg; } .lamp svg { display: block; width: 100%; } .co { stroke: var(--eq2); stroke-width: 3; } .sh { fill: var(--sf); } .bu { fill: #fff; } :root[data-lit] .bu { fill: #ffe9a8; } :root[data-lit] .sh { fill: #d9b25e; }
+  .glow { position: absolute; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .3s; left: calc(var(--u) * 510); top: calc(var(--u) * -80); width: calc(var(--u) * 920); height: calc(var(--u) * 760); background: radial-gradient(closest-side, #ffdf9a66, #ffdf9a1f 55%, transparent); mix-blend-mode: soft-light; } :root[data-lit] .glow { opacity: 1; }
+  .po { height: auto; rotate: var(--r); padding: calc(var(--u) * 7); background: #fff; color: #1c2740; box-shadow: 0 3px 8px rgb(20 20 50 / .22); transition: rotate .2s, scale .2s; } .po:hover { rotate: 0deg; scale: 1.05; } .po img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; } .po b { display: block; padding-top: 5px; font-size: max(11.5px, calc(var(--u) * 12.5)); line-height: 1.35; }
+  .d1, .sp { fill: var(--eq); } .s2 { fill: var(--eq2); } .d2 { fill: var(--ds); } .d3 { fill: var(--ds2); } .ln { stroke: var(--ds); stroke-width: 4; }
+  .mo { position: absolute; left: 20%; top: calc(var(--u) * -8); width: 60%; border: calc(var(--u) * 9) solid var(--eq); border-radius: 7px; background: var(--eq); color: #fff; } .mo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; } .mo b { display: block; padding: 5px 4px 0; font-size: max(11.5px, calc(var(--u) * 12.5)); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mo:hover b { text-decoration: underline; }
+  .lg { stroke: var(--eq); stroke-width: 9; } .bd { fill: var(--eq); } .kn { fill: var(--cur); }
+  .ks { position: absolute; left: 3%; top: 15%; width: 94%; height: 24%; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; } .ks button { padding: 0; border: 0; border-radius: 0 0 4px 4px; background: #fff; cursor: pointer; } .ks button:hover { background: #ffe9a8; } .ks button:active { background: var(--cur); }
+  .bk { border-radius: 4px; background: linear-gradient(var(--sf), var(--sf)) 0 100% / 100% 34% no-repeat, var(--sf2); border: calc(var(--u) * 11) solid var(--sf); }
+  .bk ul { position: absolute; inset: 0 5% 34%; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; } .bk li:nth-child(1) { margin-right: 9%; } .bk li:nth-child(2) { margin-left: 4%; } .bk li:nth-child(3) { margin-right: 3%; }
+  .bk li a { display: block; padding: calc(var(--u) * 5) 12px; border-left: 9px solid rgb(0 0 0 / .16); border-radius: 3px; font-size: max(12.5px, calc(var(--u) * 14)); font-weight: 600; line-height: 1.55; color: #1c2740; background: var(--b1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: translate .15s; } .bk li:nth-child(2) a { background: var(--b2); } .bk li:nth-child(3) a { background: var(--b3); } .bk li a:hover { translate: 10px 0; }
+  .dr { position: absolute; inset: auto 0 0; height: 33%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: max(13px, calc(var(--u) * 15)); } .dr:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pl { position: absolute; right: 4%; bottom: calc(100% + var(--u) * 11); width: calc(var(--u) * 52); } .lf { fill: var(--leaf); } .pt { fill: var(--pot); }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  @media (max-width: 899px) {
+    .room { --u: calc((100vw - 32px) / 410); height: auto; background-size: 100% 60px, auto, auto; background: repeating-linear-gradient(90deg, var(--wall) 0 58px, var(--wall2) 0 61px); padding: 96px 16px 0; }
+    .in { position: static; translate: none; width: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; }
+    .o { position: relative; left: auto; top: auto; width: auto; } .me, .bk, .wn, .dk, .sy { grid-column: 1 / -1; }
+    .me h1 { font-size: 21vw; } .wn { margin: 26px 34px 20px; height: 62vw; } .gl svg { height: 100%; } .lamp { position: absolute; right: 8px; top: 0; width: 74px; height: auto; } .lamp { top: 84px; right: 16px; } .co { display: none; }
+    .po b { font-size: 12px; } .dk { justify-self: center; width: calc(var(--u) * 400); height: calc(var(--u) * 346); } .sy { justify-self: center; width: calc(var(--u) * 310); }
+    .bk { margin-top: 70px; min-height: 212px; } .glow { display: none; }
+    .in::after { content: ''; grid-column: 1 / -1; height: 40px; margin: -26px -16px 0; background: var(--fl); border-top: 6px solid var(--fl2); }
+    .g3 { grid-template-columns: 1fr 1fr; gap: 22px 14px; } .g3 .cap b { font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .room *, .room { transition: none !important; } }
+</style>
