@@ -1,0 +1,183 @@
+---
+/**
+ * 案 L: E（PC 画面）の作り直し。イラストなし。
+ * Works / Blog / Profile / Contact の中身そのものをウィンドウにして、PC では 1 画面でホームが完結する。
+ * フォルダーは普通のページ内リンク。JS が動くときだけウィンドウを開く。スマホと JS なしでは上から順に並ぶ。
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LineIcon from '@/components/icons/LineIcon.astro';
+import SocialIcon from '@/components/icons/SocialIcon.astro';
+import { footerSocialLinks, socialLinks } from '@/data/site';
+import { about, stack, interests, hobbies } from '@/data/profile';
+import { tagInfo } from '@/data/tags';
+import { getPostEntries } from '@/lib/blog';
+import { formatDate } from '@/lib/blog-model';
+import { everything, picks } from '@/mock/data';
+// 選んだ作品を先に、残りは新しい順
+const top = await picks();
+const works = [...top, ...(await everything()).filter(w => !top.some(t => t.slug === w.slug))];
+const feat = works.find(w => w.slug === 'celestime-memories')!;
+const posts = (await getPostEntries()).slice(0, 3).map(p => p.post);
+const wins = [['me', 'はじめに'], ['works', 'Works'], ['music', '音楽'], ['blog', 'Blog'], ['profile', 'Profile'], ['contact', 'Contact']];
+const icons = wins.filter(([id]) => ['works', 'blog', 'profile', 'contact'].includes(id));
+const kinds = [['all', 'すべて'], ...Object.entries(tagInfo).map(([k, v]) => [k, v.name])];
+const skies = [['morning', '朝'], ['day', '昼'], ['evening', '夕方'], ['night', '夜']];
+const cloud = 'M8 24h64v-8h-8V8H48V0H28v8H16v8H8z';
+---
+<BaseLayout title="L">
+  <div class="desk">
+    <svg class="sky" aria-hidden="true"><g class="cl"><svg x="33%" y="4%" width="170" height="51" viewBox="0 0 80 24"><path d={cloud} /></svg><svg x="84%" y="9%" width="230" height="69" viewBox="0 0 80 24"><path d={cloud} /></svg><svg x="1%" y="76%" width="190" height="57" viewBox="0 0 80 24"><path d={cloud} /></svg></g>
+      <g class="st">{[[8, 12], [19, 8], [31, 5], [38, 44], [52, 7], [58, 90], [69, 4], [74, 6], [97, 58], [93, 9], [98, 34], [4, 72], [33, 88], [90, 88]].map(([x, y], i) => <rect x={`${x}%`} y={`${y}%`} width={i % 3 ? 3 : 5} height={i % 3 ? 3 : 5} />)}</g></svg>
+    <ul class="ic" aria-label="フォルダー">
+      {icons.map(([id, n]) => <li><a href={`#${id}`} data-open={id}><svg viewBox="0 0 48 38" aria-hidden="true"><path d="M2 36V4h16l4 6h24v26z" /><path d="M2 15h44" /></svg>{n}</a></li>)}
+    </ul>
+    {wins.map(([id, n]) => (
+      <section class="win" id={id} aria-labelledby={`t-${id}`} tabindex="-1" data-closed={['profile', 'contact'].includes(id) ? '' : undefined}>
+        <div class="bar"><h2 id={`t-${id}`}>{n}</h2><button type="button" class="x" aria-label={`${n} を閉じる`}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button></div>
+        {id === 'me' && <div class="in"><h1>kosora</h1><p>{about.intro}</p></div>}
+        {id === 'works' && <>
+          <div class="ex">
+            <fieldset><legend class="sr-only-focusable">種類で絞り込む</legend>{kinds.map(([k, l], i) => <label><input type="radio" name="kind" value={k} checked={!i} /><span>{k !== 'all' ? <LineIcon name={tagInfo[k].icon} /> : <LineIcon name="image" />}{l}</span></label>)}</fieldset>
+            <ul class="gr">{works.map(w => <li data-t={w.tags.join(' ')}><a href={`/works/${w.slug}`} draggable="false">{w.img ? <img src={w.img} alt="" loading="lazy" draggable="false" /> : <span class="no"><LineIcon name={tagInfo[w.tags[0]].icon} /></span>}<b>{w.title}</b></a></li>)}</ul>
+          </div>
+          <p class="stt"><span role="status"><i>{works.length}</i> 件の作品</span><a href="/works">Works ページで見る →</a></p>
+        </>}
+        {id === 'music' && <a class="mu" href={`/works/${feat.slug}`} draggable="false"><img src={feat.img} alt="" draggable="false" /><span><b>{feat.title}</b><small>聴く →</small></span></a>}
+        {id === 'blog' && <><ul class="bl">{posts.map(p => <li><a href={`/blog/${p.slug}`}><time class="mono">{formatDate(p.date).replaceAll('-', '.')}</time><span>{p.title}</span></a></li>)}</ul><p class="stt"><span>新しい記事</span><a href="/blog">記事一覧へ →</a></p></>}
+        {id === 'profile' && <div class="in pr">
+          <div><h3>使っているもの</h3><dl>{stack.map(g => <div><dt><LineIcon name={g.icon} />{g.label}</dt><dd>{g.items.join('、')}</dd></div>)}</dl></div>
+          <div><h3>興味のあること</h3><ul>{interests.map(i => <li><LineIcon name={i.icon} />{i.title}</li>)}</ul></div>
+          <div class="hb"><h3>趣味</h3><ul>{hobbies.map(i => <li><LineIcon name={i.icon} /><span>{i.title}<small>{i.description}</small></span></li>)}</ul></div>
+        </div>}
+        {id === 'contact' && <ul class="ct">{socialLinks.map(l => <li><a href={l.href}><SocialIcon name={l.icon} /><b>{l.name}</b><span>{l.handle}</span></a></li>)}</ul>}
+      </section>
+    ))}
+    <div class="task">
+      <ul class="tb" aria-label="開いているウィンドウ">{wins.map(([id, n]) => <li><button type="button" data-task={id}>{n}</button></li>)}</ul>
+      <div class="sk" role="group" aria-label="空の色">{skies.map(([k, n]) => <button type="button" data-set={k} aria-label={`${n}の空`} title={`${n}の空`}><i data-c={k} /></button>)}</div>
+      <ul class="so">{footerSocialLinks.map(l => <li><a href={l.href} aria-label={l.name}><SocialIcon name={l.icon} /></a></li>)}</ul>
+      <span class="clk mono"></span>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const desk = $('.desk'), root = document.documentElement;
+  const wins = [...desk.querySelectorAll<HTMLElement>('.win')];
+  const wide = matchMedia('(min-width: 900px)');
+  const task = (id: string) => $<HTMLButtonElement>(`[data-task="${id}"]`);
+  const isOpen = (w: HTMLElement) => !('closed' in w.dataset);
+  let z = 10;
+  // いちばん手前のウィンドウだけタイトルバーに色をつける
+  const sync = () => {
+    const top = wins.filter(isOpen).sort((a, b) => +b.style.zIndex - +a.style.zIndex)[0];
+    wins.forEach(w => { w.classList.toggle('on', w === top); const t = task(w.id); t.parentElement!.hidden = !isOpen(w); t.setAttribute('aria-current', String(w === top)); });
+  };
+  const front = (w: HTMLElement) => { if (w.classList.contains('on')) return; w.style.zIndex = String(++z); sync(); };
+  const open = (id: string) => { const w = document.getElementById(id)!; delete w.dataset.closed; w.style.zIndex = String(++z); sync(); w.focus({ preventScroll: true }); };
+  const close = (w: HTMLElement) => {
+    w.dataset.closed = ''; ['left', 'top', 'bottom', 'width', 'height'].forEach(p => w.style.removeProperty(p)); sync();
+    (document.querySelector<HTMLElement>(`[data-open="${w.id}"]`) ?? $('[data-open]')).focus({ preventScroll: true });
+  };
+  ['blog', 'music', 'works', 'me'].forEach(id => { document.getElementById(id)!.style.zIndex = String(++z); });
+  sync();
+  desk.querySelectorAll<HTMLElement>('[data-open]').forEach(a => a.addEventListener('click', e => { if (wide.matches) { e.preventDefault(); open(a.dataset.open!); } }));
+  desk.querySelectorAll<HTMLElement>('[data-task]').forEach(b => b.addEventListener('click', () => open(b.dataset.task!)));
+  const fromHash = () => { const w = wins.find(x => '#' + x.id === location.hash); if (w && wide.matches) { open(w.id); scrollTo(0, 0); } };
+  addEventListener('hashchange', fromHash); fromHash();
+  wins.forEach(w => {
+    w.addEventListener('pointerdown', () => front(w));
+    w.addEventListener('focusin', () => front(w));
+    w.addEventListener('keydown', e => { if (e.key === 'Escape' && wide.matches) close(w); });
+    w.querySelector('.x')!.addEventListener('click', () => close(w));
+    const bar = w.querySelector<HTMLElement>('.bar')!;
+    bar.addEventListener('pointerdown', e => {
+      if (!wide.matches || e.button !== 0 || (e.target as HTMLElement).closest('button')) return;
+      const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+      Object.assign(w.style, { width: w.offsetWidth + 'px', height: w.offsetHeight + 'px', bottom: 'auto' });
+      bar.setPointerCapture(e.pointerId);
+      const move = (m: PointerEvent) => {
+        // タイトルバーが画面の外に出て戻せなくならないようにする
+        w.style.left = Math.max(80 - w.offsetWidth, Math.min(desk.clientWidth - 80, m.clientX - sx)) + 'px';
+        w.style.top = Math.max(60, Math.min(desk.clientHeight - 90, m.clientY - sy)) + 'px';
+      };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('lostpointercapture', () => bar.removeEventListener('pointermove', move), { once: true });
+    });
+  });
+  $('.ex fieldset').addEventListener('change', e => {
+    const k = (e.target as HTMLInputElement).value; let n = 0;
+    desk.querySelectorAll<HTMLElement>('.gr li').forEach(li => { li.hidden = k !== 'all' && !li.dataset.t!.split(' ').includes(k); n += +!li.hidden; });
+    $('.stt i').textContent = String(n); $('.gr').scrollTop = 0;
+  });
+  const sky = () => desk.querySelectorAll<HTMLElement>('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === root.dataset.sky)));
+  desk.querySelectorAll<HTMLElement>('[data-set]').forEach(b => b.addEventListener('click', () => { root.dataset.sky = b.dataset.set; }));
+  new MutationObserver(sky).observe(root, { attributeFilter: ['data-sky'] }); sky();
+  const clock = () => { const d = new Date(); $('.clk').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  clock(); setInterval(clock, 10000);
+</script>
+<style is:global>
+  :root { --edge: #1a2a44; --win: #fff; --wt: #16202e; --sub: #5a6472; --soft: #eef2f7; --act: #1f4a8a; --on: #16202e; --dim: none; }
+  :root[data-sky='night'] { --on: #fff; }
+  :root[data-theme='dark'] { --edge: #070b13; --win: #1b2334; --wt: #dde3ea; --sub: #a3aebd; --soft: #252f45; --act: #35609f; --on: #fff; --dim: brightness(.46) saturate(1.6); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --edge: #070b13; --win: #1b2334; --wt: #dde3ea; --sub: #a3aebd; --soft: #252f45; --act: #35609f; --on: #fff; --dim: brightness(.46) saturate(1.6); } }
+  :root[data-sky='night'] { --dim: none !important; }
+  body.layout { overflow-x: clip; grid-template-rows: auto; } body.layout > main { grid-area: 1 / 1; } body.layout > .site-footer { display: none; }
+  body.layout > .site-header { grid-area: 1 / 1; align-self: start; position: relative; z-index: 60; max-width: none; padding-inline: 30px; padding-block: 18px; color: var(--on); pointer-events: none; } body .site-header > * { pointer-events: auto; }
+  body .site-header nav a, body .site-header .theme-toggle { color: inherit !important; } body .site-header nav a { font-size: 15px; }
+  body .site-header .logo-mark { display: none; }
+  .desk { position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); color: var(--wt); line-height: 1.7; }
+  .desk::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(var(--sky-top), var(--sky-bottom)); filter: var(--dim); }
+  .sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .cl { fill: #fff; opacity: .5; } .st { fill: #fff; opacity: 0; }
+  :root[data-sky='night'] .cl { opacity: .08; } :root[data-sky='night'] .st { opacity: .8; }
+  :root[data-theme='dark'] .cl { opacity: .1; } @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .cl { opacity: .1; } }
+  .ic a { display: block; padding: 6px 0; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.5; color: var(--on); }
+  .ic svg { display: block; width: 54px; margin: 0 auto 3px; fill: #ffd257; stroke: var(--edge); stroke-width: 2.5; stroke-linejoin: round; transition: translate .15s; }
+  .ic a:hover svg { translate: 0 -4px; }
+  .win { background: var(--win); border: 2px solid var(--edge); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 28px rgb(15 30 60 / .22); display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 16px; }
+  .win:focus { outline: 0; } .win:focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
+  .bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding-left: 13px; height: 36px; border-bottom: 2px solid var(--edge); background: var(--soft); } .bar h2 { font-size: 14.5px; font-weight: 700; }
+  .x { width: 42px; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; } .x:hover { background: #c93338; color: #fff; } .x:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+  .x svg { width: 12px; margin: auto; display: block; stroke: currentColor; stroke-width: 1.8; }
+  .in { padding: 20px 22px 22px; line-height: 1.85; } #me h1 { font-size: clamp(3.6rem, 6vw, 5.4rem); font-weight: 800; letter-spacing: -.06em; line-height: .95; margin: 0 0 16px -.04em; }
+  .ex { display: grid; grid-template-columns: 124px minmax(0, 1fr); flex: 1; min-height: 0; }
+  .ex fieldset { border: 0; border-right: 1px solid var(--edge); margin: 0; padding: 10px 8px; min-width: 0; } .ex legend { position: absolute; } .ex label { display: block; position: relative; cursor: pointer; } .ex input { position: absolute; opacity: 0; }
+  .ex label span { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 5px; font-size: 14.5px; font-weight: 600; } .ex label:hover span { background: var(--soft); } .ex input:checked + span { background: var(--act); color: #fff; } .ex input:checked + span .line-icon { color: inherit; } .ex input:focus-visible + span { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  .gr { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 9.5vw), 1fr)); gap: 4px; padding: 10px; align-content: start; overflow-y: auto; } .gr li[hidden] { display: none; }
+  .gr a { display: block; padding: 7px; border-radius: 6px; } .gr a:hover, .gr a:focus-visible { background: var(--soft); outline-offset: -2px; }
+  .gr img, .no { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgb(120 130 150 / .4); background: #fff; } .no { background: var(--soft); } .no svg { width: 26px; height: 26px; }
+  .gr b { display: block; margin-top: 5px; font-size: 13.5px; font-weight: 600; line-height: 1.5; }
+  .stt { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 6px 13px; border-top: 1px solid var(--edge); font-size: 13.5px; color: var(--sub); } .stt i { font-style: normal; } .stt a { color: var(--wt); font-weight: 700; } .stt a:hover { color: var(--color-link); text-decoration: underline; text-underline-offset: 4px; }
+  .mu img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; } .mu span { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 8px 13px; } .mu b { font-size: 14px; font-weight: 600; } .mu small { font-size: 13.5px; font-weight: 700; white-space: nowrap; } .mu:hover b { color: var(--color-link); }
+  .bl { padding: 6px 0; flex: 1; } .bl a { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); padding: 6px 13px; font-size: 15px; line-height: 1.6; font-weight: 500; } .bl time { font-size: 13px; line-height: 1.85; color: var(--sub); } .bl a:hover { background: var(--soft); }
+  .pr { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px 28px; font-size: 14.5px; line-height: 1.7; overflow-y: auto; } .pr .hb { grid-column: 1 / -1; } .pr h3 { font-weight: 700; margin-bottom: 5px; } .pr dl > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 6px; padding-block: 2px; } .pr dt, .pr li { display: flex; gap: .55em; } .pr dt { color: var(--sub); } .pr .line-icon { margin-top: .28em; } .pr li { padding-block: 2px; } .pr small { display: block; font-size: 13.5px; color: var(--sub); }
+  .ct { padding: 8px 0; } .ct a { display: flex; align-items: center; gap: 11px; padding: 8px 18px; font-size: 15px; } .ct b { min-width: 5em; font-weight: 700; } .ct span { color: var(--sub); overflow-wrap: anywhere; } .ct a:hover { background: var(--soft); }
+  .task { display: flex; align-items: center; gap: 18px; height: 50px; padding-inline: 14px 20px; background: var(--win); border-top: 2px solid var(--edge); font-size: 14px; } .task ul { display: flex; } .task li[hidden] { display: none; }
+  .tb { gap: 6px; margin-right: auto; } .tb button { height: 34px; padding: 0 14px; border: 0; border-radius: 5px; background: var(--soft); color: inherit; font: inherit; font-weight: 600; cursor: pointer; } .tb button:hover { box-shadow: inset 0 0 0 1.5px currentColor; } .tb [aria-current='true'] { background: var(--act); color: #fff; }
+  .sk { display: flex; } .sk button { width: 32px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; } .sk i { display: block; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--sub); background: linear-gradient(var(--a), var(--b)); } .sk [aria-pressed='true'] i { outline: 2.5px solid var(--act); outline-offset: 2px; }
+  [data-c='morning'] { --a: #f3d3c0; --b: #c6d9ec; } [data-c='day'] { --a: #8ec1ea; --b: #ddedf8; } [data-c='evening'] { --a: #e9a98e; --b: #8e97c6; } [data-c='night'] { --a: #18233f; --b: #46557f; }
+  .so a { display: grid; place-items: center; width: 34px; height: 34px; }
+  :root:not([data-js]) .desk :is(.x, .tb, .sk, .clk) { display: none; }
+  @media (min-width: 900px) {
+    .desk { height: max(660px, 100svh); overflow: clip; }
+    .ic { position: absolute; left: 24px; top: 86px; display: grid; gap: 14px; width: 84px; }
+    .win { position: absolute; } .win[data-closed] { display: none; }
+    .bar { cursor: grab; touch-action: none; user-select: none; } .bar:active { cursor: grabbing; } .win.on .bar { background: var(--act); color: #fff; }
+    #me { left: max(10.5%, 120px); top: 84px; right: 63%; } #works { left: 38.5%; top: 72px; width: 58.5%; bottom: 282px; }
+    #music { left: 12.5%; bottom: 68px; width: min(24.5%, 42svh); } #blog { left: 40.5%; bottom: 68px; width: 52%; } .bl a { white-space: nowrap; } .bl a span { overflow: hidden; text-overflow: ellipsis; }
+    #profile { left: 24%; top: 17%; width: min(620px, 60%); max-height: 74%; } #contact { left: 33%; top: 24%; width: min(430px, 50%); }
+    .task { position: absolute; z-index: 9999; inset: auto 0 0; }
+    :root:not([data-js]) .desk { height: auto; padding: 86px 24px 80px 130px; display: grid; gap: 20px; } :root:not([data-js]) .win { position: static; display: flex; width: auto; height: auto; max-height: none; }
+  }
+  @media (max-width: 899px) {
+    body.layout > .site-header { padding-inline: 18px; }
+    .desk { padding: 78px 14px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .ic { order: 1; display: grid; grid-template-columns: repeat(4, 1fr); } #me { order: 0; } #works { order: 2; } #music { order: 3; } #blog { order: 4; } #profile { order: 5; } #contact { order: 6; }
+    .x, .task .tb { display: none; } .ic svg { width: 50px; } #me h1 { font-size: 23vw; }
+    .ex { grid-template-columns: 1fr; } .ex fieldset { display: flex; border-right: 0; border-bottom: 1px solid var(--edge); padding: 6px; } .ex label { flex: 1; } .ex label span { justify-content: center; padding: 9px 2px; gap: 5px; font-size: 14px; }
+    .gr { grid-template-columns: 1fr 1fr; padding: 6px; max-height: none; } .pr { grid-template-columns: 1fr; } .stt { padding-block: 10px; }
+    .task { order: 7; margin: 10px -14px 0; } .sk { margin-right: auto; } .sk button { width: 40px; height: 44px; } .so a { width: 42px; height: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ic svg { transition: none; } }
+</style>
